@@ -5,15 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MouseBridge · Szariity</title>
 <meta name="description" content="MouseBridge: a software KVM that shares mouse, keyboard, clipboard and files between two Windows PCs.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/base.css">
 <style>
   :root { --bg: #040b10; --bg-2: #08151d; --accent: #38c6ff; --accent-2: #7cf3d6; }
   body { background: radial-gradient(50% 40% at 50% 0%, rgba(56,198,255,0.12), transparent 70%), var(--bg); }
   .p-hero__title { background: linear-gradient(90deg, #38c6ff, #7cf3d6 50%, #38c6ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .p-list li { border-color: rgba(56,198,255,0.18); background: rgba(56,198,255,0.03); }
 
   .mb { position: relative; height: 500px; display: flex; align-items: center; justify-content: center; gap: 4%; padding: 40px 4%; background: #030a0e; cursor: none; user-select: none; }
   .mon { position: relative; flex: 1; max-width: 460px; }
@@ -36,11 +32,11 @@
   @media (max-width: 700px) { .mb { flex-direction: column; height: auto; cursor: auto; } }
 </style>
 </head>
-<body>
+<body data-sound="mouse">
 
 <nav class="nav">
-  <a class="nav__brand" href="../">szariity<span>.</span></a>
-  <div class="nav__links"><a href="../#projects">← All projects</a></div>
+  <a class="nav__brand" href="../">Szariity</a>
+  <div class="nav__links"><a href="../#personal">All projects</a></div>
 </nav>
 
 <main class="wrap">
@@ -85,7 +81,7 @@
   </div>
 </main>
 
-<footer class="footer"><div class="wrap"><span>Szariity</span><a href="../#projects">Back to all projects</a></div></footer>
+<footer class="footer"><div class="wrap"><span>Szariity</span><a href="../#personal">Back to all projects</a></div></footer>
 
 <script type="module" src="../assets/js/main.js"></script>
 <script type="module">

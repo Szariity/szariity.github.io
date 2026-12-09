@@ -5,9 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>App Packager · Szariity</title>
 <meta name="description" content="App Packager: tests application installers in a clean VM and produces everything needed to deploy them with Intune.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/base.css">
 <style>
   :root { --bg: #030805; --bg-2: #07110a; --accent: #4ade80; --accent-2: #a3e635; }
@@ -16,9 +13,7 @@
   .p-hero__title { font-family: var(--mono); font-weight: 700; letter-spacing: -0.04em; color: #4ade80; text-shadow: 0 0 30px rgba(74,222,128,0.45); }
   .p-hero__title::before { content: "> "; color: #2f6b45; }
   h2 { font-family: var(--mono); letter-spacing: -0.03em; }
-  .p-list li { border-radius: 4px; border-color: rgba(74,222,128,0.2); background: rgba(74,222,128,0.03); font-family: var(--font); }
   .p-list b { font-family: var(--mono); color: #4ade80; }
-  .p-next { border-radius: 4px; }
 
   .ap { display: grid; grid-template-columns: 1fr 1.2fr; min-height: 520px; background: #020604; font-family: var(--mono); font-size: 0.85rem; }
   .ap__left { padding: 26px; border-right: 1px solid rgba(74,222,128,0.15); display: grid; align-content: start; gap: 14px; }
@@ -42,11 +37,11 @@
   @media (max-width: 800px) { .ap { grid-template-columns: 1fr; } .ap__term { min-height: 320px; } }
 </style>
 </head>
-<body>
+<body data-sound="terminal">
 
 <nav class="nav">
-  <a class="nav__brand" href="../">szariity<span>.</span></a>
-  <div class="nav__links"><a href="../#work">← Work projects</a></div>
+  <a class="nav__brand" href="../">Szariity</a>
+  <div class="nav__links"><a href="../#work">Work projects</a></div>
 </nav>
 
 <main class="wrap">

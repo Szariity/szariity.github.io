@@ -4,19 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Delve · Szariity</title>
-<meta name="description" content="Delve: a tabletop tactics RPG for iPad with blind planning, initiative and a 3D diorama board.">
+<meta name="description" content="Delve: a tabletop tactics RPG for iOS devices with blind planning, initiative and a 3D diorama board.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&family=Cinzel:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/base.css">
 <style>
   :root { --bg: #0f0a06; --bg-2: #1a120b; --accent: #f2b15c; --accent-2: #d9643a; --display: "Cinzel", Georgia, serif; }
   body { background: radial-gradient(60% 40% at 50% 0%, rgba(242,177,92,0.12), transparent 70%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E"), var(--bg); }
   h1, h2, h3 { letter-spacing: 0.01em; }
   .p-hero__title { color: #f7dfb5; text-shadow: 0 2px 0 #7a4a1a, 0 0 50px rgba(242,177,92,0.35); }
-  .p-list li { background: linear-gradient(160deg, rgba(242,177,92,0.07), rgba(0,0,0,0.2)); border-color: rgba(242,177,92,0.2); border-radius: 6px; }
   .p-list b { color: #f7dfb5; }
-  .p-next { border-radius: 6px; border-color: rgba(242,177,92,0.25); }
 
   /* ---------- Demo ---------- */
   .dv { position: relative; height: 560px; background: radial-gradient(circle at 50% 45%, #3b2814, #0d0905 75%); overflow: hidden; user-select: none; }
@@ -76,18 +74,18 @@
   @media (max-width: 700px) { .board { width: 300px; height: 300px; left: -150px; top: -150px; } .pawn { width: 37.5px; height: 37.5px; } .log { display: none; } }
 </style>
 </head>
-<body>
+<body data-sound="delve">
 
 <nav class="nav">
-  <a class="nav__brand" href="../">szariity<span>.</span></a>
-  <div class="nav__links"><a href="../#projects">← All projects</a></div>
+  <a class="nav__brand" href="../">Szariity</a>
+  <div class="nav__links"><a href="../#personal">All projects</a></div>
 </nav>
 
 <main class="wrap">
   <header class="p-hero">
     <p class="eyebrow reveal">Tactics RPG · JavaScript · Three.js</p>
     <h1 class="p-hero__title reveal" data-delay="1">Delve</h1>
-    <p class="lead p-hero__tag reveal" data-delay="2">A tabletop tactics game built for the iPad. Every round, everyone plans their moves in secret. Then the round plays out in initiative order across a miniature 3D diorama, with real dice tumbling across the table.</p>
+    <p class="lead p-hero__tag reveal" data-delay="2">A tabletop tactics game built for iOS devices. Every round, everyone plans their moves in secret. Then the round plays out in initiative order across a miniature 3D diorama, with real dice tumbling across the table.</p>
 
     <div class="p-demo reveal" data-delay="3" style="view-transition-name: art-delve; border-radius: 6px; border-color: rgba(242,177,92,0.25)">
       <div class="dv" id="dv">
@@ -120,7 +118,7 @@
         <li class="reveal"><b>Blind planning, ordered chaos</b><span>Every round has a move stage and an action stage. Everyone commits in secret, then it all resolves by initiative. Spells take time to cast and fizzle if the caster is hit first.</span></li>
         <li class="reveal" data-delay="1"><b>An engine that only emits events</b><span>The rules engine runs headless and outputs a list of events. The renderer replays them, which made the whole game testable with automated simulated battles.</span></li>
         <li class="reveal" data-delay="2"><b>A diorama in the browser</b><span>A Three.js board with torch-lit shadows, walls that cut away towards the camera, paper-mini pawns and real polyhedral dice with lightweight physics. There's a 2D fallback when WebGL isn't available.</span></li>
-        <li class="reveal" data-delay="3"><b>Made for touch</b><span>Drag an action card onto the board to aim it, flick dice from a tray, pinch to zoom. Fog of war remembers what you've seen. It all runs offline on an iPad.</span></li>
+        <li class="reveal" data-delay="3"><b>Made for touch</b><span>Drag an action card onto the board to aim it, flick dice from a tray, pinch to zoom. Fog of war remembers what you've seen. It all runs offline, right on the device.</span></li>
       </ul>
     </section>
 
@@ -129,14 +127,15 @@
       <div class="chips reveal" data-delay="1"><span class="chip">JavaScript</span><span class="chip">Three.js</span><span class="chip">WebAudio</span><span class="chip">JSON campaigns</span><span class="chip">No build step</span></div>
     </section>
 
-    <a class="p-next reveal" href="chatdeck.html"><div><small>Next project</small><strong>ChatDeck</strong></div><span class="arrow">→</span></a>
+    <a class="p-next reveal" href="discord-tools.html"><div><small>Next project</small><strong>Discord Server Tools</strong></div><span class="arrow">→</span></a>
   </div>
 </main>
 
-<footer class="footer"><div class="wrap"><span>Szariity</span><a href="../#projects">Back to all projects</a></div></footer>
+<footer class="footer"><div class="wrap"><span>Szariity</span><a href="../#personal">Back to all projects</a></div></footer>
 
 <script type="module" src="../assets/js/main.js"></script>
 <script type="module">
+  import { sfx } from "../assets/js/main.js";
   const N = 8;
   const WALLS = new Set(["2,2", "2,3", "5,5", "5,4", "6,1"]);
   const board = document.getElementById("board");
@@ -216,13 +215,14 @@
   }
   async function rollD20() {
     die.classList.remove("rolling"); void die.offsetWidth; die.classList.add("rolling");
+    for (let k = 0; k < 7; k++) sfx.note(k * 3 % 8, { dur: 0.05, vol: 0.07, delay: k * 0.09 });
     for (let i = 0; i < 12; i++) { die.textContent = 1 + ((Math.random() * 20) | 0); await sleep(60); }
     const v = 1 + ((Math.random() * 20) | 0); die.textContent = v; await sleep(250); return v;
   }
   async function attack(a, d) {
     const roll = await rollD20();
-    if (roll >= 9) { const dmg = 1 + ((Math.random() * (a.hero ? 6 : 4)) | 0) + (roll === 20 ? 4 : 0); d.hp -= dmg; floatAt(d, roll === 20 ? `CRIT ${dmg}` : `-${dmg}`); log(`${a.name} rolls ${roll} and hits ${d.name} for ${dmg}.`); }
-    else { floatAt(d, "Miss", true); log(`${a.name} rolls ${roll}. A miss.`); }
+    if (roll >= 9) { const dmg = 1 + ((Math.random() * (a.hero ? 6 : 4)) | 0) + (roll === 20 ? 4 : 0); d.hp -= dmg; roll === 20 ? sfx.success() : sfx.note(4, { dur: 0.25 }); floatAt(d, roll === 20 ? `CRIT ${dmg}` : `-${dmg}`); log(`${a.name} rolls ${roll} and hits ${d.name} for ${dmg}.`); }
+    else { sfx.fail(); floatAt(d, "Miss", true); log(`${a.name} rolls ${roll}. A miss.`); }
     draw(); await sleep(700);
   }
 

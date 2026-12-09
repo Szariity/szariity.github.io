@@ -5,14 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Discord Server Tools · Szariity</title>
 <meta name="description" content="Discord Server Tools: whole Discord servers defined as code, plus a progression bot.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/base.css">
 <style>
   :root { --bg: #111216; --bg-2: #1e1f24; --accent: #7b86ff; --accent-2: #3ba55c; }
   body { background: radial-gradient(50% 40% at 50% 0%, rgba(123,134,255,0.16), transparent 70%), var(--bg); }
-  .p-list li { background: #1e1f24; border-color: #2b2d34; border-radius: 10px; }
 
   .ds { display: grid; grid-template-columns: 72px 230px 1fr; height: 540px; background: #313338; font-family: var(--font); font-size: 0.92rem; color: #dbdee1; }
   .ds__guilds { background: #1e1f22; display: grid; align-content: start; justify-items: center; gap: 8px; padding: 12px 0; }
@@ -41,11 +37,11 @@
   @media (max-width: 800px) { .ds { grid-template-columns: 0 0 1fr; } .ds__guilds, .ds__chan { display: none; } }
 </style>
 </head>
-<body>
+<body data-sound="discord">
 
 <nav class="nav">
-  <a class="nav__brand" href="../">szariity<span>.</span></a>
-  <div class="nav__links"><a href="../#projects">← All projects</a></div>
+  <a class="nav__brand" href="../">Szariity</a>
+  <div class="nav__links"><a href="../#personal">All projects</a></div>
 </nav>
 
 <main class="wrap">
@@ -82,11 +78,11 @@
       <div class="reveal"><p class="eyebrow">Built with</p></div>
       <div class="chips reveal" data-delay="1"><span class="chip">Node.js</span><span class="chip">discord.js</span><span class="chip">@discordjs/voice</span><span class="chip">PowerShell</span><span class="chip">Discord REST API</span></div>
     </section>
-    <a class="p-next reveal" href="../#work"><div><small>Switch to</small><strong>Work projects</strong></div><span class="arrow">→</span></a>
+    <a class="p-next reveal" href="wallmap.html"><div><small>Next project</small><strong>WallMap</strong></div><span class="arrow">→</span></a>
   </div>
 </main>
 
-<footer class="footer"><div class="wrap"><span>Szariity</span><a href="../#projects">Back to all projects</a></div></footer>
+<footer class="footer"><div class="wrap"><span>Szariity</span><a href="../#personal">Back to all projects</a></div></footer>
 
 <script type="module" src="../assets/js/main.js"></script>
 <script type="module">

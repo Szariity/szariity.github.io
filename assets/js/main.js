@@ -1,4 +1,5 @@
-// Shared behaviour for every page: scroll reveals, card tilt, tabs.
+// Shared behaviour for every page: scroll reveals, card tilt, tabs, sound.
+import { sfx } from "./sound.js";
 
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -38,7 +39,8 @@ document.querySelectorAll("[data-tabs]").forEach((group) => {
     history.replaceState(null, "", `#${b.dataset.tab}`);
   }));
   const fromHash = location.hash.slice(1);
+  if (!buttons.length) return;
   show([...buttons].some((b) => b.dataset.tab === fromHash) ? fromHash : buttons[0].dataset.tab);
 });
 
-export { reduceMotion };
+export { reduceMotion, sfx };

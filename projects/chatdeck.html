@@ -7,16 +7,13 @@
 <meta name="description" content="ChatDeck: a Minecraft mod that turns chat into a workspace with tabs, DMs, search, alerts and TPA popups.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&family=VT323&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/base.css">
 <style>
   :root { --bg: #10140f; --bg-2: #181e16; --accent: #62d86b; --accent-2: #ffd84a; --pixel: "Press Start 2P", monospace; --mc: "VT323", monospace; }
   body { background: linear-gradient(#0f1a24, var(--bg) 600px); }
   .p-hero__title { font-family: var(--pixel); font-size: clamp(2rem, 7vw, 5rem); letter-spacing: 0; color: #fff; text-shadow: 5px 5px 0 #3f3f3f; }
-  .p-list li { border-radius: 0; background: rgba(0,0,0,0.35); border: 2px solid #2b3a29; box-shadow: inset 2px 2px 0 rgba(255,255,255,0.05); }
   .p-list b { color: #ffd84a; font-family: var(--mc); font-size: 1.6rem; font-weight: 400; letter-spacing: 0.02em; }
-  .p-next { border-radius: 0; border: 2px solid #2b3a29; background: #1a2318; }
-  .p-next strong { font-family: var(--pixel); font-size: clamp(1rem, 3vw, 1.6rem); letter-spacing: 0; }
   .chip { border-radius: 0; font-family: var(--mc); font-size: 1.1rem; }
 
   /* ---------- Demo: a Minecraft-ish scene with the ChatDeck UI ---------- */
@@ -57,11 +54,11 @@
   .c-gold { color: #ffd84a; } .c-aqua { color: #55ffff; } .c-pink { color: #ff77ff; } .c-gray { color: #aaa; } .c-green { color: #62d86b; } .c-red { color: #ff5555; }
 </style>
 </head>
-<body>
+<body data-sound="chatdeck">
 
 <nav class="nav">
-  <a class="nav__brand" href="../">szariity<span>.</span></a>
-  <div class="nav__links"><a href="../#projects">← All projects</a></div>
+  <a class="nav__brand" href="../">Szariity</a>
+  <div class="nav__links"><a href="../#personal">All projects</a></div>
 </nav>
 
 <main class="wrap">
@@ -115,11 +112,11 @@
       <div class="chips reveal" data-delay="1"><span class="chip">Java</span><span class="chip">Mixins</span><span class="chip">Fabric</span><span class="chip">NeoForge</span><span class="chip">javac</span></div>
     </section>
 
-    <a class="p-next reveal" href="mousebridge.html"><div><small>Next project</small><strong>MouseBridge</strong></div><span class="arrow">→</span></a>
+    <a class="p-next reveal" href="declare.html"><div><small>Next project</small><strong>Declare</strong></div><span class="arrow">→</span></a>
   </div>
 </main>
 
-<footer class="footer"><div class="wrap"><span>Szariity</span><a href="../#projects">Back to all projects</a></div></footer>
+<footer class="footer"><div class="wrap"><span>Szariity</span><a href="../#personal">Back to all projects</a></div></footer>
 
 <script type="module" src="../assets/js/main.js"></script>
 <script type="module">

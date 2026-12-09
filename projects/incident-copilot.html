@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incident Copilot · Szariity</title>
+<meta name="description" content="Incident Copilot: a Microsoft Copilot Studio agent that triages IT incidents, searches an approved knowledge base and writes new KB articles from solved cases.">
+<link rel="stylesheet" href="../assets/css/base.css">
+<style>
+  :root { --bg: #060a14; --bg-2: #0b1222; --accent: #3b82f6; --accent-2: #14b8a6; }
+  body { background: radial-gradient(60% 40% at 30% 0%, rgba(59,130,246,0.16), transparent 70%), radial-gradient(50% 40% at 80% 10%, rgba(20,184,166,0.12), transparent 70%), var(--bg); }
+
+  .ic { display: grid; grid-template-columns: 1.25fr 1fr; min-height: 540px; background: #080e1c; }
+  .ic__chat { display: flex; flex-direction: column; border-right: 1px solid rgba(255,255,255,0.07); }
+  .ic__head { display: flex; align-items: center; gap: 10px; padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.07); font-weight: 600; }
+  .ic__logo { width: 28px; height: 28px; border-radius: 9px; background: conic-gradient(from 200deg, #3b82f6, #14b8a6, #a855f7, #3b82f6); }
+  .ic__msgs { flex: 1; padding: 20px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; max-height: 420px; }
+  .m { max-width: 82%; padding: 11px 15px; border-radius: 18px; font-size: 0.95rem; line-height: 1.4; animation: pop .45s var(--ease) both; }
+  .m.bot { background: rgba(255,255,255,0.07); border-bottom-left-radius: 6px; }
+  .m.me { align-self: flex-end; background: linear-gradient(135deg, #2563eb, #0d9488); border-bottom-right-radius: 6px; }
+  .m.sys { align-self: center; background: none; color: #7c8aa5; font-size: 0.8rem; padding: 2px; }
+  .m.typing { display: flex; gap: 5px; padding: 15px; }
+  .m.typing i { width: 7px; height: 7px; border-radius: 50%; background: #7c8aa5; animation: dot 1s infinite; }
+  .m.typing i:nth-child(2) { animation-delay: .15s; } .m.typing i:nth-child(3) { animation-delay: .3s; }
+  @keyframes dot { 50% { opacity: .2; transform: translateY(-3px); } }
+  @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+  .ic__choices { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 20px 18px; min-height: 52px; }
+  .ic__choices button { font: 500 0.88rem var(--font); color: #e5edff; background: transparent; border: 1px solid rgba(96,165,250,0.6); border-radius: 999px; padding: 8px 14px; cursor: pointer; transition: background .2s; }
+  .ic__choices button:hover { background: rgba(59,130,246,0.18); }
+
+  .ic__side { padding: 20px; display: grid; gap: 14px; align-content: start; }
+  .ic__side h4 { margin: 0; font: 600 0.72rem var(--font); letter-spacing: .08em; text-transform: uppercase; color: #7c8aa5; }
+  .step { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; color: #5b6880; transition: color .4s; }
+  .step::before { content: ""; width: 10px; height: 10px; border-radius: 50%; border: 2px solid currentColor; flex: none; transition: background .4s; }
+  .step.on { color: #e5edff; } .step.on::before { background: #14b8a6; border-color: #14b8a6; box-shadow: 0 0 12px #14b8a6; }
+  .fields { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font: 0.8rem var(--mono); background: rgba(255,255,255,0.03); border-radius: 12px; padding: 12px; }
+  .fields span:nth-child(odd) { color: #7c8aa5; } .fields span:nth-child(even) { color: #5eead4; min-height: 1em; }
+  .kb { border-radius: 14px; padding: 14px; background: #f8fafc; color: #0f172a; font-size: 0.82rem; opacity: 0; transform: translateY(10px); transition: opacity .6s, transform .6s var(--ease); }
+  .kb.show { opacity: 1; transform: none; }
+  .kb b { display: block; font-size: 0.95rem; margin-bottom: 6px; }
+  .kb small { display: inline-block; margin-bottom: 8px; padding: 2px 8px; border-radius: 999px; background: #fef3c7; color: #92400e; font-weight: 600; }
+  .kb ol { margin: 6px 0 0; padding-left: 18px; }
+  @media (max-width: 820px) { .ic { grid-template-columns: 1fr; } .ic__chat { border-right: 0; border-bottom: 1px solid rgba(255,255,255,0.07); } }
+</style>
+</head>
+<body data-sound="copilot">
+
+<nav class="nav">
+  <a class="nav__brand" href="../">Szariity</a>
+  <div class="nav__links"><a href="../#work">Work projects</a></div>
+</nav>
+
+<main class="wrap">
+  <header class="p-hero">
+    <p class="eyebrow reveal">Work project · Copilot Studio · Power Automate · SharePoint</p>
+    <h1 class="p-hero__title reveal" data-delay="1">Incident Copilot</h1>
+    <p class="lead p-hero__tag reveal" data-delay="2">An AI agent for the IT service desk. It listens to the problem, checks for outages, finds the right fix in the knowledge base, and when it solves something new, it writes the article itself.</p>
+
+    <div class="p-demo reveal" data-delay="3" style="view-transition-name: art-copilot">
+      <div class="ic">
+        <div class="ic__chat">
+          <div class="ic__head"><span class="ic__logo"></span>IT Help</div>
+          <div class="ic__msgs" id="msgs"></div>
+          <div class="ic__choices" id="choices"></div>
+        </div>
+        <div class="ic__side">
+          <h4>Agent flow</h4>
+          <div class="step" data-s="0">Capture the incident</div>
+          <div class="step" data-s="1">Parse into structured fields</div>
+          <div class="step" data-s="2">Check service health</div>
+          <div class="step" data-s="3">Search approved knowledge base</div>
+          <div class="step" data-s="4">Guide or diagnose</div>
+          <div class="step" data-s="5">Draft a KB article, or escalate</div>
+          <h4>Parsed incident</h4>
+          <div class="fields" id="fields"></div>
+          <div class="kb" id="kb"></div>
+        </div>
+      </div>
+      <span class="p-demo__hint" style="top:12px; bottom:auto">Sample conversation · pick a reply</span>
+    </div>
+  </header>
+
+  <div class="p-body">
+    <section class="p-grid">
+      <div class="reveal"><p class="eyebrow">The idea</p><h2>Every solved ticket should make the next one faster.</h2></div>
+      <p class="lead reveal" data-delay="1">Service desks answer the same questions again and again, and the fixes live in people's heads. This agent turns that around. It answers from a curated, approved knowledge base first. When it works through something the knowledge base doesn't cover, it drafts a new article in a fixed, agent-friendly format and sends it for approval. The knowledge base keeps growing.</p>
+    </section>
+    <section class="p-grid">
+      <div class="reveal"><p class="eyebrow">How it works</p><h2>A real agent, not a FAQ bot.</h2></div>
+      <ul class="p-list">
+        <li class="reveal"><b>Structured understanding</b><span>A generative step turns a free-text complaint into strict JSON: affected system, symptoms, error code, impact and what's already been tried.</span></li>
+        <li class="reveal" data-delay="1"><b>Outage-aware</b><span>Before troubleshooting anything, it checks Microsoft 365 service health so nobody wastes time fixing an outage.</span></li>
+        <li class="reveal" data-delay="2"><b>Only approved answers</b><span>It searches a SharePoint knowledge base and only uses articles marked Approved. Drafts go through a Power Automate approval flow first.</span></li>
+        <li class="reveal" data-delay="3"><b>Always a way out</b><span>It asks one diagnostic question at a time, and the user can ask for a person whenever they like. Escalations arrive with everything already filled in.</span></li>
+      </ul>
+    </section>
+    <section class="p-grid">
+      <div class="reveal"><p class="eyebrow">Built with</p></div>
+      <div class="chips reveal" data-delay="1"><span class="chip">Copilot Studio</span><span class="chip">Generative AI</span><span class="chip">Power Automate</span><span class="chip">SharePoint Online</span><span class="chip">Microsoft 365</span></div>
+    </section>
+    <a class="p-next reveal" href="app-packager.html"><div><small>Next project</small><strong>App Packager</strong></div><span class="arrow">→</span></a>
+  </div>
+</main>
+
+<footer class="footer"><div class="wrap"><span>Szariity</span><a href="../#work">Back to work projects</a></div></footer>
+
+<script type="module" src="../assets/js/main.js"></script>
+<script type="module">
+  import { sfx } from "../assets/js/main.js";
+  const msgs = document.getElementById("msgs"), choices = document.getElementById("choices");
+  const fields = document.getElementById("fields"), kb = document.getElementById("kb");
+  const steps = [...document.querySelectorAll(".step")];
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const F = ["AffectedSystem", "Symptoms", "ErrorCode", "UserImpact", "TriedAlready"];
+  const showFields = (v = {}) => fields.innerHTML = F.map((k) => `<span>${k}</span><span>${v[k] ?? ""}</span>`).join("");
+  const step = (n) => steps.forEach((s, i) => s.classList.toggle("on", i <= n));
+
+  function say(text, who = "bot") { const d = document.createElement("div"); d.className = `m ${who}`; d.innerHTML = text; msgs.append(d); msgs.scrollTop = msgs.scrollHeight; return d; }
+  async function bot(text, ms = 900) { const t = say("<i></i><i></i><i></i>"); t.classList.add("typing"); await wait(ms); t.remove(); sfx.note(7, { dur: 0.15, vol: 0.06 }); say(text); }
+  function ask(opts) { return new Promise((res) => { choices.innerHTML = ""; opts.forEach((o) => { const b = document.createElement("button"); b.textContent = o; b.onclick = () => { choices.innerHTML = ""; say(o, "me"); res(o); }; choices.append(b); }); }); }
+
+  async function run() {
+    msgs.innerHTML = ""; kb.classList.remove("show"); showFields(); step(-1);
+    await bot("Hi! What's going wrong today?", 600); step(0);
+    await ask(["Outlook keeps asking for my password since this morning"]);
+    step(1); await wait(500);
+    showFields({ AffectedSystem: "Outlook", Symptoms: "repeated sign-in prompt", ErrorCode: "none", UserImpact: "can't send mail", TriedAlready: "nothing" });
+    say("Parsed the incident", "sys");
+    step(2); await bot("Checking Microsoft 365 service health… no active incidents for Exchange Online. So it's probably your device.", 1200);
+    step(3); await bot("I found an approved article: <b>Outlook repeatedly prompts for credentials</b>. Quick question first: did you change your password recently?", 1100);
+    step(4);
+    const a = await ask(["Yes, yesterday", "No"]);
+    if (a.startsWith("Yes")) {
+      await bot("That's the usual cause. Open <b>Credential Manager</b>, remove the saved Outlook and Office entries, then restart Outlook and sign in once.", 1100);
+    } else {
+      await bot("Let's reset the sign-in token. Close Outlook, sign out of Office from <b>File › Account</b>, then sign back in.", 1100);
+    }
+    const r = await ask(["That fixed it 🎉", "Still broken"]);
+    step(5);
+    if (r.startsWith("That")) {
+      await bot("Great! I've drafted a KB article from this conversation and sent it for approval.", 900);
+      kb.innerHTML = `<small>Draft · Pending approval</small><b>Outlook asks for password after a password change</b>Symptom: repeated credential prompt, no service incident.<ol><li>Open Credential Manager.</li><li>Remove the saved Office and Outlook credentials.</li><li>Restart Outlook and sign in once.</li></ol>`;
+      kb.classList.add("show"); sfx.success();
+    } else {
+      await bot("No problem. I've escalated to the service desk with everything we covered, so you won't have to explain it again.", 900);
+    }
+    await ask(["Start over"]); run();
+  }
+  run();
+</script>
+</body>
+</html>
