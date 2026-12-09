@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tandem · Szariity</title>
+<meta name="description" content="Tandem: a personal companion iOS app for Plan, Money, Focus and Train, built entirely from Windows.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/base.css">
+<style>
+  :root { --bg: #0b0e14; --bg-2: #121722; --accent: #5b8def; --accent-2: #2dd4a7; --plan: #5b8def; --money: #2dd4a7; --focus: #9b7bff; --train: #ff8a5b; --tint: var(--plan); }
+  body { background: radial-gradient(40% 40% at 70% 20%, color-mix(in srgb, var(--tint) 18%, transparent), transparent 70%), var(--bg); transition: background .6s; }
+  .p-hero__title { color: #f3f5f9; }
+  .p-hero__title span { color: var(--tint); transition: color .5s; }
+  .p-list li { background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.08); border-radius: 22px; backdrop-filter: blur(20px); }
+
+  .td { position: relative; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 30px; padding: 40px; background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--tint) 25%, transparent), transparent 60%), #080b10; transition: background .6s; min-height: 620px; }
+  .td__side { color: var(--muted); font-size: 0.95rem; display: grid; gap: 16px; }
+  .td__side b { color: var(--text); font-family: var(--display); font-size: 1.3rem; display: block; }
+  .phone { width: 300px; height: 620px; border-radius: 48px; padding: 12px; background: #1a1d24; box-shadow: 0 0 0 2px #2a2e38, 0 40px 80px -20px rgba(0,0,0,0.8); }
+  .phone__screen { position: relative; width: 100%; height: 100%; border-radius: 38px; overflow: hidden; background: #0b0e14; font-family: var(--font); }
+  .phone__notch { position: absolute; left: 50%; top: 10px; width: 100px; height: 28px; margin-left: -50px; border-radius: 20px; background: #000; z-index: 3; }
+  .phone__glow { position: absolute; width: 260px; height: 260px; border-radius: 50%; top: -80px; right: -80px; background: var(--tint); filter: blur(70px); opacity: .35; transition: background .5s; }
+  .view { position: absolute; inset: 56px 16px 84px; display: grid; align-content: start; gap: 12px; animation: viewIn .45s cubic-bezier(.2,.8,.3,1); }
+  @keyframes viewIn { from { opacity: 0; transform: translateY(14px) scale(.98); } }
+  .view h3 { font: 700 1.7rem var(--font); letter-spacing: -0.02em; }
+  .view small { color: #8a93a6; font-size: 0.78rem; }
+  .gcard { border-radius: 20px; padding: 14px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(20px); }
+  .row { display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; padding: 6px 0; }
+  .row + .row { border-top: 1px solid rgba(255,255,255,0.06); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--tint); display: inline-block; margin-right: 8px; }
+  .check { width: 18px; height: 18px; border-radius: 6px; border: 2px solid var(--tint); display: inline-grid; place-items: center; margin-right: 10px; cursor: pointer; vertical-align: middle; }
+  .check.on { background: var(--tint); }
+  .check.on::after { content: "✓"; color: #000; font-size: 0.7rem; font-weight: 700; }
+  .big { font: 700 2.2rem var(--font); letter-spacing: -0.03em; }
+  .pos { color: #2dd4a7; } .neg { color: #ff6b6b; }
+  .bars { display: flex; align-items: end; gap: 6px; height: 70px; margin-top: 8px; }
+  .bars i { flex: 1; border-radius: 4px; background: var(--tint); opacity: .8; animation: grow .6s both; transform-origin: bottom; }
+  @keyframes grow { from { transform: scaleY(0); } }
+  .ring { width: 170px; height: 170px; margin: 10px auto; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--tint) calc(var(--p) * 1%), rgba(255,255,255,0.08) 0); position: relative; cursor: pointer; }
+  .ring::before { content: ""; position: absolute; inset: 12px; border-radius: 50%; background: #0e121a; }
+  .ring span { position: relative; font: 700 2rem var(--font); }
+  .ring small { position: relative; display: block; text-align: center; }
+  .tabbar { position: absolute; left: 12px; right: 12px; bottom: 14px; height: 60px; border-radius: 22px; display: grid; grid-template-columns: repeat(4, 1fr); background: rgba(30,34,44,0.75); border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(20px); }
+  .tabbar button { font: 600 0.68rem var(--font); color: #8a93a6; background: none; border: 0; cursor: pointer; display: grid; place-items: center; gap: 2px; padding: 8px 0; }
+  .tabbar button i { font-style: normal; font-size: 1.1rem; }
+  .tabbar button[aria-selected="true"] { color: var(--tint); }
+  @media (max-width: 900px) { .td { grid-template-columns: 1fr; justify-items: center; } .td__side { text-align: center; } }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav__brand" href="../">szariity<span>.</span></a>
+  <div class="nav__links"><a href="../#projects">← All projects</a></div>
+</nav>
+
+<main class="wrap">
+  <header class="p-hero">
+    <p class="eyebrow reveal">iOS app · Swift · SwiftUI · GRDB · WidgetKit</p>
+    <h1 class="p-hero__title reveal" data-delay="1">Tandem<span>.</span></h1>
+    <p class="lead p-hero__tag reveal" data-delay="2">One calm app for the four things I check every day: <b style="color:var(--plan)">Plan</b>, <b style="color:var(--money)">Money</b>, <b style="color:var(--focus)">Focus</b> and <b style="color:var(--train)">Train</b>. It's native iOS, with a glassy dark design system, and I built it without ever owning a Mac.</p>
+
+    <div class="p-demo reveal" data-delay="3" style="view-transition-name: art-tandem">
+      <div class="td" id="td">
+        <div class="td__side"><div><b>Calm Glass</b>A design system of frosted cards, ambient glows and soft springs. Each area has its own colour, and the whole app shifts when you switch.</div><div><b>Widgets</b>A WidgetKit extension for glanceable home-screen widgets.</div></div>
+        <div class="phone"><div class="phone__screen"><div class="phone__notch"></div><div class="phone__glow"></div><div id="view"></div>
+          <nav class="tabbar" id="tabbar">
+            <button data-t="plan"><i>◷</i>Plan</button><button data-t="money"><i>◈</i>Money</button><button data-t="focus"><i>◉</i>Focus</button><button data-t="train"><i>▲</i>Train</button>
+          </nav></div></div>
+        <div class="td__side"><div><b>Sync</b>A small sync server keeps the phone and (soon) a Windows app in step.</div><div><b>Shared core</b>All the business logic lives in a pure-Swift package that's tested on its own.</div></div>
+      </div>
+      <span class="p-demo__hint">Tap the tabs · tick a task · tap the focus ring</span>
+    </div>
+  </header>
+
+  <div class="p-body">
+    <section class="p-grid">
+      <div class="reveal"><p class="eyebrow">The hard parts</p><h2>Shipping iOS from a Windows desk.</h2></div>
+      <ul class="p-list">
+        <li class="reveal"><b>No Mac, no problem</b><span>The Xcode project is generated from a spec file. Every push builds the app in GitHub Actions on a macOS runner, which produces an installable IPA that I sideload onto my phone.</span></li>
+        <li class="reveal" data-delay="1"><b>Logic you can test anywhere</b><span>Models, money maths and scheduling live in a Foundation-only Swift package, so the tests run without any Apple SDK.</span></li>
+        <li class="reveal" data-delay="2"><b>One design system, many apps</b><span>The same shell and Calm Glass components now power FamilyApp (a parent–child chores and pocket-money app in progress) and Declare.</span></li>
+      </ul>
+    </section>
+    <section class="p-grid">
+      <div class="reveal"><p class="eyebrow">Built with</p></div>
+      <div class="chips reveal" data-delay="1"><span class="chip">Swift</span><span class="chip">SwiftUI</span><span class="chip">GRDB</span><span class="chip">WidgetKit</span><span class="chip">XcodeGen</span><span class="chip">GitHub Actions</span><span class="chip">Azure</span></div>
+    </section>
+    <a class="p-next reveal" href="declare.html"><div><small>Next project</small><strong>Declare</strong></div><span class="arrow">→</span></a>
+  </div>
+</main>
+
+<footer class="footer"><div class="wrap"><span>Szariity</span><a href="../#projects">Back to all projects</a></div></footer>
+
+<script type="module" src="../assets/js/main.js"></script>
+<script type="module">
+  const view = document.getElementById("view");
+  const tabs = document.querySelectorAll("#tabbar button");
+  let focusP = 0, focusTimer = null;
+  const VIEWS = {
+    plan: () => `<small>Friday</small><h3>Today</h3>
+      <div class="gcard">${["Review sprint board", "Gym · push day", "Call the bank", "Read 20 pages"].map((t, i) => `<div class="row"><span><span class="check${i === 0 ? " on" : ""}"></span>${t}</span><small>${["9:00", "12:30", "15:00", "21:00"][i]}</small></div>`).join("")}</div>
+      <div class="gcard"><small>Up next</small><div class="row"><span><span class="dot"></span>Gym · push day</span><small>in 2h</small></div></div>`,
+    money: () => `<small>This month</small><h3>Money</h3>
+      <div class="gcard"><small>Left to spend</small><div class="big">R 4 820</div><div class="bars">${[40, 65, 30, 80, 55, 90, 45].map((h, i) => `<i style="height:${h}%; animation-delay:${i * 0.05}s"></i>`).join("")}</div></div>
+      <div class="gcard">${[["Groceries", "−R 612", "neg"], ["Salary", "+R 18 400", "pos"], ["Coffee", "−R 48", "neg"]].map(([a, b, c]) => `<div class="row"><span>${a}</span><span class="${c}">${b}</span></div>`).join("")}</div>`,
+    focus: () => `<small>Deep work</small><h3>Focus</h3>
+      <div class="ring" id="ring" style="--p:${focusP}"><div><span id="ringT">${Math.round(25 - focusP / 4)}:00</span><small>${focusTimer ? "tap to pause" : "tap to start"}</small></div></div>
+      <div class="gcard"><div class="row"><span>Streak</span><span>🔥 6 days</span></div><div class="row"><span>Today</span><span>1h 40m</span></div></div>`,
+    train: () => `<small>Week 3 · Strength</small><h3>Train</h3>
+      <div class="gcard">${[["Bench press", "4 × 8 · 70kg"], ["Overhead press", "3 × 10 · 40kg"], ["Dips", "3 × 12"]].map(([a, b]) => `<div class="row"><span><span class="dot"></span>${a}</span><small>${b}</small></div>`).join("")}</div>
+      <div class="gcard"><small>Volume this week</small><div class="bars">${[50, 70, 0, 85, 60, 0, 0].map((h, i) => `<i style="height:${Math.max(h, 4)}%; opacity:${h ? 0.85 : 0.2}; animation-delay:${i * 0.05}s"></i>`).join("")}</div></div>`,
+  };
+  function show(t) {
+    document.documentElement.style.setProperty("--tint", `var(--${t})`);
+    tabs.forEach((b) => b.setAttribute("aria-selected", String(b.dataset.t === t)));
+    view.className = "view"; view.innerHTML = VIEWS[t](); void view.offsetWidth; view.style.animation = "none"; view.offsetHeight; view.style.animation = "";
+    current = t;
+  }
+  let current = "plan";
+  tabs.forEach((b) => b.addEventListener("click", () => show(b.dataset.t)));
+  view.addEventListener("click", (e) => {
+    const c = e.target.closest(".check"); if (c) c.classList.toggle("on");
+    if (e.target.closest("#ring")) {
+      if (focusTimer) { clearInterval(focusTimer); focusTimer = null; }
+      else focusTimer = setInterval(() => { focusP = (focusP + 1) % 101; if (current === "focus") { const r = document.getElementById("ring"); r.style.setProperty("--p", focusP); document.getElementById("ringT").textContent = `${Math.max(0, Math.round(25 - focusP / 4))}:00`; } }, 120);
+      if (current === "focus") show("focus");
+    }
+  });
+  show("plan");
+</script>
+</body>
+</html>

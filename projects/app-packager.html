@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App Packager · Szariity</title>
+<meta name="description" content="App Packager: tests application installers in a clean VM and produces everything needed to deploy them with Intune.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/base.css">
+<style>
+  :root { --bg: #030805; --bg-2: #07110a; --accent: #4ade80; --accent-2: #a3e635; }
+  body { background: radial-gradient(50% 40% at 50% 0%, rgba(74,222,128,0.1), transparent 70%), var(--bg); }
+  body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 100; background: repeating-linear-gradient(transparent 0 2px, rgba(0,0,0,0.12) 2px 3px); }
+  .p-hero__title { font-family: var(--mono); font-weight: 700; letter-spacing: -0.04em; color: #4ade80; text-shadow: 0 0 30px rgba(74,222,128,0.45); }
+  .p-hero__title::before { content: "> "; color: #2f6b45; }
+  h2 { font-family: var(--mono); letter-spacing: -0.03em; }
+  .p-list li { border-radius: 4px; border-color: rgba(74,222,128,0.2); background: rgba(74,222,128,0.03); font-family: var(--font); }
+  .p-list b { font-family: var(--mono); color: #4ade80; }
+  .p-next { border-radius: 4px; }
+
+  .ap { display: grid; grid-template-columns: 1fr 1.2fr; min-height: 520px; background: #020604; font-family: var(--mono); font-size: 0.85rem; }
+  .ap__left { padding: 26px; border-right: 1px solid rgba(74,222,128,0.15); display: grid; align-content: start; gap: 14px; }
+  .drop { border: 2px dashed rgba(74,222,128,0.35); border-radius: 10px; padding: 22px; text-align: center; color: #86efac; cursor: pointer; transition: background .2s, border-color .2s; }
+  .drop:hover, .drop.hot { background: rgba(74,222,128,0.07); border-color: #4ade80; }
+  .drop b { display: block; font-size: 1rem; margin-bottom: 4px; color: #d9fbe6; }
+  .picks { display: grid; gap: 6px; }
+  .picks button { font: inherit; text-align: left; color: #b7f5cc; background: rgba(255,255,255,0.03); border: 1px solid rgba(74,222,128,0.2); border-radius: 6px; padding: 8px 10px; cursor: pointer; }
+  .picks button:hover { border-color: #4ade80; }
+  .steps { display: grid; gap: 8px; margin-top: 6px; }
+  .step { display: flex; align-items: center; gap: 10px; color: #3f6b50; transition: color .3s; }
+  .step i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid currentColor; flex: none; }
+  .step.run { color: #a3e635; } .step.run i { border-top-color: transparent; animation: spin .8s linear infinite; }
+  .step.done { color: #4ade80; } .step.done i { background: #4ade80; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .ap__term { padding: 22px 24px; color: #86efac; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; text-shadow: 0 0 8px rgba(74,222,128,0.35); }
+  .ap__term div { white-space: pre-wrap; word-break: break-word; animation: ln .2s; }
+  @keyframes ln { from { opacity: 0; } }
+  .dim { color: #3f6b50; } .ok { color: #4ade80; } .warn { color: #facc15; } .key { color: #d9fbe6; }
+  .result { border: 1px solid rgba(74,222,128,0.35); border-radius: 8px; padding: 12px 14px; margin-top: 8px; background: rgba(74,222,128,0.05); }
+  @media (max-width: 800px) { .ap { grid-template-columns: 1fr; } .ap__term { min-height: 320px; } }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav__brand" href="../">szariity<span>.</span></a>
+  <div class="nav__links"><a href="../#work">← Work projects</a></div>
+</nav>
+
+<main class="wrap">
+  <header class="p-hero">
+    <p class="eyebrow reveal">Work project · Desktop app · PowerShell / .NET</p>
+    <h1 class="p-hero__title reveal" data-delay="1">App Packager</h1>
+    <p class="lead p-hero__tag reveal" data-delay="2">Packaging an app for Intune used to mean hours of trial and error: which silent switch works, what to detect, how to uninstall cleanly. App Packager takes the installer, tests it in a throwaway Windows machine, and hands back the answers, already tested.</p>
+
+    <div class="p-demo reveal" data-delay="3" style="view-transition-name: art-packager; border-radius: 6px; border-color: rgba(74,222,128,0.25)">
+      <div class="ap">
+        <div class="ap__left">
+          <div class="drop" id="drop"><b>Drop an installer</b>or pick a sample below</div>
+          <div class="picks" id="picks">
+            <button data-app="msi">📦 ExampleViewer-4.2.msi</button>
+            <button data-app="exe">⚙️ DesignSuite_Setup.exe (InstallShield)</button>
+            <button data-app="inno">🧩 TinyNotes-setup.exe (Inno)</button>
+          </div>
+          <div class="steps" id="steps"></div>
+        </div>
+        <div class="ap__term" id="term"><div class="dim">app-packager v2 · waiting for an installer…</div></div>
+      </div>
+      <span class="p-demo__hint" style="top:12px; bottom:auto">Pick a sample installer to package it</span>
+    </div>
+  </header>
+
+  <div class="p-body">
+    <section class="p-grid">
+      <div class="reveal"><p class="eyebrow">What it produces</p><h2>Everything a deployment needs.</h2></div>
+      <ul class="p-list">
+        <li class="reveal"><b>Silent install & uninstall</b><span>It detects the installer technology (MSI, InstallShield, Inno, NSIS and more), tries the known silent switches and keeps the ones that actually work.</span></li>
+        <li class="reveal" data-delay="1"><b>Tested detection rules</b><span>It watches what the install changed (files, registry, uninstall keys) and writes detection rules that are verified against a real install and uninstall.</span></li>
+        <li class="reveal" data-delay="2"><b>Wrappers and fallbacks</b><span>It builds InstallShield response-file wrapper executables and fallback uninstall scripts for the installers that don't play nicely.</span></li>
+        <li class="reveal" data-delay="3"><b>Known-issue findings</b><span>Reboots, UI prompts, per-user installs and other gotchas are flagged before they become a failed deployment.</span></li>
+      </ul>
+    </section>
+    <section class="p-grid">
+      <div class="reveal"><p class="eyebrow">How it works</p></div>
+      <p class="lead reveal" data-delay="1">Every test runs in a fresh Windows Sandbox or Hyper-V lab VM, so results never depend on what's already on a machine. A desktop app drives the whole flow, and the same PowerShell engine is available for automation.</p>
+    </section>
+    <section class="p-grid">
+      <div class="reveal"><p class="eyebrow">Built with</p></div>
+      <div class="chips reveal" data-delay="1"><span class="chip">PowerShell</span><span class="chip">C# / .NET</span><span class="chip">Windows Sandbox</span><span class="chip">Hyper-V</span><span class="chip">Intune Win32 apps</span><span class="chip">Patch My PC</span></div>
+    </section>
+    <a class="p-next reveal" href="intune-toolkit.html"><div><small>Next project</small><strong>Intune Toolkit</strong></div><span class="arrow">→</span></a>
+  </div>
+</main>
+
+<footer class="footer"><div class="wrap"><span>Szariity</span><a href="../#work">Back to work projects</a></div></footer>
+
+<script type="module" src="../assets/js/main.js"></script>
+<script type="module">
+  const term = document.getElementById("term"), steps = document.getElementById("steps");
+  const STEPS = ["Identify installer", "Boot clean sandbox", "Try silent switches", "Capture changes", "Verify detection", "Test uninstall", "Write package"];
+  const APPS = {
+    msi: { name: "ExampleViewer-4.2.msi", tech: "Windows Installer (MSI)", install: 'msiexec /i "ExampleViewer-4.2.msi" /qn /norestart', uninstall: "msiexec /x {6F1C…A3B2} /qn", detect: "MSI product code {6F1C…A3B2}, version ≥ 4.2.0", issue: null },
+    exe: { name: "DesignSuite_Setup.exe", tech: "InstallShield (Basic MSI wrapper)", install: 'DesignSuite_Setup.exe /s /v"/qn REBOOT=ReallySuppress"', uninstall: "fallback-uninstall.ps1 (generated)", detect: 'File C:\\Program Files\\DesignSuite\\ds.exe, version ≥ 11.0', issue: "Requests a reboot. Suppressed and flagged." },
+    inno: { name: "TinyNotes-setup.exe", tech: "Inno Setup", install: "TinyNotes-setup.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART", uninstall: '"%ProgramFiles%\\TinyNotes\\unins000.exe" /VERYSILENT', detect: "Registry HKLM\\…\\Uninstall\\TinyNotes_is1 DisplayVersion ≥ 3.1", issue: "Per-user shortcut created. Moved to all users." },
+  };
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const line = (html, cls = "") => { const d = document.createElement("div"); d.className = cls; d.innerHTML = html; term.appendChild(d); while (term.children.length > 16) term.firstChild.remove(); };
+  let busy = false;
+  async function run(key) {
+    if (busy) return; busy = true;
+    const a = APPS[key];
+    term.innerHTML = "";
+    steps.innerHTML = STEPS.map((s) => `<div class="step"><i></i>${s}</div>`).join("");
+    const el = [...steps.children];
+    const LOG = [
+      [`$ Invoke-Package -Path .\\${a.name}`, "key"], [`detected: ${a.tech}`, "ok"],
+      ["starting Windows Sandbox (clean snapshot)…", "dim"], ["sandbox ready in 14.2s", "ok"],
+      [`try: ${a.install}`, ""], ["exit code 0 · no UI shown", "ok"],
+      ["diffing file system + registry…", "dim"], ["412 files, 38 registry keys, 1 uninstall entry", ""],
+      [`detection: ${a.detect}`, ""], ["detection verified after install ✓ and after uninstall ✓", "ok"],
+      [`uninstall: ${a.uninstall}`, ""], ["clean uninstall, no leftovers", "ok"],
+      ["writing package folder + report…", "dim"],
+    ];
+    for (let i = 0; i < STEPS.length; i++) {
+      el[i].className = "step run";
+      for (const [t, c] of LOG.slice(i * 2, i * 2 + 2)) { line(t.replace(/</g, "&lt;"), c); await sleep(330); }
+      if (i === 3 && a.issue) { line(`! ${a.issue}`, "warn"); await sleep(300); }
+      el[i].className = "step done";
+    }
+    line(`<div class="result"><span class="key">✓ ${a.name} ready for Intune</span><br>install   ${a.install.replace(/</g, "&lt;")}<br>uninstall ${a.uninstall}<br>detect    ${a.detect}</div>`, "ok");
+    busy = false;
+  }
+  document.querySelectorAll("#picks button").forEach((b) => b.addEventListener("click", () => run(b.dataset.app)));
+  const drop = document.getElementById("drop");
+  drop.addEventListener("click", () => run("msi"));
+  drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("hot"); });
+  drop.addEventListener("dragleave", () => drop.classList.remove("hot"));
+  drop.addEventListener("drop", (e) => { e.preventDefault(); drop.classList.remove("hot"); run("exe"); });
+</script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Szariity · I build things that feel good to use</title>
+<meta name="description" content="Portfolio of Szariity: Windows shells, projection mapping, games, Minecraft mods, iOS apps and the tools behind them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/home.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav__brand" href="./">szariity<span>.</span></a>
+  <div class="nav__links">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="https://github.com/Szariity" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="wrap hero__inner">
+    <p class="eyebrow reveal">Hi, I'm Szariity</p>
+    <h1 class="hero__title reveal" data-delay="1">
+      I build things that<br>
+      <span class="morph" id="morph">feel good to use.</span>
+    </h1>
+    <p class="lead reveal" data-delay="2">
+      Desktop shells, projection mapping, tabletop games, Minecraft mods, iOS apps,
+      and the automation that keeps a fleet of Windows machines in line.
+      Every project here started as <em>"I wish this existed"</em>.
+    </p>
+    <div class="hero__cta reveal" data-delay="3">
+      <a class="btn" href="#projects">See the work <span aria-hidden="true">→</span></a>
+      <a class="btn btn--ghost" href="#about">About me</a>
+    </div>
+  </div>
+  <div class="hero__scroll" aria-hidden="true"><span></span></div>
+</header>
+
+<!-- ============ ABOUT ============ -->
+<section class="about" id="about">
+  <div class="wrap">
+    <p class="eyebrow reveal">About</p>
+    <h2 class="reveal" data-delay="1">Half systems engineer,<br>half <span class="grad">tinkerer</span>.</h2>
+
+    <div class="about__grid">
+      <article class="about__card reveal" data-delay="1">
+        <div class="about__icon">☀</div>
+        <h3>By day</h3>
+        <p>I work in endpoint management: packaging applications, automating Microsoft Intune and
+           building the tooling that turns slow, manual IT work into something you can trust to run itself.</p>
+      </article>
+      <article class="about__card reveal" data-delay="2">
+        <div class="about__icon">☾</div>
+        <h3>By night</h3>
+        <p>I build what I want to use myself: a glass shell for my desk setup, a projector rig for my wall,
+           a tactics game for my iPad, a chat mod for my Minecraft server. If it's fun, I'll make it.</p>
+      </article>
+      <article class="about__card reveal" data-delay="3">
+        <div class="about__icon">✦</div>
+        <h3>What I care about</h3>
+        <p>Polish you can feel. Smooth motion, honest feedback and no dead ends.
+           And tools that are a pleasure to use, not just tools that technically work.</p>
+      </article>
+    </div>
+
+    <div class="stack reveal">
+      <p class="eyebrow">Toolbox</p>
+      <div class="marquee" aria-label="Languages and tools">
+        <div class="marquee__track">
+          <span>C#</span><span>.NET</span><span>WPF</span><span>PowerShell</span><span>JavaScript</span><span>Three.js</span>
+          <span>Electron</span><span>Swift</span><span>SwiftUI</span><span>Java</span><span>Node.js</span><span>Intune</span>
+          <span>Win32 / DWM</span><span>GitHub Actions</span><span>Hyper-V</span><span>discord.js</span>
+          <span aria-hidden="true">C#</span><span aria-hidden="true">.NET</span><span aria-hidden="true">WPF</span><span aria-hidden="true">PowerShell</span><span aria-hidden="true">JavaScript</span><span aria-hidden="true">Three.js</span>
+          <span aria-hidden="true">Electron</span><span aria-hidden="true">Swift</span><span aria-hidden="true">SwiftUI</span><span aria-hidden="true">Java</span><span aria-hidden="true">Node.js</span><span aria-hidden="true">Intune</span>
+          <span aria-hidden="true">Win32 / DWM</span><span aria-hidden="true">GitHub Actions</span><span aria-hidden="true">Hyper-V</span><span aria-hidden="true">discord.js</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section class="projects" id="projects">
+  <div class="wrap" data-tabs>
+    <div class="projects__head">
+      <div>
+        <p class="eyebrow reveal">Projects</p>
+        <h2 class="reveal" data-delay="1">Pick a world.</h2>
+        <p class="lead reveal" data-delay="2">Each project has its own page, and each page takes on that project's look. Hover a card for a preview.</p>
+      </div>
+      <div class="switch reveal" role="tablist" aria-label="Project type">
+        <button role="tab" data-tab="personal">Personal</button>
+        <button role="tab" data-tab="work">Work</button>
+      </div>
+    </div>
+
+    <div class="cards" data-panel="personal" role="tabpanel">
+      <a class="card" href="projects/glass-shell.html" data-tilt style="--c:#c99cff">
+        <div class="card__art art-glass" style="view-transition-name: art-glass"><i></i><b></b></div>
+        <div class="card__text"><span class="card__kind">Windows shell · C# / WPF</span><h3>Glass Shell</h3><p>A glass dock, Dynamic Island and status bar that replace the Windows taskbar across two stacked ultrawides.</p></div>
+      </a>
+      <a class="card" href="projects/wallmap.html" data-tilt style="--c:#ff5fd2">
+        <div class="card__art art-wallmap" style="view-transition-name: art-wallmap"><i></i></div>
+        <div class="card__text"><span class="card__kind">Projection mapping · Electron</span><h3>WallMap</h3><p>Turn any wall into a canvas. Warp shapes to fit, then fill them with visuals and live widgets.</p></div>
+      </a>
+      <a class="card" href="projects/delve.html" data-tilt style="--c:#f2b15c">
+        <div class="card__art art-delve" style="view-transition-name: art-delve"><i></i></div>
+        <div class="card__text"><span class="card__kind">Tactics RPG · Three.js</span><h3>Delve</h3><p>A tabletop tactics game for iPad. Everyone plans blind, then the round plays out on a 3D diorama.</p></div>
+      </a>
+      <a class="card" href="projects/chatdeck.html" data-tilt style="--c:#62d86b">
+        <div class="card__art art-chatdeck" style="view-transition-name: art-chatdeck"><i></i><i></i><i></i></div>
+        <div class="card__text"><span class="card__kind">Minecraft mod · Java</span><h3>ChatDeck</h3><p>Minecraft chat, rebuilt as a workspace: tabs, DMs, search, alerts and one-click TPA requests.</p></div>
+      </a>
+      <a class="card" href="projects/mousebridge.html" data-tilt style="--c:#38c6ff">
+        <div class="card__art art-mousebridge" style="view-transition-name: art-mousebridge"><i></i><i></i></div>
+        <div class="card__text"><span class="card__kind">Software KVM · .NET</span><h3>MouseBridge</h3><p>One mouse and keyboard for two PCs. Slide the cursor across the screen edge and keep going.</p></div>
+      </a>
+      <a class="card" href="projects/tandem.html" data-tilt style="--c:#5b8def">
+        <div class="card__art art-tandem" style="view-transition-name: art-tandem"><i></i><i></i><i></i><i></i></div>
+        <div class="card__text"><span class="card__kind">iOS app · SwiftUI</span><h3>Tandem</h3><p>A personal companion app for planning, money, focus and training, built without owning a Mac.</p></div>
+      </a>
+      <a class="card" href="projects/declare.html" data-tilt style="--c:#e9c46a">
+        <div class="card__art art-declare" style="view-transition-name: art-declare"><i></i></div>
+        <div class="card__text"><span class="card__kind">iOS app · SwiftUI</span><h3>Declare</h3><p>A Bible study app with sermon series, a linked reader, notes and plain-language explanations.</p></div>
+      </a>
+      <a class="card" href="projects/discord-tools.html" data-tilt style="--c:#7b86ff">
+        <div class="card__art art-discord" style="view-transition-name: art-discord"><i></i><i></i></div>
+        <div class="card__text"><span class="card__kind">Bot + tooling · Node.js</span><h3>Discord Server Tools</h3><p>Whole Discord servers defined as code, plus a progression bot that levels members up.</p></div>
+      </a>
+    </div>
+
+    <div class="cards" data-panel="work" role="tabpanel" hidden>
+      <a class="card" href="projects/app-packager.html" data-tilt style="--c:#4ade80">
+        <div class="card__art art-terminal" style="view-transition-name: art-packager"><i></i><i></i><i></i></div>
+        <div class="card__text"><span class="card__kind">Desktop app · PowerShell / .NET</span><h3>App Packager</h3><p>Feed it an installer. It tests it in a clean VM and hands back everything needed to deploy it with Intune.</p></div>
+      </a>
+      <a class="card" href="projects/intune-toolkit.html" data-tilt style="--c:#60a5fa">
+        <div class="card__art art-diff" style="view-transition-name: art-intune"><i></i><i></i><i></i><i></i></div>
+        <div class="card__text"><span class="card__kind">Automation · PowerShell</span><h3>Intune Toolkit</h3><p>Scripts that export, compare and explain Intune configuration, so "what changed?" takes seconds.</p></div>
+      </a>
+      <p class="cards__note">Work projects are described in general terms. Client details and code stay private.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact">
+  <div class="wrap reveal">
+    <h2>Like what you see?</h2>
+    <p class="lead">Most of my code is private, but I'm always happy to walk through how something works.</p>
+    <a class="btn" href="https://github.com/Szariity" target="_blank" rel="noopener">Find me on GitHub <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+
+<footer class="footer"><div class="wrap"><span>© <span id="yr"></span> Szariity</span><span>Built by hand. No templates were harmed.</span></div></footer>
+
+<script type="module" src="assets/js/main.js"></script>
+<script type="module" src="assets/js/home.js"></script>
+</body>
+</html>

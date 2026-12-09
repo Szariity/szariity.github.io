@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intune Toolkit · Szariity</title>
+<meta name="description" content="Intune Toolkit: PowerShell automation that explains why a policy applies to one user and not another.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/base.css">
+<style>
+  :root { --bg: #050b16; --bg-2: #0a1426; --accent: #60a5fa; --accent-2: #a78bfa; }
+  body { background: radial-gradient(50% 40% at 50% 0%, rgba(96,165,250,0.14), transparent 70%), var(--bg); }
+  .p-list li { border-color: rgba(96,165,250,0.18); background: rgba(96,165,250,0.04); border-radius: 12px; }
+
+  .it { padding: 26px; background: #060d1a; min-height: 520px; display: grid; gap: 16px; align-content: start; }
+  .it__bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .it__bar b { font-family: var(--display); font-size: 1.2rem; }
+  .it__bar button { font: 600 0.85rem var(--font); color: #04101f; background: #60a5fa; border: 0; padding: 10px 18px; border-radius: 999px; cursor: pointer; }
+  table { width: 100%; border-collapse: separate; border-spacing: 0 6px; font-size: 0.88rem; }
+  th { text-align: left; font: 600 0.72rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #6b7fa3; padding: 0 12px; }
+  td { padding: 11px 12px; background: rgba(255,255,255,0.03); transition: background .4s, opacity .4s; }
+  td:first-child { border-radius: 8px 0 0 8px; } td:last-child { border-radius: 0 8px 8px 0; }
+  .tag { font: 600 0.72rem var(--mono); padding: 3px 9px; border-radius: 999px; }
+  .inc { background: rgba(74,222,128,0.15); color: #4ade80; } .exc { background: rgba(248,113,113,0.15); color: #f87171; } .nt { background: rgba(148,163,184,0.12); color: #94a3b8; }
+  tr.diff td { background: rgba(250,204,21,0.1); }
+  tr.same.fade td { opacity: .35; }
+  .why { opacity: 0; max-height: 0; overflow: hidden; transition: opacity .5s, max-height .5s; font-size: 0.92rem; color: #cbd5e1; border-left: 3px solid #facc15; padding-left: 14px; }
+  .why.show { opacity: 1; max-height: 200px; }
+  .why b { color: #facc15; }
+  @media (max-width: 700px) { .it { padding: 14px; } td, th { padding: 8px; } }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav__brand" href="../">szariity<span>.</span></a>
+  <div class="nav__links"><a href="../#work">← Work projects</a></div>
+</nav>
+
+<main class="wrap">
+  <header class="p-hero">
+    <p class="eyebrow reveal">Work project · Automation · PowerShell · Microsoft Graph</p>
+    <h1 class="p-hero__title reveal" data-delay="1">Intune Toolkit</h1>
+    <p class="lead p-hero__tag reveal" data-delay="2">“It works on my machine but not on theirs.” In Intune, the answer is usually buried in nested groups and assignments. These scripts dig it out: they export the effective policies for each user, then diff them side by side.</p>
+
+    <div class="p-demo reveal" data-delay="3" style="view-transition-name: art-intune">
+      <div class="it">
+        <div class="it__bar"><b>Effective policies · User A (works) vs User B (broken)</b><button id="cmp">Compare</button></div>
+        <table>
+          <thead><tr><th>Policy</th><th>User A</th><th>User B</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div class="why" id="why"></div>
+      </div>
+      <span class="p-demo__hint">Sample data · press Compare</span>
+    </div>
+  </header>
+
+  <div class="p-body">
+    <section class="p-grid">
+      <div class="reveal"><p class="eyebrow">What it does</p><h2>From guesswork to a diff.</h2></div>
+      <ul class="p-list">
+        <li class="reveal"><b>Effective policy export</b><span>For any user, it resolves every group they're in (including nested ones) and checks every Intune policy assignment against them, marking each as included, excluded or not targeted.</span></li>
+        <li class="reveal" data-delay="1"><b>Layered comparisons</b><span>Compare users from “works perfectly” to “most broken” and the policies that only appear on the broken side jump out.</span></li>
+        <li class="reveal" data-delay="2"><b>Policy as code</b><span>App Control and AppLocker policies are kept as versioned files with documentation, deployment scripts and setup guides, so changes are reviewable and repeatable.</span></li>
+      </ul>
+    </section>
+    <section class="p-grid">
+      <div class="reveal"><p class="eyebrow">Built with</p></div>
+      <div class="chips reveal" data-delay="1"><span class="chip">PowerShell</span><span class="chip">Microsoft Graph</span><span class="chip">Intune</span><span class="chip">Entra ID</span><span class="chip">App Control for Business</span></div>
+    </section>
+    <a class="p-next reveal" href="../#projects"><div><small>Back to</small><strong>All projects</strong></div><span class="arrow">→</span></a>
+  </div>
+</main>
+
+<footer class="footer"><div class="wrap"><span>Szariity</span><a href="../#work">Back to work projects</a></div></footer>
+
+<script type="module" src="../assets/js/main.js"></script>
+<script type="module">
+  const ROWS = [
+    ["Baseline · Security", "inc", "inc"], ["Compliance · Windows 11", "inc", "inc"], ["Wi-Fi · Office", "inc", "inc"],
+    ["App Control · Developer tools", "inc", "exc"], ["Update ring · Pilot", "nt", "inc"], ["BitLocker · Silent enable", "inc", "inc"],
+  ];
+  const label = { inc: "Included", exc: "Excluded", nt: "Not targeted" };
+  const rows = document.getElementById("rows");
+  rows.innerHTML = ROWS.map(([p, a, b]) => `<tr class="${a === b ? "same" : "diff-candidate"}"><td>${p}</td><td><span class="tag ${a}">${label[a]}</span></td><td><span class="tag ${b}">${label[b]}</span></td></tr>`).join("");
+  const why = document.getElementById("why");
+  let on = false;
+  document.getElementById("cmp").addEventListener("click", (e) => {
+    on = !on;
+    rows.querySelectorAll("tr.same").forEach((r) => r.classList.toggle("fade", on));
+    rows.querySelectorAll("tr.diff-candidate").forEach((r) => r.classList.toggle("diff", on));
+    why.innerHTML = `<b>2 differences found.</b> User B is in a nested group that <b>excludes</b> the developer-tools App Control policy, and is also caught by the <b>pilot update ring</b>. That explains the blocked tools after last week's update.`;
+    why.classList.toggle("show", on);
+    e.target.textContent = on ? "Reset" : "Compare";
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MouseBridge · Szariity</title>
+<meta name="description" content="MouseBridge: a software KVM that shares mouse, keyboard, clipboard and files between two Windows PCs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/base.css">
+<style>
+  :root { --bg: #040b10; --bg-2: #08151d; --accent: #38c6ff; --accent-2: #7cf3d6; }
+  body { background: radial-gradient(50% 40% at 50% 0%, rgba(56,198,255,0.12), transparent 70%), var(--bg); }
+  .p-hero__title { background: linear-gradient(90deg, #38c6ff, #7cf3d6 50%, #38c6ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .p-list li { border-color: rgba(56,198,255,0.18); background: rgba(56,198,255,0.03); }
+
+  .mb { position: relative; height: 500px; display: flex; align-items: center; justify-content: center; gap: 4%; padding: 40px 4%; background: #030a0e; cursor: none; user-select: none; }
+  .mon { position: relative; flex: 1; max-width: 460px; }
+  .mon__screen { position: relative; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; border: 6px solid #10202a; background: linear-gradient(135deg, #0b2533, #08151d); }
+  .mon:nth-child(2) .mon__screen { background: linear-gradient(135deg, #1b1533, #0b1022); }
+  .mon__stand { width: 22%; height: 26px; margin: 0 auto; background: linear-gradient(#10202a, #0a141a); clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%); }
+  .mon__label { position: absolute; left: 12px; top: 10px; font: 600 0.7rem var(--mono); letter-spacing: .12em; color: rgba(255,255,255,0.5); text-transform: uppercase; }
+  .mon__win { position: absolute; left: 12%; top: 26%; width: 56%; height: 48%; border-radius: 8px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); padding: 10px; font: 0.75rem var(--mono); color: #9fdcff; }
+  .mon:nth-child(2) .mon__win { left: 30%; color: #cbb8ff; }
+  .edge { position: absolute; top: 0; bottom: 0; width: 6px; opacity: 0; transition: opacity .25s; background: linear-gradient(#38c6ff, #7cf3d6, #38c6ff); background-size: 100% 300%; animation: flow 1.2s linear infinite; filter: drop-shadow(0 0 10px #38c6ff); }
+  @keyframes flow { to { background-position: 0 300%; } }
+  .edge.right { right: 0; } .edge.left { left: 0; }
+  .edge.on { opacity: 1; }
+  .cursor { position: absolute; width: 18px; height: 26px; pointer-events: none; z-index: 5; display: none; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.6)); }
+  .cursor svg { width: 100%; height: 100%; }
+  .status { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); font: 600 0.78rem var(--mono); color: #7cf3d6; background: rgba(0,0,0,0.5); border: 1px solid rgba(56,198,255,0.25); padding: 7px 14px; border-radius: 999px; white-space: nowrap; }
+  .clip { position: absolute; z-index: 6; padding: 6px 12px; border-radius: 999px; background: #38c6ff; color: #002233; font: 600 0.75rem var(--mono); pointer-events: none; transition: left 1s cubic-bezier(.5,0,.3,1), top 1s cubic-bezier(.5,0,.3,1), opacity .3s; }
+  .copybtn { position: absolute; left: 50%; top: 18px; transform: translateX(-50%); z-index: 6; font: 600 0.8rem var(--font); color: #002233; background: #7cf3d6; border: 0; border-radius: 999px; padding: 9px 16px; cursor: pointer; }
+  .mb:hover .copybtn { cursor: none; }
+  @media (max-width: 700px) { .mb { flex-direction: column; height: auto; cursor: auto; } }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav__brand" href="../">szariity<span>.</span></a>
+  <div class="nav__links"><a href="../#projects">← All projects</a></div>
+</nav>
+
+<main class="wrap">
+  <header class="p-hero">
+    <p class="eyebrow reveal">Software KVM · C# · .NET 8 · WebView2</p>
+    <h1 class="p-hero__title reveal" data-delay="1">MouseBridge</h1>
+    <p class="lead p-hero__tag reveal" data-delay="2">Two PCs on one desk, one mouse and keyboard. Push the cursor off the edge of one screen and it appears on the other computer, bringing your keyboard, clipboard and even dragged files with it.</p>
+
+    <div class="p-demo reveal" data-delay="3" style="view-transition-name: art-mousebridge">
+      <div class="mb" id="mb">
+        <button class="copybtn" id="copy">Copy “meeting-notes.txt” on PC 1</button>
+        <div class="mon" id="m1"><div class="mon__screen"><span class="mon__label">PC 1 · desk</span><div class="mon__win">notes.txt<br><br>- ship v1.4<br>- fix edge glow</div><div class="edge right" id="e1"></div></div><div class="mon__stand"></div></div>
+        <div class="mon" id="m2"><div class="mon__screen"><span class="mon__label">PC 2 · laptop</span><div class="mon__win">terminal<br><br>&gt; _</div><div class="edge left" id="e2"></div></div><div class="mon__stand"></div></div>
+        <div class="cursor" id="cur"><svg viewBox="0 0 18 26"><path d="M1 1 L1 21 L6 16 L10 25 L13 24 L9 15 L16 15 Z" fill="#fff" stroke="#000" stroke-width="1.5"/></svg></div>
+        <div class="status" id="status">Controlling PC 1 · move to the right edge →</div>
+      </div>
+      <span class="p-demo__hint">Move across the gap between the screens</span>
+    </div>
+  </header>
+
+  <div class="p-body">
+    <section class="p-grid">
+      <div class="reveal"><p class="eyebrow">What it is</p><h2>Two computers, one desk.</h2></div>
+      <div class="reveal" data-delay="1">
+        <p class="lead">MouseBridge is a single exe you run on both machines. One PC owns the mouse and keyboard. When the cursor crosses the shared edge, input is captured and streamed over the local network, so the other PC behaves as if they were plugged into it. Copy on one machine and paste on the other. Drag a file to the edge and it lands on the other PC after a short countdown.</p>
+      </div>
+    </section>
+    <section class="p-grid">
+      <div class="reveal"><p class="eyebrow">The hard parts</p><h2>Making two PCs feel like one.</h2></div>
+      <ul class="p-list">
+        <li class="reveal"><b>Low-level input hooks</b><span>Mouse and keyboard events are captured at the Windows hook level and replayed on the other machine, fast enough that you forget it's happening.</span></li>
+        <li class="reveal" data-delay="1"><b>A tiny framed protocol</b><span>One TCP link carries JSON control messages, JPEG preview frames and chunked file transfers, with version checks so mismatched builds warn each other.</span></li>
+        <li class="reveal" data-delay="2"><b>The liquid border</b><span>A click-through, per-pixel-alpha window draws a flowing glow on the crossing edge, so you always know where the bridge is.</span></li>
+        <li class="reveal" data-delay="3"><b>Effortless setup</b><span>The app serves its own exe over the LAN, so the second PC can download it in one click.</span></li>
+      </ul>
+    </section>
+    <section class="p-grid">
+      <div class="reveal"><p class="eyebrow">Built with</p></div>
+      <div class="chips reveal" data-delay="1"><span class="chip">C#</span><span class="chip">.NET 8</span><span class="chip">WinForms</span><span class="chip">WebView2</span><span class="chip">TCP</span><span class="chip">Win32 hooks</span></div>
+    </section>
+    <a class="p-next reveal" href="tandem.html"><div><small>Next project</small><strong>Tandem</strong></div><span class="arrow">→</span></a>
+  </div>
+</main>
+
+<footer class="footer"><div class="wrap"><span>Szariity</span><a href="../#projects">Back to all projects</a></div></footer>
+
+<script type="module" src="../assets/js/main.js"></script>
+<script type="module">
+  const mb = document.getElementById("mb"), cur = document.getElementById("cur"), status = document.getElementById("status");
+  const s1 = document.querySelector("#m1 .mon__screen"), s2 = document.querySelector("#m2 .mon__screen");
+  const e1 = document.getElementById("e1"), e2 = document.getElementById("e2");
+  let onPC = 1, virt = null; // virtual cursor position (0..1) inside the active screen
+  let clipboard = null;
+
+  function showAt(screen, fx, fy) {
+    const r = screen.getBoundingClientRect(), h = mb.getBoundingClientRect();
+    cur.style.display = "block";
+    cur.style.left = r.left - h.left + fx * r.width + "px";
+    cur.style.top = r.top - h.top + fy * r.height + "px";
+  }
+  mb.addEventListener("pointermove", (e) => {
+    const r1 = s1.getBoundingClientRect(), r2 = s2.getBoundingClientRect();
+    const fy1 = Math.min(1, Math.max(0, (e.clientY - r1.top) / r1.height));
+    if (onPC === 1) {
+      const fx = (e.clientX - r1.left) / r1.width;
+      e1.classList.toggle("on", fx > 0.85 && fx <= 1);
+      if (fx > 1) { onPC = 2; status.textContent = clipboard ? "Controlling PC 2 · clipboard arrived ✓ · move back ←" : "Controlling PC 2 · move back to the left edge ←"; e1.classList.remove("on"); }
+      else showAt(s1, Math.max(0, fx), fy1);
+    }
+    if (onPC === 2) {
+      const fx = (e.clientX - r2.left) / r2.width;
+      const fy = Math.min(1, Math.max(0, (e.clientY - r2.top) / r2.height));
+      e2.classList.toggle("on", fx < 0.15);
+      if (e.clientX < r1.right - r1.width * 0.05) { onPC = 1; status.textContent = "Controlling PC 1 · move to the right edge →"; e2.classList.remove("on"); }
+      else showAt(s2, Math.min(1, Math.max(0, fx)), fy);
+    }
+  });
+  mb.addEventListener("pointerleave", () => { cur.style.display = "none"; e1.classList.remove("on"); e2.classList.remove("on"); });
+
+  document.getElementById("copy").addEventListener("click", () => {
+    const h = mb.getBoundingClientRect(), a = s1.getBoundingClientRect(), b = s2.getBoundingClientRect();
+    const pill = document.createElement("div"); pill.className = "clip"; pill.textContent = "📋 meeting-notes.txt";
+    pill.style.left = a.left - h.left + a.width * 0.3 + "px"; pill.style.top = a.top - h.top + a.height * 0.5 + "px";
+    mb.appendChild(pill);
+    requestAnimationFrame(() => requestAnimationFrame(() => { pill.style.left = b.left - h.left + b.width * 0.4 + "px"; pill.style.top = b.top - h.top + b.height * 0.5 + "px"; }));
+    setTimeout(() => { pill.style.opacity = 0; setTimeout(() => pill.remove(), 400); }, 1500);
+    clipboard = true; status.textContent = "Clipboard synced to PC 2 ✓";
+  });
+</script>
+</body>
+</html>

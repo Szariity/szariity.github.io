@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Declare · Szariity</title>
+<meta name="description" content="Declare: an iOS Bible study app with sermon series, a linked reader, notes and plain-language explanations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/base.css">
+<style>
+  :root { --bg: #0d0b07; --bg-2: #17130b; --accent: #e9c46a; --accent-2: #f4a261; --serif: "Cormorant Garamond", Georgia, serif; }
+  body { background: radial-gradient(50% 40% at 50% 0%, rgba(233,196,106,0.14), transparent 70%), var(--bg); }
+  .p-hero__title { font-family: var(--serif); font-weight: 700; letter-spacing: 0; color: #f5e6c4; }
+  h2 { font-family: var(--serif); letter-spacing: 0; }
+  .p-list li { border-color: rgba(233,196,106,0.18); background: rgba(233,196,106,0.035); }
+
+  .dc { display: grid; grid-template-columns: 220px 1fr; min-height: 520px; background: #0f0d09; }
+  .dc__side { border-right: 1px solid rgba(233,196,106,0.12); padding: 22px 16px; display: grid; align-content: start; gap: 6px; }
+  .dc__side small { color: #8b7d5f; font: 600 0.7rem var(--mono); letter-spacing: .12em; text-transform: uppercase; margin: 10px 0 4px; }
+  .dc__side button { text-align: left; font: 500 0.92rem var(--font); color: #cdbf9e; background: none; border: 0; padding: 9px 12px; border-radius: 10px; cursor: pointer; }
+  .dc__side button[aria-pressed="true"] { background: rgba(233,196,106,0.12); color: #f5e6c4; }
+  .dc__main { position: relative; padding: 34px 44px; overflow: hidden; }
+  .dc__main::before { content: ""; position: absolute; width: 400px; height: 400px; right: -150px; top: -150px; border-radius: 50%; background: #e9c46a; filter: blur(110px); opacity: .12; }
+  .dc__head { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 18px; flex-wrap: wrap; }
+  .dc__head h3 { font: 700 2rem var(--serif); color: #f5e6c4; letter-spacing: 0; }
+  .toggle { display: inline-flex; padding: 4px; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid rgba(233,196,106,0.2); }
+  .toggle button { font: 600 0.78rem var(--font); color: #cdbf9e; background: none; border: 0; padding: 7px 14px; border-radius: 999px; cursor: pointer; }
+  .toggle button[aria-pressed="true"] { background: #e9c46a; color: #241a05; }
+  .verses { font: 500 1.35rem/1.65 var(--serif); color: #e8dcc0; max-width: 62ch; }
+  .verse { cursor: pointer; border-radius: 4px; transition: background .3s, box-shadow .3s; padding: 1px 2px; }
+  .verse sup { font: 600 0.65rem var(--mono); color: #b59a5a; margin-right: 4px; }
+  .verse:hover { background: rgba(233,196,106,0.08); }
+  .verse.mark { background: rgba(233,196,106,0.25); box-shadow: 0 0 0 1px rgba(233,196,106,0.4); }
+  .plain { font: 400 1.02rem/1.7 var(--font); color: #d8ccb0; max-width: 62ch; animation: fade .4s; }
+  .plain p + p { margin-top: 12px; }
+  @keyframes fade { from { opacity: 0; transform: translateY(8px); } }
+  .marked { margin-top: 22px; font: 600 0.75rem var(--mono); color: #b59a5a; letter-spacing: .08em; }
+  @media (max-width: 760px) { .dc { grid-template-columns: 1fr; } .dc__side { display: flex; flex-wrap: wrap; border-right: 0; border-bottom: 1px solid rgba(233,196,106,0.12); } .dc__side small { width: 100%; } .dc__main { padding: 24px; } }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav__brand" href="../">szariity<span>.</span></a>
+  <div class="nav__links"><a href="../#projects">← All projects</a></div>
+</nav>
+
+<main class="wrap">
+  <header class="p-hero">
+    <p class="eyebrow reveal">iOS & iPadOS app · SwiftUI</p>
+    <h1 class="p-hero__title reveal" data-delay="1">Declare</h1>
+    <p class="lead p-hero__tag reveal" data-delay="2">A Bible study app built around sermon series. It has a full reader where scripture references link to each other, notes on any verse, and a “Plain Talk” mode that explains each chapter in everyday language.</p>
+
+    <div class="p-demo reveal" data-delay="3" style="view-transition-name: art-declare; border-color: rgba(233,196,106,0.2)">
+      <div class="dc">
+        <aside class="dc__side" id="side">
+          <small>Reader</small>
+          <button data-ch="john" aria-pressed="true">John 1</button>
+          <button data-ch="psalm">Psalm 119</button>
+          <small>Series</small>
+          <button disabled style="opacity:.6; cursor:default">Foundations · 1 of 10</button>
+          <button disabled style="opacity:.6; cursor:default">Prayer · 4 of 10</button>
+        </aside>
+        <section class="dc__main">
+          <div class="dc__head"><h3 id="title">John 1</h3>
+            <div class="toggle"><button id="kjv" aria-pressed="true">KJV</button><button id="plainBtn" aria-pressed="false">Plain Talk</button></div></div>
+          <div id="body"></div>
+          <div class="marked" id="marked"></div>
+        </section>
+      </div>
+      <span class="p-demo__hint">Tap verses to mark them · switch to Plain Talk</span>
+    </div>
+  </header>
+
+  <div class="p-body">
+    <section class="p-grid">
+      <div class="reveal"><p class="eyebrow">What's inside</p><h2>Study, not just reading.</h2></div>
+      <ul class="p-list">
+        <li class="reveal"><b>Sermon series</b><span>Ten series of ten lessons each. Every lesson links to the passages it covers, and every verse links back to the sermons that use it.</span></li>
+        <li class="reveal" data-delay="1"><b>Notes and marked verses</b><span>Write notes on verses, sermon sections and your own responses, then review every highlight in one place.</span></li>
+        <li class="reveal" data-delay="2"><b>Search and lesson packs</b><span>Search sermons by tag, title or summary and verses by text. New lesson packs can be imported as JSON.</span></li>
+        <li class="reveal" data-delay="3"><b>Made for both screens</b><span>A sidebar layout on iPad and a tab bar on iPhone, using the same Calm Glass design system as Tandem.</span></li>
+      </ul>
+    </section>
+    <section class="p-grid">
+      <div class="reveal"><p class="eyebrow">Built with</p></div>
+      <div class="chips reveal" data-delay="1"><span class="chip">Swift</span><span class="chip">SwiftUI</span><span class="chip">XcodeGen</span><span class="chip">GitHub Actions</span><span class="chip">Calm Glass</span></div>
+    </section>
+    <a class="p-next reveal" href="discord-tools.html"><div><small>Next project</small><strong>Discord Server Tools</strong></div><span class="arrow">→</span></a>
+  </div>
+</main>
+
+<footer class="footer"><div class="wrap"><span>Szariity</span><a href="../#projects">Back to all projects</a></div></footer>
+
+<script type="module" src="../assets/js/main.js"></script>
+<script type="module">
+  // Scripture: King James Version (public domain). Plain Talk summaries are original.
+  const CH = {
+    john: { title: "John 1", verses: [
+      "In the beginning was the Word, and the Word was with God, and the Word was God.",
+      "The same was in the beginning with God.",
+      "All things were made by him; and without him was not any thing made that was made.",
+      "In him was life; and the life was the light of men.",
+      "And the light shineth in darkness; and the darkness comprehended it not."],
+      plain: ["John opens his account by going back before creation. Before anything existed, there was “the Word”, and the Word was God himself.", "Everything that exists came through him. He is the source of life, and that life is a light no darkness has been able to put out."] },
+    psalm: { title: "Psalm 119", verses: [
+      "Thy word is a lamp unto my feet, and a light unto my path.",
+      "I have sworn, and I will perform it, that I will keep thy righteous judgments.",
+      "I am afflicted very much: quicken me, O LORD, according unto thy word."],
+      start: 105,
+      plain: ["The writer pictures God's word like a lamp on a dark road. It shows the next step, not the whole journey.", "Even while struggling, the writer chooses to keep following it and asks God to renew their strength, just as he promised."] },
+  };
+  let ch = "john", plain = false;
+  const marked = new Set();
+  const body = document.getElementById("body");
+  function render() {
+    const c = CH[ch];
+    document.getElementById("title").textContent = c.title;
+    if (plain) body.innerHTML = `<div class="plain">${c.plain.map((p) => `<p>${p}</p>`).join("")}</div>`;
+    else body.innerHTML = `<div class="verses">${c.verses.map((v, i) => { const n = (c.start || 1) + i, k = `${ch}:${n}`; return `<span class="verse${marked.has(k) ? " mark" : ""}" data-k="${k}"><sup>${n}</sup>${v}</span> `; }).join("")}</div>`;
+    document.getElementById("marked").textContent = marked.size ? `★ ${marked.size} marked verse${marked.size > 1 ? "s" : ""}` : "";
+    document.getElementById("kjv").setAttribute("aria-pressed", String(!plain));
+    document.getElementById("plainBtn").setAttribute("aria-pressed", String(plain));
+  }
+  body.addEventListener("click", (e) => { const v = e.target.closest(".verse"); if (!v) return; marked.has(v.dataset.k) ? marked.delete(v.dataset.k) : marked.add(v.dataset.k); render(); });
+  document.getElementById("kjv").onclick = () => { plain = false; render(); };
+  document.getElementById("plainBtn").onclick = () => { plain = true; render(); };
+  document.querySelectorAll("#side [data-ch]").forEach((b) => b.addEventListener("click", () => { ch = b.dataset.ch; document.querySelectorAll("#side [data-ch]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); render(); }));
+  render();
+</script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WallMap · Szariity</title>
+<meta name="description" content="WallMap: a Windows projection-mapping tool. Warp shapes onto a wall and fill them with visuals and live widgets.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/base.css">
+<style>
+  :root { --bg: #050307; --bg-2: #0d0812; --accent: #ff5fd2; --accent-2: #36e0ff; }
+  /* A dark room: content glows like it's projected */
+  body { background: radial-gradient(70% 50% at 50% 0%, #1a0b1f, transparent 70%), var(--bg); }
+  .p-hero__title { text-shadow: 0 0 40px rgba(255,95,210,0.45), 0 0 120px rgba(54,224,255,0.25); }
+  .p-list li { background: rgba(255,95,210,0.03); border-color: rgba(255,95,210,0.15); }
+  .p-list li:hover { box-shadow: 0 0 40px -10px rgba(255,95,210,0.5); }
+
+  /* ---------- Demo ---------- */
+  .wm { position: relative; height: 520px; background: linear-gradient(#141018, #0b080e); overflow: hidden; touch-action: none; user-select: none; }
+  .wm__wall { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 79px, rgba(255,255,255,0.025) 79px 80px), linear-gradient(#1b1620, #120e16 80%, #0a080c 80%); }
+  .wm__beam { position: absolute; left: 50%; bottom: -40px; width: 140%; height: 140%; transform: translateX(-50%); pointer-events: none; background: conic-gradient(from 160deg at 50% 100%, transparent 0deg, rgba(255,255,255,0.05) 12deg, rgba(255,255,255,0.08) 20deg, rgba(255,255,255,0.05) 28deg, transparent 40deg); mix-blend-mode: screen; }
+  .wm__projector { position: absolute; left: 50%; bottom: 14px; width: 64px; height: 26px; margin-left: -32px; border-radius: 8px; background: #2a2530; box-shadow: inset 0 2px 0 #3a3440; }
+  .wm__projector::after { content: ""; position: absolute; left: 50%; top: -4px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: radial-gradient(#fff, #ff5fd2 40%, #333 70%); box-shadow: 0 0 20px #ff5fd2; }
+  canvas.surface { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 0 24px rgba(255,95,210,0.35)); }
+  .handle {
+    position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; z-index: 4; cursor: grab;
+    background: rgba(255,255,255,0.15); border: 2px solid #fff; box-shadow: 0 0 0 4px rgba(255,95,210,0.35), 0 0 18px #ff5fd2;
+    transition: transform .15s;
+  }
+  .handle:hover, .handle.drag { transform: scale(1.25); cursor: grabbing; }
+  .wm.hide-ui .handle { opacity: 0; pointer-events: none; }
+  .wm__bar { position: absolute; left: 14px; top: 14px; z-index: 5; display: flex; gap: 6px; flex-wrap: wrap; }
+  .wm__bar button { font: 600 0.75rem var(--mono); color: #fff; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); padding: 7px 12px; border-radius: 999px; cursor: pointer; }
+  .wm__bar button[aria-pressed="true"] { background: #ff5fd2; color: #000; border-color: #ff5fd2; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav__brand" href="../">szariity<span>.</span></a>
+  <div class="nav__links"><a href="../#projects">← All projects</a></div>
+</nav>
+
+<main class="wrap">
+  <header class="p-hero">
+    <p class="eyebrow reveal">Projection mapping · Electron · Three.js</p>
+    <h1 class="p-hero__title reveal" data-delay="1">WallMap</h1>
+    <p class="lead p-hero__tag reveal" data-delay="2">Point a projector at a wall, drag a few corners until the shapes line up with the real thing, and fill them with moving visuals, clocks, now-playing cards and notifications.</p>
+
+    <div class="p-demo reveal" data-delay="3" style="view-transition-name: art-wallmap">
+      <div class="wm" id="wm">
+        <div class="wm__wall"></div>
+        <div class="wm__beam"></div>
+        <canvas class="surface" id="surface"></canvas>
+        <div class="wm__projector"></div>
+        <div class="wm__bar" id="bar">
+          <button data-mode="plasma" aria-pressed="true">Plasma</button>
+          <button data-mode="aurora" aria-pressed="false">Aurora</button>
+          <button data-mode="clock" aria-pressed="false">Clock</button>
+          <button data-mode="grid" aria-pressed="false">Test grid</button>
+          <button id="hideUi" aria-pressed="false">Hide handles</button>
+        </div>
+      </div>
+      <span class="p-demo__hint">Drag the glowing corners · switch content</span>
+    </div>
+  </header>
+
+  <div class="p-body">
+    <section class="p-grid">
+      <div class="reveal"><p class="eyebrow">What it is</p><h2>Your wall becomes a second screen.</h2></div>
+      <div class="reveal" data-delay="1">
+        <p class="lead">WallMap runs as two windows. The editor sits on your main monitor and a borderless fullscreen output fills the projector. You add quads, ellipses and masks, drag their corners to match the surfaces on your wall, and give each one content: generative visuals like plasma, aurora, starfield and fire, or live widgets like clocks, countdowns, weather, system stats and a now-playing card for whatever music is on.</p>
+      </div>
+    </section>
+
+    <section class="p-grid">
+      <div class="reveal"><p class="eyebrow">The hard parts</p><h2>Pixels that land where you expect.</h2></div>
+      <ul class="p-list">
+        <li class="reveal"><b>Warping in real time</b><span>Each surface is warped with a true homography on the GPU (Three.js shaders), so content stays perspective-correct however hard you skew the corners.</span></li>
+        <li class="reveal" data-delay="1"><b>Hands-on alignment</b><span>Drag handles, click to arm a corner, nudge with the arrow keys one pixel at a time, axis-lock with Shift and mirror with Alt. There's a test grid for focus and keystone.</span></li>
+        <li class="reveal" data-delay="2"><b>Live data from Windows</b><span>Now-playing comes from Windows media sessions (Spotify, browsers, VLC). A notification island turns WhatsApp, Teams and Discord toasts into animated pills.</span></li>
+        <li class="reveal" data-delay="3"><b>Export to video</b><span>Any layout can be rendered out to MP4 with ffmpeg, keeping private notifications out of the recording.</span></li>
+      </ul>
+    </section>
+
+    <section class="p-grid">
+      <div class="reveal"><p class="eyebrow">Built with</p></div>
+      <div class="chips reveal" data-delay="1"><span class="chip">Electron</span><span class="chip">electron-vite</span><span class="chip">Three.js</span><span class="chip">WinRT</span><span class="chip">ffmpeg</span><span class="chip">NSIS installer</span></div>
+    </section>
+
+    <a class="p-next reveal" href="delve.html"><div><small>Next project</small><strong>Delve</strong></div><span class="arrow">→</span></a>
+  </div>
+</main>
+
+<footer class="footer"><div class="wrap"><span>Szariity</span><a href="../#projects">Back to all projects</a></div></footer>
+
+<script type="module" src="../assets/js/main.js"></script>
+<script type="module">
+  const wm = document.getElementById("wm");
+  const cv = document.getElementById("surface");
+  const ctx = cv.getContext("2d");
+  let W, H, dpr;
+  // Corner positions as fractions of the stage: TL, TR, BR, BL
+  const pts = [[0.24, 0.16], [0.78, 0.1], [0.74, 0.7], [0.27, 0.78]];
+  const handles = pts.map((p, i) => {
+    const h = document.createElement("div"); h.className = "handle"; wm.appendChild(h);
+    h.addEventListener("pointerdown", (e) => {
+      h.setPointerCapture(e.pointerId); h.classList.add("drag");
+      const move = (ev) => {
+        const r = wm.getBoundingClientRect();
+        pts[i] = [Math.min(0.98, Math.max(0.02, (ev.clientX - r.left) / r.width)), Math.min(0.95, Math.max(0.03, (ev.clientY - r.top) / r.height))];
+        place();
+      };
+      const up = () => { h.classList.remove("drag"); h.removeEventListener("pointermove", move); h.removeEventListener("pointerup", up); };
+      h.addEventListener("pointermove", move); h.addEventListener("pointerup", up);
+    });
+    return h;
+  });
+  function place() { handles.forEach((h, i) => { h.style.left = pts[i][0] * 100 + "%"; h.style.top = pts[i][1] * 100 + "%"; }); }
+  function size() { dpr = Math.min(devicePixelRatio || 1, 2); W = wm.clientWidth; H = wm.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  addEventListener("resize", size); size(); place();
+
+  let mode = "plasma";
+  document.querySelectorAll("#bar [data-mode]").forEach((b) => b.addEventListener("click", () => {
+    mode = b.dataset.mode;
+    document.querySelectorAll("#bar [data-mode]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  }));
+  const hideBtn = document.getElementById("hideUi");
+  hideBtn.addEventListener("click", () => { const on = wm.classList.toggle("hide-ui"); hideBtn.setAttribute("aria-pressed", String(on)); hideBtn.textContent = on ? "Show handles" : "Hide handles"; });
+
+  // Offscreen texture we draw the content into, then warp onto the quad.
+  const TEX = 160;
+  const tex = document.createElement("canvas"); tex.width = tex.height = TEX;
+  const tctx = tex.getContext("2d");
+  const img = tctx.createImageData(TEX, TEX);
+
+  function paintTexture(t) {
+    if (mode === "plasma" || mode === "aurora") {
+      const d = img.data;
+      for (let y = 0; y < TEX; y++) for (let x = 0; x < TEX; x++) {
+        const u = x / TEX, v = y / TEX, k = (y * TEX + x) * 4;
+        if (mode === "plasma") {
+          const s = Math.sin(u * 9 + t) + Math.sin(v * 7 - t * 1.3) + Math.sin((u + v) * 6 + t * 0.7) + Math.sin(Math.hypot(u - .5, v - .5) * 14 - t * 2);
+          d[k] = 128 + 127 * Math.sin(s * 1.2); d[k + 1] = 60 + 60 * Math.sin(s * 1.2 + 2.2); d[k + 2] = 150 + 105 * Math.sin(s * 1.2 + 4);
+        } else {
+          const wave = Math.sin(u * 6 + t * 0.8) * 0.12 + Math.sin(u * 13 - t * 1.4) * 0.05;
+          const band = Math.exp(-Math.pow((v - 0.45 - wave) * 6, 2));
+          const band2 = Math.exp(-Math.pow((v - 0.62 + wave) * 9, 2));
+          d[k] = 20 + 140 * band2; d[k + 1] = 20 + 230 * band; d[k + 2] = 60 + 160 * band + 120 * band2;
+        }
+        d[k + 3] = 255;
+      }
+      tctx.putImageData(img, 0, 0);
+    } else if (mode === "clock") {
+      const g = tctx.createLinearGradient(0, 0, TEX, TEX); g.addColorStop(0, "#1a0b2e"); g.addColorStop(1, "#06283a");
+      tctx.fillStyle = g; tctx.fillRect(0, 0, TEX, TEX);
+      const now = new Date();
+      tctx.fillStyle = "#fff"; tctx.textAlign = "center"; tctx.font = "700 38px Space Grotesk, sans-serif";
+      tctx.fillText(now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false }), TEX / 2, TEX / 2 + 4);
+      tctx.font = "11px JetBrains Mono, monospace"; tctx.fillStyle = "#ff5fd2";
+      tctx.fillText(now.toLocaleDateString([], { weekday: "short", day: "numeric", month: "short" }).toUpperCase(), TEX / 2, TEX / 2 + 26);
+      const p = (now.getSeconds() + now.getMilliseconds() / 1000) / 60;
+      tctx.strokeStyle = "#36e0ff"; tctx.lineWidth = 3; tctx.beginPath(); tctx.arc(TEX / 2, TEX / 2 - 6, 58, -Math.PI / 2, -Math.PI / 2 + p * Math.PI * 2); tctx.stroke();
+    } else {
+      tctx.fillStyle = "#000"; tctx.fillRect(0, 0, TEX, TEX);
+      tctx.strokeStyle = "#fff"; tctx.lineWidth = 1;
+      for (let i = 0; i <= 8; i++) { const p = (i / 8) * TEX; tctx.beginPath(); tctx.moveTo(p, 0); tctx.lineTo(p, TEX); tctx.moveTo(0, p); tctx.lineTo(TEX, p); tctx.stroke(); }
+      tctx.strokeStyle = "#ff5fd2"; tctx.beginPath(); tctx.arc(TEX / 2, TEX / 2, TEX / 3, 0, Math.PI * 2); tctx.stroke();
+    }
+  }
+
+  // Draw the texture onto the 4-corner quad by splitting it into a grid of small triangles,
+  // each drawn with an affine transform (a cheap approximation of a perspective warp).
+  const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+  function quadPoint(u, v) {
+    const P = pts.map(([x, y]) => [x * W, y * H]);
+    return lerp(lerp(P[0], P[1], u), lerp(P[3], P[2], u), v);
+  }
+  function tri(s0, s1, s2, d0, d1, d2) {
+    ctx.save(); ctx.beginPath(); ctx.moveTo(...d0); ctx.lineTo(...d1); ctx.lineTo(...d2); ctx.closePath(); ctx.clip();
+    const [x0, y0] = s0, [x1, y1] = s1, [x2, y2] = s2;
+    const den = x0 * (y2 - y1) - x1 * y2 + x2 * y1 + (x1 - x2) * y0;
+    const a = -(y0 * (d2[0] - d1[0]) - y1 * d2[0] + y2 * d1[0] + (y1 - y2) * d0[0]) / den;
+    const b = (y1 * d2[1] + y0 * (d1[1] - d2[1]) - y2 * d1[1] + (y2 - y1) * d0[1]) / den;
+    const c = (x0 * (d2[0] - d1[0]) - x1 * d2[0] + x2 * d1[0] + (x1 - x2) * d0[0]) / den;
+    const d = -(x1 * d2[1] + x0 * (d1[1] - d2[1]) - x2 * d1[1] + (x2 - x1) * d0[1]) / den;
+    const e = (x0 * (y2 * d1[0] - y1 * d2[0]) + y0 * (x1 * d2[0] - x2 * d1[0]) + (x2 * y1 - x1 * y2) * d0[0]) / den;
+    const f = (x0 * (y2 * d1[1] - y1 * d2[1]) + y0 * (x1 * d2[1] - x2 * d1[1]) + (x2 * y1 - x1 * y2) * d0[1]) / den;
+    ctx.transform(a, b, c, d, e, f); ctx.drawImage(tex, 0, 0); ctx.restore();
+  }
+  const N = 10;
+  function frame(ms) {
+    const t = ms / 1000;
+    paintTexture(t);
+    ctx.clearRect(0, 0, W, H);
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+      const u0 = i / N, u1 = (i + 1) / N, v0 = j / N, v1 = (j + 1) / N;
+      const s = (u, v) => [u * TEX, v * TEX];
+      const A = quadPoint(u0, v0), B = quadPoint(u1, v0), C = quadPoint(u1, v1), D = quadPoint(u0, v1);
+      // slight overdraw hides seams between triangles
+      const grow = (p, c) => [p[0] + (p[0] - c[0]) * 0.02, p[1] + (p[1] - c[1]) * 0.02];
+      const cA = [(A[0] + B[0] + C[0]) / 3, (A[1] + B[1] + C[1]) / 3];
+      const cB = [(A[0] + C[0] + D[0]) / 3, (A[1] + C[1] + D[1]) / 3];
+      tri(s(u0, v0), s(u1, v0), s(u1, v1), grow(A, cA), grow(B, cA), grow(C, cA));
+      tri(s(u0, v0), s(u1, v1), s(u0, v1), grow(A, cB), grow(C, cB), grow(D, cB));
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+</script>
+</body>
+</html>

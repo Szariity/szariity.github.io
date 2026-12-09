@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discord Server Tools · Szariity</title>
+<meta name="description" content="Discord Server Tools: whole Discord servers defined as code, plus a progression bot.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/base.css">
+<style>
+  :root { --bg: #111216; --bg-2: #1e1f24; --accent: #7b86ff; --accent-2: #3ba55c; }
+  body { background: radial-gradient(50% 40% at 50% 0%, rgba(123,134,255,0.16), transparent 70%), var(--bg); }
+  .p-list li { background: #1e1f24; border-color: #2b2d34; border-radius: 10px; }
+
+  .ds { display: grid; grid-template-columns: 72px 230px 1fr; height: 540px; background: #313338; font-family: var(--font); font-size: 0.92rem; color: #dbdee1; }
+  .ds__guilds { background: #1e1f22; display: grid; align-content: start; justify-items: center; gap: 8px; padding: 12px 0; }
+  .ds__guilds i { width: 48px; height: 48px; border-radius: 50%; background: #313338; display: grid; place-items: center; font-style: normal; font-weight: 700; transition: border-radius .25s, background .25s; }
+  .ds__guilds i.on { border-radius: 16px; background: #7b86ff; color: #fff; }
+  .ds__chan { background: #2b2d31; padding: 12px 8px; overflow: hidden; }
+  .ds__chan h4 { font: 700 0.95rem var(--font); padding: 4px 8px 12px; border-bottom: 1px solid #1f2023; margin: 0 0 8px; color: #fff; }
+  .cat { font: 700 0.7rem var(--font); letter-spacing: .04em; text-transform: uppercase; color: #949ba4; padding: 12px 8px 4px; animation: pop .35s both; }
+  .ch { padding: 5px 8px; border-radius: 6px; color: #949ba4; animation: pop .35s both; }
+  .ch::before { content: "# "; opacity: .6; } .ch.voice::before { content: "🔊 "; }
+  .ch.on { background: #404249; color: #fff; }
+  @keyframes pop { from { opacity: 0; transform: translateX(-8px); } }
+  .ds__main { display: grid; grid-template-rows: auto 1fr auto; min-width: 0; }
+  .ds__top { padding: 12px 16px; border-bottom: 1px solid #26272b; font-weight: 700; color: #fff; }
+  .ds__msgs { padding: 12px 16px; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; overflow: hidden; }
+  .msg { display: grid; grid-template-columns: 40px 1fr; gap: 12px; animation: pop .3s both; }
+  .av { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: #fff; }
+  .msg b { color: #fff; } .msg b.bot::after { content: "APP"; font: 700 0.6rem var(--font); background: #5865f2; color: #fff; padding: 1px 4px; border-radius: 3px; margin-left: 6px; vertical-align: 2px; }
+  .embed { margin-top: 6px; border-left: 4px solid #3ba55c; background: #2b2d31; border-radius: 4px; padding: 10px 14px; max-width: 380px; }
+  .embed .xp { height: 8px; border-radius: 4px; background: #1e1f22; margin-top: 8px; overflow: hidden; }
+  .embed .xp i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #3ba55c, #7b86ff); transition: width 1.2s cubic-bezier(.2,.8,.3,1); }
+  .ds__input { margin: 0 16px 16px; display: flex; gap: 8px; }
+  .ds__input button { font: 600 0.85rem var(--font); color: #fff; background: #5865f2; border: 0; border-radius: 8px; padding: 10px 14px; cursor: pointer; }
+  .ds__input button.alt { background: #404249; }
+  code.json { display: block; white-space: pre; font: 0.8rem/1.5 var(--mono); color: #b5bac1; background: #1e1f22; border-radius: 8px; padding: 12px; margin-top: 6px; }
+  @media (max-width: 800px) { .ds { grid-template-columns: 0 0 1fr; } .ds__guilds, .ds__chan { display: none; } }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav__brand" href="../">szariity<span>.</span></a>
+  <div class="nav__links"><a href="../#projects">← All projects</a></div>
+</nav>
+
+<main class="wrap">
+  <header class="p-hero">
+    <p class="eyebrow reveal">Bot + tooling · Node.js · discord.js · PowerShell</p>
+    <h1 class="p-hero__title reveal" data-delay="1">Discord Server Tools</h1>
+    <p class="lead p-hero__tag reveal" data-delay="2">I run Discord communities the way I'd run infrastructure. The whole server (roles, categories, channels and permissions) is described in one JSON file and applied by script. An always-on bot handles progression, ranks and voice rooms.</p>
+
+    <div class="p-demo reveal" data-delay="3" style="view-transition-name: art-discord; border-radius: 12px">
+      <div class="ds">
+        <div class="ds__guilds"><i class="on">CC</i><i>CD</i><i>+</i></div>
+        <div class="ds__chan" id="chan"><h4>ChaosCrayons</h4></div>
+        <div class="ds__main">
+          <div class="ds__top" id="top"># general</div>
+          <div class="ds__msgs" id="msgs"></div>
+          <div class="ds__input"><button id="apply">▶ Apply server.json</button><button class="alt" id="rank">/rank</button></div>
+        </div>
+      </div>
+      <span class="p-demo__hint" style="top:12px; bottom:auto">Apply the config · try /rank</span>
+    </div>
+  </header>
+
+  <div class="p-body">
+    <section class="p-grid">
+      <div class="reveal"><p class="eyebrow">The hard parts</p><h2>Servers as code.</h2></div>
+      <ul class="p-list">
+        <li class="reveal"><b>Declarative layout</b><span>A JSON file describes the ideal server. The apply script compares it with what exists and only creates what's missing, so it's safe to run again and again.</span></li>
+        <li class="reveal" data-delay="1"><b>A PowerShell REST toolkit</b><span>A small module wraps the Discord API (channels, roles, permission overwrites, member roles) with zero dependencies.</span></li>
+        <li class="reveal" data-delay="2"><b>Progression bot</b><span>A discord.js bot tracks activity, hands out ranks, runs age-gated voice access and spins up temporary voice channels on demand.</span></li>
+        <li class="reveal" data-delay="3"><b>Two communities, one toolkit</b><span>The same tools built the ChaosCrayons server and the ChatDeck mod community, including scripts that fill in its tutorials, changelog and troubleshooting forums.</span></li>
+      </ul>
+    </section>
+    <section class="p-grid">
+      <div class="reveal"><p class="eyebrow">Built with</p></div>
+      <div class="chips reveal" data-delay="1"><span class="chip">Node.js</span><span class="chip">discord.js</span><span class="chip">@discordjs/voice</span><span class="chip">PowerShell</span><span class="chip">Discord REST API</span></div>
+    </section>
+    <a class="p-next reveal" href="../#work"><div><small>Switch to</small><strong>Work projects</strong></div><span class="arrow">→</span></a>
+  </div>
+</main>
+
+<footer class="footer"><div class="wrap"><span>Szariity</span><a href="../#projects">Back to all projects</a></div></footer>
+
+<script type="module" src="../assets/js/main.js"></script>
+<script type="module">
+  const chan = document.getElementById("chan"), msgs = document.getElementById("msgs");
+  const LAYOUT = [["Welcome", ["rules", "announcements", "age-selection"]], ["Community", ["general", "memes", "build-showcase"]], ["Voice", ["🔊Create a room", "🔊Lounge"]]];
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  function addMsg(html, who = "ChaosBot", color = "#5865f2", bot = true) {
+    const d = document.createElement("div"); d.className = "msg";
+    d.innerHTML = `<div class="av" style="background:${color}">${who[0]}</div><div><b class="${bot ? "bot" : ""}">${who}</b><div>${html}</div></div>`;
+    msgs.appendChild(d); while (msgs.children.length > 4) msgs.firstChild.remove(); return d;
+  }
+  addMsg(`The server is empty. Press <b>Apply server.json</b> to build it.`, "Szariity", "#e78ad2", false);
+
+  let applied = false, xp = 62;
+  document.getElementById("apply").addEventListener("click", async (e) => {
+    if (applied) { addMsg("Everything already matches server.json. Nothing to create ✓"); return; }
+    applied = true; e.target.disabled = true;
+    addMsg(`<code class="json">{ "categories": [ "Welcome", "Community", "Voice" ],\n  "roles": [ "Owner", "Moderator", "Unc", "Kiddo" ] }</code>`, "Szariity", "#e78ad2", false);
+    for (const [cat, chs] of LAYOUT) {
+      const c = document.createElement("div"); c.className = "cat"; c.textContent = cat; chan.appendChild(c); await sleep(250);
+      for (const name of chs) {
+        const el = document.createElement("div"); const voice = name.startsWith("🔊");
+        el.className = "ch" + (voice ? " voice" : "") + (name === "general" ? " on" : ""); el.textContent = voice ? name.slice(2) : name;
+        chan.appendChild(el); await sleep(180);
+      }
+    }
+    addMsg("Created 3 categories, 8 channels and 4 roles. Existing ones were left alone ✓");
+    e.target.disabled = false;
+  });
+  document.getElementById("rank").addEventListener("click", async () => {
+    addMsg("/rank", "You", "#3ba55c", false); await sleep(400);
+    const m = addMsg(`<div class="embed"><b>Level 7 · Crayon Collector</b><div style="color:#b5bac1; font-size:.85rem">${xp} / 100 XP to Level 8</div><div class="xp"><i></i></div></div>`);
+    await sleep(60); m.querySelector(".xp i").style.width = xp + "%";
+    xp = Math.min(100, xp + 13);
+  });
+</script>
+</body>
+</html>
