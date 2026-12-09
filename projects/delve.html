@@ -7,14 +7,16 @@
 <meta name="description" content="Delve: a tabletop tactics RPG for iOS devices with blind planning, initiative and a 3D diorama board.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&family=Cinzel:wght@600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/base.css">
 <style>
   :root { --bg: #0f0a06; --bg-2: #1a120b; --accent: #f2b15c; --accent-2: #d9643a; --display: "Cinzel", Georgia, serif; }
   body { background: radial-gradient(60% 40% at 50% 0%, rgba(242,177,92,0.12), transparent 70%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E"), var(--bg); }
   h1, h2, h3 { letter-spacing: 0.01em; }
   .p-hero__title { color: #f7dfb5; text-shadow: 0 2px 0 #7a4a1a, 0 0 50px rgba(242,177,92,0.35); }
+  .p-list li { background: linear-gradient(160deg, rgba(242,177,92,0.07), rgba(0,0,0,0.2)); border-color: rgba(242,177,92,0.2); border-radius: 6px; }
   .p-list b { color: #f7dfb5; }
+  .p-next { border-radius: 6px; border-color: rgba(242,177,92,0.25); }
 
   /* ---------- Demo ---------- */
   .dv { position: relative; height: 560px; background: radial-gradient(circle at 50% 45%, #3b2814, #0d0905 75%); overflow: hidden; user-select: none; }
@@ -77,8 +79,8 @@
 <body data-sound="delve">
 
 <nav class="nav">
-  <a class="nav__brand" href="../">Szariity</a>
-  <div class="nav__links"><a href="../#personal">All projects</a></div>
+  <a class="nav__brand" href="../">szariity<span>.</span></a>
+  <div class="nav__links"><a href="../#projects">← All projects</a></div>
 </nav>
 
 <main class="wrap">
@@ -131,7 +133,7 @@
   </div>
 </main>
 
-<footer class="footer"><div class="wrap"><span>Szariity</span><a href="../#personal">Back to all projects</a></div></footer>
+<footer class="footer"><div class="wrap"><span>Szariity</span><a href="../#projects">Back to all projects</a></div></footer>
 
 <script type="module" src="../assets/js/main.js"></script>
 <script type="module">

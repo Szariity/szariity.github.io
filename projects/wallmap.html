@@ -5,12 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WallMap · Szariity</title>
 <meta name="description" content="WallMap: a Windows projection-mapping tool. Warp shapes onto a wall and fill them with visuals and live widgets.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/base.css">
 <style>
   :root { --bg: #050307; --bg-2: #0d0812; --accent: #ff5fd2; --accent-2: #36e0ff; }
   /* A dark room: content glows like it's projected */
   body { background: radial-gradient(70% 50% at 50% 0%, #1a0b1f, transparent 70%), var(--bg); }
   .p-hero__title { text-shadow: 0 0 40px rgba(255,95,210,0.45), 0 0 120px rgba(54,224,255,0.25); }
+  .p-list li { background: rgba(255,95,210,0.03); border-color: rgba(255,95,210,0.15); }
+  .p-list li:hover { box-shadow: 0 0 40px -10px rgba(255,95,210,0.5); }
 
   /* ---------- Demo ---------- */
   .wm { position: relative; height: 520px; background: linear-gradient(#141018, #0b080e); overflow: hidden; touch-action: none; user-select: none; }
@@ -34,8 +39,8 @@
 <body data-sound="wallmap">
 
 <nav class="nav">
-  <a class="nav__brand" href="../">Szariity</a>
-  <div class="nav__links"><a href="../#personal">All projects</a></div>
+  <a class="nav__brand" href="../">szariity<span>.</span></a>
+  <div class="nav__links"><a href="../#projects">← All projects</a></div>
 </nav>
 
 <main class="wrap">
@@ -89,7 +94,7 @@
   </div>
 </main>
 
-<footer class="footer"><div class="wrap"><span>Szariity</span><a href="../#personal">Back to all projects</a></div></footer>
+<footer class="footer"><div class="wrap"><span>Szariity</span><a href="../#projects">Back to all projects</a></div></footer>
 
 <script type="module" src="../assets/js/main.js"></script>
 <script type="module">
