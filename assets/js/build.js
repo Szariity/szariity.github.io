@@ -32,7 +32,11 @@ function start() {
     [".nav__brand, .nav__links, .hero__scroll, .btn, .switch, .about__card, .card, .marquee", "box"],
   ];
   // Pieces inside a box that get handed to another agent once the box is drawn.
-  const KIDS = [[".card h3, .about__card h3", "type"]];
+  const KIDS = [[".card h3, .about__card h3", "type"], [".about__card p", "wipe"]];
+  // What catches the eye first is built first and roughly twice as fast: the name, headlines,
+  // section headings, panel and card frames and their titles. Body copy follows at normal pace.
+  const IMPORTANT = ".eyebrow, h1, h2, .btn, .about__card, .about__card h3, .card, .card h3, .switch";
+  const FAST = 1.9;
   const AGENTS = [
     ["glass", "#c99cff"], ["wallmap", "#ff5fd2"], ["delve", "#f2b15c"],
     ["chatdeck", "#62d86b"], ["mousebridge", "#38c6ff"], ["tandem", "#5b8def"],
@@ -50,7 +54,7 @@ function start() {
   const everything = [];
   const byEl = new Map();
   const make = (el, kind, parent = null) => {
-    const t = { el, kind, parent, kids: [], gen: 0, ghost: null };
+    const t = { el, kind, parent, kids: [], gen: 0, ghost: null, rate: el.matches(IMPORTANT) ? FAST : 1 };
     everything.push(t); current.set(el, t); unbuild(t);
     return t;
   };
@@ -79,7 +83,7 @@ function start() {
     el.className = "bld-agent"; el.style.setProperty("--c", c);
     el.innerHTML = `${ARROW}<span>${name}</span>`;
     layer.append(el);
-    return { el, name, c, i, tilt: 0, path: null, x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, k: 0.09, on: false, busy: false, leaveT: 0, box: null, job: null };
+    return { el, name, c, i, tilt: 0, path: null, rate: 1, x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, k: 0.09, on: false, busy: false, leaveT: 0, box: null, job: null };
   });
   // ---------- One animation loop for agents, boxes and blueprints ----------
   const STEP = 1000 / 60;
@@ -143,7 +147,7 @@ function start() {
   // mode: "fly" to a piece, "drag" while drawing or sweeping, "exit" off screen.
   function moveTo(a, x, y, mode = "fly") {
     const d = Math.hypot(x - a.x, y - a.y);
-    const dur = { fly: Math.min(850, 260 + d * 0.45), drag: Math.min(950, 320 + d * 0.9), exit: Math.min(800, 380 + d * 0.3) }[mode] / speed();
+    const dur = { fly: Math.min(850, 260 + d * 0.45), drag: Math.min(950, 320 + d * 0.9), exit: Math.min(800, 380 + d * 0.3) }[mode] / (speed() * (mode === "exit" ? 1 : a.rate));
     // Bend the path a little to one side (not for drags, which should look deliberate and straight).
     const bend = mode === "drag" ? 0 : (Math.random() < 0.5 ? -1 : 1) * Math.min(120, d * 0.18);
     const mx = (a.x + x) / 2, my = (a.y + y) / 2, nx = d ? -(y - a.y) / d : 0, ny = d ? (x - a.x) / d : 0;
@@ -245,7 +249,7 @@ function start() {
         const w = Math.max(0, Math.min(r.w, a.x - r.x)), h = Math.max(0, Math.min(r.h, a.y - r.y));
         box.style.width = `${w}px`; box.style.height = `${h}px`;
       });
-      await sleep(90 / speed());
+      await sleep(90 / (speed() * a.rate));
       if (alive()) await moveTo(a, r.x + r.w, r.y + r.h, "drag");
       stop();
       const ok = alive();
@@ -268,7 +272,7 @@ function start() {
       unplan(t);
       t.el.classList.remove("bld-wait");
       const rects = chars.map((s) => page(s.getBoundingClientRect()));
-      const per = Math.max(16, Math.min(42, 850 / chars.length)) / speed();
+      const per = Math.max(16, Math.min(42, 850 / chars.length)) / (speed() * a.rate);
       a.k = 0.12;
       // A caret in the agent's colour, so it reads as someone typing.
       const caret = { el: document.createElement("div"), x: 0, y: 0 };
@@ -339,7 +343,8 @@ function start() {
   let spawned = 0;
   function enqueue(list, handoff = false) {
     if (!list.length) return;
-    list.sort((p, q) => (p.el.compareDocumentPosition(q.el) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+    // Important pieces first, then reading order.
+    list.sort((p, q) => (q.rate - p.rate) || (p.el.compareDocumentPosition(q.el) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
     const from = handoff ? agents.find((a) => a.job === list[0].parent) : null;
     const items = list.map((t) => { t.queued = true; plan(t); return { t, gen: t.gen, from }; });
     // Hand-offs jump the queue so a card is finished while you're looking at it.
@@ -350,10 +355,12 @@ function start() {
     // Hand-offs first, picked up by someone other than the agent that handed it over.
     let i = queue.findIndex((q) => q.from && q.from !== a);
     // Otherwise an agent that's already on screen takes the piece nearest to it, so paths don't cross.
+    // Important pieces still go first.
     if (i < 0 && a.on) {
       let best = Infinity;
+      const top = Math.max(...queue.map((q) => q.t.rate));
       queue.forEach((q, k) => {
-        if (q.from === a) return;
+        if (q.from === a || q.t.rate < top) return;
         const r = q.t.el.getBoundingClientRect();
         const d = Math.hypot(r.left + scrollX - a.x, r.top + scrollY - a.y);
         if (d < best) { best = d; i = k; }
@@ -369,13 +376,13 @@ function start() {
       if (t.done || t.gen !== gen) continue; // already built, or torn down since it was queued
       claim(t, a);
       if (!a.on) {
-        await sleep(spawned++ < agents.length ? a.i * 100 : 120); // ease agents in one by one
+        await sleep((spawned++ < agents.length ? a.i * 100 : 120) / t.rate); // ease agents in one by one
         if (t.gen !== gen || t.done) continue;
         spawnNear(a, page(t.el.getBoundingClientRect()));
       }
       const alive = () => !skipAll && !t.done && t.gen === gen;
-      a.job = t;
-      try { await JOBS[t.kind](a, t, alive); } finally { a.job = null; }
+      a.job = t; a.rate = t.rate;
+      try { await JOBS[t.kind](a, t, alive); } finally { a.job = null; a.rate = 1; }
       if (sfx.on && t.done) sfx.note(a.i + 2, { dur: 0.08, vol: 0.025 });
     }
     a.busy = false;
