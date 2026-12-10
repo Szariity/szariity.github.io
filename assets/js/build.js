@@ -22,11 +22,12 @@ function start() {
     [".eyebrow", "type"],
     ["h1, h2", "type"],
     [".lead", "wipe"],
-    [".nav, .btn, .switch, .about__card, .card, .marquee", "box"],
+    [".nav__brand, .nav__links, .hero__scroll, .btn, .switch, .about__card, .card, .marquee", "box"],
   ];
   const AGENTS = [
     ["glass", "#c99cff"], ["wallmap", "#ff5fd2"], ["delve", "#f2b15c"],
     ["chatdeck", "#62d86b"], ["mousebridge", "#38c6ff"], ["tandem", "#5b8def"],
+    ["discord", "#7b86ff"], ["declare", "#e9c46a"],
   ];
   const small = innerWidth < 700;
 
@@ -58,7 +59,7 @@ function start() {
   layer.className = "bld-layer"; layer.setAttribute("aria-hidden", "true");
   document.body.append(layer);
   const ARROW = `<svg viewBox="0 0 16 20" width="16" height="20"><path d="M1.2 1.2v15.6l4.1-3.7 2.7 6 2.6-1.1-2.7-5.9h5.4z"/></svg>`;
-  const agents = AGENTS.slice(0, small ? 4 : 6).map(([name, c], i) => {
+  const agents = AGENTS.slice(0, small ? 6 : 8).map(([name, c], i) => {
     const el = document.createElement("div");
     el.className = "bld-agent"; el.style.setProperty("--c", c);
     el.innerHTML = `${ARROW}<span>${name}</span>`;
