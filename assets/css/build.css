@@ -51,7 +51,19 @@ html.bld:not(.bld-ready) :is(.nav, .hero__inner, .about .wrap, .projects .wrap, 
   position: absolute; left: 0; top: 0; width: 0; height: 0;
   border: 1px solid var(--c);
   background: color-mix(in srgb, var(--c) 5%, transparent);
-  transition: opacity .4s;
+  transition: opacity .6s ease-out, box-shadow .25s ease-out;
+}
+/* The "commit" moment: a soft glow in the agent's colour as the real piece lands. */
+.bld-box.is-done {
+  background: transparent;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--c) 35%, transparent), 0 0 28px color-mix(in srgb, var(--c) 30%, transparent);
+}
+.bld-box.is-done i { opacity: 0; transition: opacity .2s; }
+
+/* Text caret while an agent types */
+.bld-caret {
+  position: absolute; left: 0; top: 0; width: 2px; border-radius: 1px;
+  background: var(--c); box-shadow: 0 0 8px var(--c);
 }
 .bld-box.is-out { opacity: 0; }
 .bld-box i { position: absolute; width: 5px; height: 5px; background: #fff; border: 1px solid var(--c); }

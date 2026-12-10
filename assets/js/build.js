@@ -74,12 +74,12 @@ function start() {
   layer.className = "bld-layer"; layer.setAttribute("aria-hidden", "true");
   document.body.append(layer);
   const ARROW = `<svg viewBox="0 0 16 20" width="16" height="20"><path d="M1.2 1.2v15.6l4.1-3.7 2.7 6 2.6-1.1-2.7-5.9h5.4z"/></svg>`;
-  const agents = AGENTS.slice(0, small ? 8 : 12).map(([name, c], i) => {
+  const agents = AGENTS.slice(0, small ? 4 : 6).map(([name, c], i) => {
     const el = document.createElement("div");
     el.className = "bld-agent"; el.style.setProperty("--c", c);
     el.innerHTML = `${ARROW}<span>${name}</span>`;
     layer.append(el);
-    return { el, name, c, i, x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, k: 0.09, on: false, busy: false, leaveT: 0, box: null, job: null };
+    return { el, name, c, i, tilt: 0, path: null, x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, k: 0.09, on: false, busy: false, leaveT: 0, box: null, job: null };
   });
   // ---------- One animation loop for agents, boxes and blueprints ----------
   const STEP = 1000 / 60;
@@ -87,15 +87,30 @@ function start() {
   const waiters = new Set(); // { a, resolve }
   const frames = new Set();  // per-frame callbacks while a job is drawing
   const ghosts = new Set();  // targets showing a blueprint outline
+  const carets = new Set();  // text carets while an agent types
 
   function wake() { if (!running) { running = true; last = performance.now(); acc = 0; requestAnimationFrame(loop); } }
+  const ease = {
+    fly: (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2), // ease in-out
+    drag: (p) => -(Math.cos(Math.PI * p) - 1) / 2,                          // gentle in-out
+    exit: (p) => p * p * p,                                                  // accelerate away
+  };
   function loop(now) {
     acc = Math.min(acc + (now - last), 100); last = now;
+    for (const a of agents) {
+      if (!a.on || !a.path) continue;
+      // Flights follow a gentle curve with easing, like a person moving a mouse.
+      const P = a.path, p = Math.min(1, (now - P.start) / P.dur), e = P.ease(p), u = 1 - e;
+      const x = u * u * P.x0 + 2 * u * e * P.cx + e * e * P.x1;
+      const y = u * u * P.y0 + 2 * u * e * P.cy + e * e * P.y1;
+      a.vx = x - a.x; a.vy = y - a.y; a.x = x; a.y = y;
+      if (p >= 1) { a.path = null; a.tx = x; a.ty = y; a.vx = a.vy = 0; }
+    }
     while (acc >= STEP) {
       acc -= STEP;
       for (const a of agents) {
-        if (!a.on) continue;
-        // A soft spring: quick to start, settles without much wobble.
+        if (!a.on || a.path) continue;
+        // While typing, the cursor follows the text with a soft spring.
         a.vx = (a.vx + (a.tx - a.x) * a.k) * 0.7;
         a.vy = (a.vy + (a.ty - a.y) * a.k) * 0.7;
         a.x += a.vx; a.y += a.vy;
@@ -103,19 +118,20 @@ function start() {
     }
     for (const f of frames) f();
     const sx = scrollX, sy = scrollY;
-    let active = frames.size > 0 || ghosts.size > 0;
+    let active = frames.size > 0 || ghosts.size > 0 || carets.size > 0;
     for (const t of ghosts) t.ghost.style.transform = `translate3d(${t.gx - sx}px, ${t.gy - sy}px, 0)`;
+    for (const c of carets) c.el.style.transform = `translate3d(${c.x - sx}px, ${c.y - sy}px, 0)`;
     for (const a of agents) {
       if (!a.on) continue;
       active = true;
-      const tilt = Math.max(-8, Math.min(8, a.vx * 0.8));
-      a.el.style.transform = `translate3d(${a.x - sx}px, ${a.y - sy}px, 0) rotate(${tilt}deg)`;
+      a.tilt += (Math.max(-7, Math.min(7, a.vx * 0.6)) - a.tilt) * 0.2;
+      a.el.style.transform = `translate3d(${a.x - sx}px, ${a.y - sy}px, 0) rotate(${a.tilt}deg)`;
       if (a.box) a.box.el.style.transform = `translate3d(${a.box.x - sx}px, ${a.box.y - sy}px, 0)`;
     }
     for (const w of waiters) {
       const { a } = w;
-      if (skipAll || (Math.hypot(a.tx - a.x, a.ty - a.y) < 1.5 && Math.hypot(a.vx, a.vy) < 0.6)) {
-        a.x = a.tx; a.y = a.ty; waiters.delete(w); w.resolve();
+      if (skipAll || (!a.path && Math.hypot(a.tx - a.x, a.ty - a.y) < 1.5 && Math.hypot(a.vx, a.vy) < 0.6)) {
+        a.path = null; a.x = a.tx; a.y = a.ty; waiters.delete(w); w.resolve();
       }
     }
     if (active || waiters.size) requestAnimationFrame(loop); else running = false;
@@ -123,13 +139,20 @@ function start() {
 
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   // When lots of work piles up (fast scrolling), everyone speeds up so reading is never held back.
-  const speed = () => Math.min(2.5, 1 + Math.max(0, queue.length - 6) * 0.1);
-  function moveTo(a, x, y, k = 0.09) {
-    a.tx = x; a.ty = y; a.k = k * speed(); wake();
+  const speed = () => Math.min(2.5, 1 + Math.max(0, queue.length - 4) * 0.12);
+  // mode: "fly" to a piece, "drag" while drawing or sweeping, "exit" off screen.
+  function moveTo(a, x, y, mode = "fly") {
+    const d = Math.hypot(x - a.x, y - a.y);
+    const dur = { fly: Math.min(850, 260 + d * 0.45), drag: Math.min(950, 320 + d * 0.9), exit: Math.min(800, 380 + d * 0.3) }[mode] / speed();
+    // Bend the path a little to one side (not for drags, which should look deliberate and straight).
+    const bend = mode === "drag" ? 0 : (Math.random() < 0.5 ? -1 : 1) * Math.min(120, d * 0.18);
+    const mx = (a.x + x) / 2, my = (a.y + y) / 2, nx = d ? -(y - a.y) / d : 0, ny = d ? (x - a.x) / d : 0;
+    a.path = { x0: a.x, y0: a.y, x1: x, y1: y, cx: mx + nx * bend, cy: my + ny * bend, start: performance.now(), dur, ease: ease[mode] };
+    a.tx = x; a.ty = y; wake();
     return new Promise((resolve) => waiters.add({ a, resolve }));
   }
   // Stop whatever an agent is waiting for (its piece scrolled away mid-build).
-  function interrupt(a) { for (const w of waiters) if (w.a === a) { waiters.delete(w); w.resolve(); } }
+  function interrupt(a) { a.path = null; for (const w of waiters) if (w.a === a) { waiters.delete(w); w.resolve(); } }
   function during(fn) { frames.add(fn); wake(); return () => frames.delete(fn); }
   function click(a) {
     a.el.classList.remove("is-click"); void a.el.offsetWidth; a.el.classList.add("is-click");
@@ -223,15 +246,16 @@ function start() {
         box.style.width = `${w}px`; box.style.height = `${h}px`;
       });
       await sleep(90 / speed());
-      if (alive()) await moveTo(a, r.x + r.w, r.y + r.h, 0.035);
+      if (alive()) await moveTo(a, r.x + r.w, r.y + r.h, "drag");
       stop();
       const ok = alive();
       if (ok) {
         box.style.width = `${r.w}px`; box.style.height = `${r.h}px`;
         finish(t, true);
+        box.classList.add("is-done"); // a soft glow as the piece is committed
       }
-      box.classList.add("is-out");
-      setTimeout(() => { box.remove(); if (a.box?.el === box) a.box = null; }, ok ? 450 : 0);
+      setTimeout(() => box.classList.add("is-out"), ok ? 220 : 0);
+      setTimeout(() => { box.remove(); if (a.box?.el === box) a.box = null; }, ok ? 900 : 0);
     },
 
     // Type a headline one character at a time, with the cursor riding along behind the text.
@@ -244,14 +268,24 @@ function start() {
       unplan(t);
       t.el.classList.remove("bld-wait");
       const rects = chars.map((s) => page(s.getBoundingClientRect()));
-      const per = Math.max(14, Math.min(40, 800 / chars.length)) / speed();
+      const per = Math.max(16, Math.min(42, 850 / chars.length)) / speed();
       a.k = 0.12;
+      // A caret in the agent's colour, so it reads as someone typing.
+      const caret = { el: document.createElement("div"), x: 0, y: 0 };
+      caret.el.className = "bld-caret"; caret.el.style.setProperty("--c", a.c);
+      layer.append(caret.el); carets.add(caret); wake();
       for (let i = 0; i < chars.length && alive(); i++) {
         chars[i].classList.remove("bld-ch");
         const r = rects[i];
-        a.tx = r.x + r.w; a.ty = r.y + r.h * 0.55; wake();
-        await sleep(per);
+        caret.x = r.x + r.w + 1; caret.y = r.y + r.h * 0.12;
+        caret.el.style.height = `${r.h * 0.76}px`;
+        a.tx = r.x + r.w + 4; a.ty = r.y + r.h * 0.6; wake();
+        // Human rhythm: uneven keystrokes, a beat after each word and a longer one after punctuation.
+        const ch = chars[i].textContent, gap = chars[i + 1] && chars[i + 1].previousSibling?.nodeType === 3;
+        await sleep(per * (0.55 + Math.random() * 0.9) + (gap ? per * 1.2 : 0) + (/[.,!?:]/.test(ch) ? per * 3 : 0));
       }
+      if (alive()) await sleep(160);
+      carets.delete(caret); caret.el.remove();
       if (alive()) finish(t);
     },
 
@@ -269,7 +303,7 @@ function start() {
         const p = Math.max(0, Math.min(1, (a.x - r.x) / r.w));
         t.el.style.clipPath = `inset(0 ${(1 - p) * 100}% 0 0)`;
       });
-      await moveTo(a, r.x + r.w, r.y + r.h * 0.5, 0.03);
+      await moveTo(a, r.x + r.w, r.y + r.h * 0.5, "drag");
       stop();
       if (alive()) finish(t);
     },
@@ -313,8 +347,18 @@ function start() {
     for (const a of agents) if (!a.busy && queue.length) run(a);
   }
   function next(a) {
-    // Prefer work someone else handed off, so you see the hand-over happen.
-    let i = queue.findIndex((q) => q.from !== a);
+    // Hand-offs first, picked up by someone other than the agent that handed it over.
+    let i = queue.findIndex((q) => q.from && q.from !== a);
+    // Otherwise an agent that's already on screen takes the piece nearest to it, so paths don't cross.
+    if (i < 0 && a.on) {
+      let best = Infinity;
+      queue.forEach((q, k) => {
+        if (q.from === a) return;
+        const r = q.t.el.getBoundingClientRect();
+        const d = Math.hypot(r.left + scrollX - a.x, r.top + scrollY - a.y);
+        if (d < best) { best = d; i = k; }
+      });
+    }
     if (i < 0) i = 0;
     return queue.splice(i, 1)[0];
   }
@@ -326,7 +370,7 @@ function start() {
       claim(t, a);
       if (!a.on) {
         await sleep(spawned++ < agents.length ? a.i * 100 : 120); // ease agents in one by one
-        if (t.gen !== gen) continue;
+        if (t.gen !== gen || t.done) continue;
         spawnNear(a, page(t.el.getBoundingClientRect()));
       }
       const alive = () => !skipAll && !t.done && t.gen === gen;
@@ -335,24 +379,34 @@ function start() {
       if (sfx.on && t.done) sfx.note(a.i + 2, { dur: 0.08, vol: 0.025 });
     }
     a.busy = false;
-    a.leaveT = setTimeout(() => leave(a), 300);
+    a.leaveT = setTimeout(() => leave(a), 200);
   }
   async function leave(a) {
     if (a.busy || !a.on || skipAll) return;
     const toLeft = a.x - scrollX < innerWidth / 2;
-    await moveTo(a, scrollX + (toLeft ? -60 : innerWidth + 60), a.y - 60, 0.05);
+    // Straight off the nearest side: no detours.
+    await moveTo(a, scrollX + (toLeft ? -60 : innerWidth + 60), a.y - 30, "exit");
     if (a.busy) return;
     a.on = false; a.el.classList.remove("is-on");
   }
 
   // Build a piece once enough of it is on screen. Take it down again once it's fully off screen,
   // so scrolling back (up or down) gets it rebuilt.
+  // Scrolling fast means you're looking for something: show pieces straight away instead.
+  let lastY = scrollY, lastT = performance.now(), flick = 0;
+  addEventListener("scroll", () => {
+    const now = performance.now(), v = Math.abs(scrollY - lastY) / Math.max(1, now - lastT);
+    flick = flick * 0.6 + v * 0.4; lastY = scrollY; lastT = now;
+  }, { passive: true });
+  const fast = () => performance.now() - lastT < 150 && flick > 2.5;
   const buildIO = new IntersectionObserver((entries) => {
     if (skipAll) return;
     const batch = [];
     for (const e of entries) {
       const t = byEl.get(e.target);
-      if (e.isIntersecting && t && !t.done && !t.queued) batch.push(t);
+      if (!e.isIntersecting || !t || t.done || t.queued) continue;
+      if (fast()) { t.queued = true; t.kids.forEach((k) => finish(k)); finish(t); }
+      else batch.push(t);
     }
     enqueue(batch);
   }, { rootMargin: "0px 0px -12% 0px", threshold: 0.2 });
