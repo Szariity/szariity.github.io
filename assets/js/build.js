@@ -2,12 +2,11 @@
 //
 // How a section gets built:
 //   1. Plan:  as it scrolls into view, a dashed blueprint of every piece appears.
-//   2. Claim: free agents claim pieces (the blueprint turns their colour) and say what they're doing.
+//   2. Claim: free agents claim pieces (the blueprint takes on their colour).
 //   3. Build: they drag out boxes, type headlines and sweep in paragraphs.
-//   4. Hand off: when a card's frame is done, other agents pick up its title and copy.
-//   5. Review: idle agents check finished work, then fly off.
-// A small build log in the corner narrates it. Anything that scrolls fully out of view is taken
-// down again and rebuilt when it comes back, whichever way you scroll.
+//   4. Hand off: when a card's frame is done, another agent types its title.
+// Anything that scrolls fully out of view is taken down again and rebuilt when it comes back,
+// whichever way you scroll. It's tuned to stay calm: at most a few agents start at once.
 //
 // Everything is already in the HTML (so search engines and screen readers get the full page).
 // This only hides pieces with opacity until a cursor "builds" them. It is switched on by the
@@ -33,7 +32,7 @@ function start() {
     [".nav__brand, .nav__links, .hero__scroll, .btn, .switch, .about__card, .card, .marquee", "box"],
   ];
   // Pieces inside a box that get handed to another agent once the box is drawn.
-  const KIDS = [[".card h3, .about__card h3", "type"], [".card p, .about__card p", "wipe"]];
+  const KIDS = [[".card h3, .about__card h3", "type"]];
   const AGENTS = [
     ["glass", "#c99cff"], ["wallmap", "#ff5fd2"], ["delve", "#f2b15c"],
     ["chatdeck", "#62d86b"], ["mousebridge", "#38c6ff"], ["tandem", "#5b8def"],
@@ -78,56 +77,10 @@ function start() {
   const agents = AGENTS.slice(0, small ? 8 : 12).map(([name, c], i) => {
     const el = document.createElement("div");
     el.className = "bld-agent"; el.style.setProperty("--c", c);
-    el.innerHTML = `${ARROW}<span><b>${name}</b><small></small></span>`;
+    el.innerHTML = `${ARROW}<span>${name}</span>`;
     layer.append(el);
-    return { el, name, c, i, task: el.querySelector("small"), x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, k: 0.09, on: false, busy: false, leaveT: 0, box: null, job: null };
+    return { el, name, c, i, x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, k: 0.09, on: false, busy: false, leaveT: 0, box: null, job: null };
   });
-  const say = (a, text) => { a.task.textContent = text ? ` · ${text}` : ""; };
-
-  const hud = document.createElement("div");
-  hud.className = "bld-log";
-  hud.innerHTML = `<header><i></i><span></span></header><ol></ol>`;
-  layer.append(hud);
-  const hudHead = hud.querySelector("span"), hudList = hud.querySelector("ol");
-  let hudT = 0;
-  function status() {
-    const busy = agents.filter((a) => a.busy).length;
-    const n = everything.filter((t) => t.done).length;
-    hudHead.textContent = `swarm · ${busy}/${agents.length} agents working · ${n}/${everything.length} built`;
-  }
-  function log(a, text) {
-    const li = document.createElement("li");
-    li.innerHTML = `<b style="color:${a.c}">${a.name}</b> `;
-    li.append(text);
-    hudList.append(li);
-    while (hudList.children.length > (small ? 2 : 4)) hudList.firstChild.remove();
-    hud.classList.add("is-on"); clearTimeout(hudT);
-    status();
-  }
-  function hudIdle() {
-    status();
-    clearTimeout(hudT);
-    if (agents.every((a) => !a.busy)) hudT = setTimeout(() => hud.classList.remove("is-on"), 1800);
-  }
-
-  // A short human name for a piece, for the log and the agents' tags.
-  const quote = (s, n = 22) => { s = s.trim().replace(/\s+/g, " "); return `“${s.length > n ? s.slice(0, n - 1) + "…" : s}”`; };
-  function describe(t) {
-    const el = t.el;
-    if (el.classList.contains("card")) return `card ${quote(el.querySelector("h3")?.textContent || "")}`;
-    if (el.classList.contains("about__card")) return `panel ${quote(el.querySelector("h3")?.textContent || "")}`;
-    if (el.classList.contains("btn")) return `button ${quote(el.textContent)}`;
-    if (el.classList.contains("switch")) return "tab switch";
-    if (el.classList.contains("marquee")) return "toolbox strip";
-    if (el.classList.contains("nav__brand")) return "logo";
-    if (el.classList.contains("nav__links")) return "nav links";
-    if (el.classList.contains("hero__scroll")) return "scroll hint";
-    if (t.kind === "type") return `${el.tagName.toLowerCase() === "p" ? "label" : el.tagName.toLowerCase()} ${quote(el.textContent)}`;
-    return t.parent ? "card copy" : "intro copy";
-  }
-  const VERB = { box: "drawing", type: "typing", wipe: "writing" };
-  const DONE = { box: "drew", type: "typed", wipe: "wrote" };
-
   // ---------- One animation loop for agents, boxes and blueprints ----------
   const STEP = 1000 / 60;
   let running = false, last = 0, acc = 0, skipAll = false;
@@ -155,7 +108,7 @@ function start() {
     for (const a of agents) {
       if (!a.on) continue;
       active = true;
-      const tilt = Math.max(-18, Math.min(18, a.vx * 1.6));
+      const tilt = Math.max(-8, Math.min(8, a.vx * 0.8));
       a.el.style.transform = `translate3d(${a.x - sx}px, ${a.y - sy}px, 0) rotate(${tilt}deg)`;
       if (a.box) a.box.el.style.transform = `translate3d(${a.box.x - sx}px, ${a.box.y - sy}px, 0)`;
     }
@@ -170,7 +123,7 @@ function start() {
 
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   // When lots of work piles up (fast scrolling), everyone speeds up so reading is never held back.
-  const speed = () => Math.min(3, 1 + Math.max(0, queue.length - 4) * 0.12);
+  const speed = () => Math.min(2.5, 1 + Math.max(0, queue.length - 6) * 0.1);
   function moveTo(a, x, y, k = 0.09) {
     a.tx = x; a.ty = y; a.k = k * speed(); wake();
     return new Promise((resolve) => waiters.add({ a, resolve }));
@@ -231,7 +184,6 @@ function start() {
       t.el.addEventListener("animationend", () => t.el.classList.remove("bld-pop"), { once: true });
     }
     t.resolve();
-    status();
     // Hand the inside of a finished box to other agents (or just show it, if we're skipping).
     if (t.kids.length) {
       if (skipAll) t.kids.forEach((k) => finish(k));
@@ -263,14 +215,12 @@ function start() {
       const box = document.createElement("div");
       box.className = "bld-box"; box.style.setProperty("--c", a.c);
       box.style.borderRadius = getComputedStyle(t.el).borderRadius;
-      box.innerHTML = "<i></i><i></i><i></i><i></i><em></em>";
+      box.innerHTML = "<i></i><i></i><i></i><i></i>";
       layer.append(box);
       a.box = { el: box, x: r.x, y: r.y };
-      const label = box.querySelector("em");
       const stop = during(() => {
         const w = Math.max(0, Math.min(r.w, a.x - r.x)), h = Math.max(0, Math.min(r.h, a.y - r.y));
         box.style.width = `${w}px`; box.style.height = `${h}px`;
-        label.textContent = `${Math.round(w)} × ${Math.round(h)}`;
       });
       await sleep(90 / speed());
       if (alive()) await moveTo(a, r.x + r.w, r.y + r.h, 0.035);
@@ -278,10 +228,7 @@ function start() {
       const ok = alive();
       if (ok) {
         box.style.width = `${r.w}px`; box.style.height = `${r.h}px`;
-        label.textContent = `${Math.round(r.w)} × ${Math.round(r.h)}`;
-        click(a);
         finish(t, true);
-        log(a, `${DONE.box} ${describe(t)} · ${Math.round(r.w)}×${Math.round(r.h)}`);
       }
       box.classList.add("is-out");
       setTimeout(() => { box.remove(); if (a.box?.el === box) a.box = null; }, ok ? 450 : 0);
@@ -305,7 +252,7 @@ function start() {
         a.tx = r.x + r.w; a.ty = r.y + r.h * 0.55; wake();
         await sleep(per);
       }
-      if (alive()) { finish(t); log(a, `${DONE.type} ${describe(t)}`); }
+      if (alive()) finish(t);
     },
 
     // Sweep a paragraph in from left to right.
@@ -324,7 +271,7 @@ function start() {
       });
       await moveTo(a, r.x + r.w, r.y + r.h * 0.5, 0.03);
       stop();
-      if (alive()) { finish(t); log(a, `${DONE.wipe} ${describe(t)}`); }
+      if (alive()) finish(t);
     },
   };
 
@@ -373,15 +320,12 @@ function start() {
   }
   async function run(a) {
     a.busy = true; clearTimeout(a.leaveT);
-    status();
     while (queue.length && !skipAll) {
-      const { t, gen, from } = next(a);
+      const { t, gen } = next(a);
       if (t.done || t.gen !== gen) continue; // already built, or torn down since it was queued
       claim(t, a);
-      say(a, `${VERB[t.kind]} ${t.parent ? (t.kind === "type" ? "title" : "copy") : describe(t).split(" ")[0]}`);
-      if (from && from !== a) log(a, `took ${t.kind === "type" ? "the title" : "the copy"} from ${from.name}`);
       if (!a.on) {
-        await sleep(spawned++ < agents.length ? (a.i % 8) * 60 : 0); // stagger the first fly-in
+        await sleep(spawned++ < agents.length ? a.i * 100 : 120); // ease agents in one by one
         if (t.gen !== gen) continue;
         spawnNear(a, page(t.el.getBoundingClientRect()));
       }
@@ -391,29 +335,10 @@ function start() {
       if (sfx.on && t.done) sfx.note(a.i + 2, { dur: 0.08, vol: 0.025 });
     }
     a.busy = false;
-    say(a, "");
-    hudIdle();
-    a.leaveT = setTimeout(() => review(a), 250);
+    a.leaveT = setTimeout(() => leave(a), 300);
   }
-  // Before leaving, an idle agent checks a finished piece nearby, then flies off.
-  async function review(a) {
+  async function leave(a) {
     if (a.busy || !a.on || skipAll) return;
-    const near = everything.filter((t) => {
-      if (!t.done) return false;
-      const r = t.el.getBoundingClientRect();
-      return r.width && r.top > 60 && r.bottom < innerHeight - 40;
-    });
-    if (near.length) {
-      const t = near[(Math.random() * near.length) | 0];
-      const r = page(t.el.getBoundingClientRect());
-      say(a, "reviewing");
-      await moveTo(a, r.x + r.w * (0.3 + Math.random() * 0.5), r.y + r.h * (0.3 + Math.random() * 0.4), 0.06);
-      if (a.busy) return;
-      say(a, "looks good ✓");
-      await sleep(380);
-      if (a.busy) return;
-    }
-    say(a, "");
     const toLeft = a.x - scrollX < innerWidth / 2;
     await moveTo(a, scrollX + (toLeft ? -60 : innerWidth + 60), a.y - 60, 0.05);
     if (a.busy) return;
@@ -457,6 +382,5 @@ function start() {
     agents.forEach((a) => { a.on = false; a.el.classList.remove("is-on"); });
     layer.querySelectorAll(".bld-box, .bld-ghost").forEach((b) => b.remove());
     ghosts.clear();
-    hud.classList.remove("is-on");
   });
 }
