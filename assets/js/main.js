@@ -1,5 +1,6 @@
 // Shared behaviour for every page: scroll reveals, card tilt, tabs, sound.
 import { sfx } from "./sound.js";
+import "./arrive.js"; // project pages: one-agent "open" (runs before the reveal observer below)
 
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
