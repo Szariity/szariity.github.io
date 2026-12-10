@@ -10,6 +10,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/home.css">
+<link rel="stylesheet" href="assets/css/build.css">
+<script>
+  // Turn on the "built live" intro (assets/js/build.js) unless motion is reduced or this is a back/forward visit.
+  // If the script hasn't started within 3s, show the finished page instead.
+  (function () {
+    var d = document.documentElement, nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || (nav && nav.type === "back_forward")) return;
+    d.classList.add("bld");
+    setTimeout(function () { if (!d.classList.contains("bld-ready")) d.classList.remove("bld"); }, 3000);
+  })();
+</script>
 </head>
 <body data-sound="home">
 
