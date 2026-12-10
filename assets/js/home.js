@@ -1,4 +1,5 @@
 import { reduceMotion } from "./main.js";
+import { built } from "./build.js";
 
 document.getElementById("yr").textContent = new Date().getFullYear();
 
@@ -63,7 +64,8 @@ if (!reduceMotion) {
   let i = 0;
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   (async function loop() {
-    await sleep(2600);
+    await built(document.querySelector(".hero__title")); // let the agents finish typing it first
+    await sleep(2200);
     morph.classList.add("is-typing");
     for (;;) {
       const cur = PHRASES[i];

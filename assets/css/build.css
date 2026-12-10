@@ -1,0 +1,64 @@
+/* ===== "Built live" intro: agent cursors that build the home page (see assets/js/build.js) ===== */
+
+/* Until the script has picked its targets, keep the content out of sight so nothing flashes. */
+html.bld:not(.bld-ready) :is(.nav, .hero__inner, .about .wrap, .projects .wrap, .contact .wrap) { opacity: 0; }
+
+/* Opacity only, so the text is still in the page for screen readers and search engines. */
+.bld-wait { opacity: 0 !important; }
+/* visibility (not opacity) so gradient text drawn with background-clip: text stays hidden too */
+.bld-ch { visibility: hidden; }
+.bld-pop { animation: bldPop .5s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes bldPop { from { opacity: 0; filter: blur(6px); } }
+
+.bld-layer { position: fixed; inset: 0; z-index: 60; pointer-events: none; overflow: hidden; contain: strict; }
+
+/* ---------- Agent cursors ---------- */
+.bld-agent {
+  position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .25s;
+  will-change: transform; transform-origin: 1px 1px;
+}
+.bld-agent.is-on { opacity: 1; }
+.bld-agent svg { display: block; overflow: visible; filter: drop-shadow(0 2px 4px rgba(0,0,0,.5)); transition: transform .12s; transform-origin: 1px 1px; }
+.bld-agent path { fill: var(--c); stroke: #fff; stroke-width: 1.2; stroke-linejoin: round; }
+.bld-agent span {
+  position: absolute; left: 13px; top: 17px; white-space: nowrap;
+  font: 600 10px/1 var(--mono); letter-spacing: .02em;
+  padding: 4px 7px; border-radius: 4px 9px 9px 9px;
+  background: var(--c); color: #0a0a10;
+}
+.bld-agent::before {
+  content: ""; position: absolute; left: -9px; top: -9px; width: 20px; height: 20px;
+  border-radius: 50%; border: 2px solid var(--c); opacity: 0; transform: scale(.3);
+}
+.bld-agent.is-click svg { animation: bldPress .22s ease-out; }
+.bld-agent.is-click::before { animation: bldRing .45s ease-out; }
+@keyframes bldPress { 40% { transform: scale(.78); } }
+@keyframes bldRing { 0% { opacity: .9; transform: scale(.3); } 100% { opacity: 0; transform: scale(1.6); } }
+
+/* ---------- Selection box they drag out ---------- */
+.bld-box {
+  position: absolute; left: 0; top: 0; width: 0; height: 0;
+  border: 1px solid var(--c);
+  background: color-mix(in srgb, var(--c) 9%, transparent);
+  transition: opacity .4s;
+}
+.bld-box.is-out { opacity: 0; }
+.bld-box i { position: absolute; width: 7px; height: 7px; background: #fff; border: 1px solid var(--c); }
+.bld-box i:nth-child(1) { left: -4px; top: -4px; }
+.bld-box i:nth-child(2) { right: -4px; top: -4px; }
+.bld-box i:nth-child(3) { left: -4px; bottom: -4px; }
+.bld-box i:nth-child(4) { right: -4px; bottom: -4px; }
+.bld-box em {
+  position: absolute; left: 50%; top: calc(100% + 8px); transform: translateX(-50%);
+  font: 600 10px/1 var(--mono); font-style: normal; white-space: nowrap;
+  padding: 3px 6px; border-radius: 4px; background: var(--c); color: #0a0a10;
+}
+
+@media (max-width: 700px) {
+  .bld-agent span { font-size: 9px; padding: 3px 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bld-layer { display: none; }
+  .bld-wait { opacity: 1 !important; }
+  .bld-ch { visibility: visible; }
+}
