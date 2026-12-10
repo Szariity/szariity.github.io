@@ -8,7 +8,7 @@ html.bld:not(.bld-ready) :is(.nav, .hero__inner, .about .wrap, .projects .wrap, 
 /* visibility (not opacity) so gradient text drawn with background-clip: text stays hidden too */
 .bld-ch { visibility: hidden; }
 .bld-pop { animation: bldPop .5s cubic-bezier(.2,.7,.2,1) both; }
-@keyframes bldPop { from { opacity: 0; filter: blur(6px); } }
+@keyframes bldPop { from { opacity: 0; } }
 
 .bld-layer { position: fixed; inset: 0; z-index: 60; pointer-events: none; overflow: hidden; contain: strict; }
 
@@ -22,9 +22,9 @@ html.bld:not(.bld-ready) :is(.nav, .hero__inner, .about .wrap, .projects .wrap, 
 .bld-agent path { fill: var(--c); stroke: #fff; stroke-width: 1.2; stroke-linejoin: round; }
 .bld-agent span {
   position: absolute; left: 13px; top: 17px; white-space: nowrap;
-  font: 600 10px/1 var(--mono); letter-spacing: .02em;
-  padding: 4px 7px; border-radius: 4px 9px 9px 9px;
-  background: var(--c); color: #0a0a10;
+  font: 600 9px/1 var(--mono); letter-spacing: .02em;
+  padding: 3px 6px; border-radius: 3px 8px 8px 8px;
+  background: var(--c); color: #0a0a10; opacity: .85;
 }
 .bld-agent::before {
   content: ""; position: absolute; left: -9px; top: -9px; width: 20px; height: 20px;
@@ -35,62 +35,33 @@ html.bld:not(.bld-ready) :is(.nav, .hero__inner, .about .wrap, .projects .wrap, 
 @keyframes bldPress { 40% { transform: scale(.78); } }
 @keyframes bldRing { 0% { opacity: .9; transform: scale(.3); } 100% { opacity: 0; transform: scale(1.6); } }
 
-.bld-agent b { font-weight: 700; }
-.bld-agent small { font: inherit; font-weight: 500; opacity: .8; }
-
 /* ---------- Blueprint: dashed outlines of the plan, tinted once an agent claims a piece ---------- */
 .bld-ghost {
   position: absolute; left: 0; top: 0;
-  border: 1px dashed rgba(255,255,255,.22);
-  background: repeating-linear-gradient(135deg, rgba(255,255,255,.025) 0 6px, transparent 6px 12px);
-  animation: bldGhost .35s ease-out both;
+  border: 1px dashed rgba(255,255,255,.12);
+  animation: bldGhost .6s ease-out both;
   transition: border-color .25s, background-color .25s, opacity .3s;
 }
-.bld-ghost.is-claimed { border-color: color-mix(in srgb, var(--c) 70%, transparent); background-color: color-mix(in srgb, var(--c) 6%, transparent); }
+.bld-ghost.is-claimed { border-color: color-mix(in srgb, var(--c) 45%, transparent); }
 .bld-ghost.is-out { opacity: 0; }
 @keyframes bldGhost { from { opacity: 0; } }
-
-/* ---------- Build log ---------- */
-.bld-log {
-  position: absolute; z-index: 2; left: 16px; bottom: 16px; max-width: min(420px, calc(100vw - 32px));
-  padding: 10px 12px; border-radius: 12px;
-  font: 500 11px/1.5 var(--mono); color: #c9cdd8;
-  background: rgba(8, 9, 14, .72); border: 1px solid rgba(255,255,255,.08);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  opacity: 0; transform: translateY(8px); transition: opacity .35s, transform .35s;
-}
-.bld-log.is-on { opacity: 1; transform: none; }
-.bld-log header { display: flex; align-items: center; gap: 8px; color: #fff; font-weight: 600; margin-bottom: 4px; }
-.bld-log header i { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 8px #4ade80; animation: bldBlink 1s steps(2) infinite; }
-.bld-log ol { list-style: none; margin: 0; padding: 0; }
-.bld-log li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; animation: bldLine .25s ease-out; }
-.bld-log li::before { content: "▸ "; color: #6b7280; }
-@keyframes bldLine { from { opacity: 0; transform: translateY(4px); } }
-@keyframes bldBlink { 50% { opacity: .35; } }
 
 /* ---------- Selection box they drag out ---------- */
 .bld-box {
   position: absolute; left: 0; top: 0; width: 0; height: 0;
   border: 1px solid var(--c);
-  background: color-mix(in srgb, var(--c) 9%, transparent);
+  background: color-mix(in srgb, var(--c) 5%, transparent);
   transition: opacity .4s;
 }
 .bld-box.is-out { opacity: 0; }
-.bld-box i { position: absolute; width: 7px; height: 7px; background: #fff; border: 1px solid var(--c); }
-.bld-box i:nth-child(1) { left: -4px; top: -4px; }
-.bld-box i:nth-child(2) { right: -4px; top: -4px; }
-.bld-box i:nth-child(3) { left: -4px; bottom: -4px; }
-.bld-box i:nth-child(4) { right: -4px; bottom: -4px; }
-.bld-box em {
-  position: absolute; left: 50%; top: calc(100% + 8px); transform: translateX(-50%);
-  font: 600 10px/1 var(--mono); font-style: normal; white-space: nowrap;
-  padding: 3px 6px; border-radius: 4px; background: var(--c); color: #0a0a10;
-}
+.bld-box i { position: absolute; width: 5px; height: 5px; background: #fff; border: 1px solid var(--c); }
+.bld-box i:nth-child(1) { left: -3px; top: -3px; }
+.bld-box i:nth-child(2) { right: -3px; top: -3px; }
+.bld-box i:nth-child(3) { left: -3px; bottom: -3px; }
+.bld-box i:nth-child(4) { right: -3px; bottom: -3px; }
 
 @media (max-width: 700px) {
-  .bld-agent span { font-size: 9px; padding: 3px 5px; }
-  .bld-agent small { display: none; }
-  .bld-log { display: none; } /* no room for it on phones */
+  .bld-agent span { font-size: 8px; padding: 2px 5px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .bld-layer { display: none; }
