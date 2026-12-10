@@ -37,9 +37,10 @@ function start() {
   // section headings, panel and card frames and their titles. Body copy follows at normal pace.
   const IMPORTANT = ".eyebrow, h1, h2, .btn, .about__card, .about__card h3, .card, .card h3, .switch";
   const FAST = 1.9;
+  // Muted, cohesive agent colours that sit with the graphite palette.
   const AGENTS = [
-    ["glass", "#c99cff"], ["wallmap", "#ff5fd2"], ["delve", "#f2b15c"],
-    ["chatdeck", "#62d86b"], ["mousebridge", "#38c6ff"], ["tandem", "#5b8def"],
+    ["glass", "#8fb4ff"], ["wallmap", "#7fd6c2"], ["delve", "#b8a9f5"],
+    ["chatdeck", "#e3c48a"], ["mousebridge", "#a9b6c8"], ["tandem", "#e6a5b5"],
     ["discord", "#7b86ff"], ["declare", "#e9c46a"], ["copilot", "#3b82f6"],
     ["packager", "#4ade80"], ["intune", "#60a5fa"], ["atlas", "#ffcc00"],
   ];
@@ -429,6 +430,18 @@ function start() {
     }
   }, { threshold: 0 });
   targets.forEach((t) => { buildIO.observe(t.el); outIO.observe(t.el); });
+
+  // Coming back from a project page: the card you came from is shown at once, so the page
+  // transition can shrink the project back into it.
+  try {
+    const ref = new URL(document.referrer);
+    if (ref.origin === location.origin && ref.pathname.includes("/projects/")) {
+      const file = ref.pathname.split("/").pop();
+      const card = document.querySelector(`.card[href$="${CSS.escape(file)}"]`);
+      const t = card && byEl.get(card);
+      if (t) { t.kids.forEach((k) => finish(k)); finish(t); }
+    }
+  } catch { /* no referrer */ }
 
   // Never hide something that has keyboard focus, and let Escape finish the page for good.
   document.addEventListener("focusin", (e) => {

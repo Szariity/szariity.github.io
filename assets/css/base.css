@@ -2,15 +2,20 @@
    Project pages override the --accent / --bg variables and add their own theme. */
 
 @view-transition { navigation: auto; }
+/* Opening a project: the card's art grows into the project page's demo (and shrinks back on return). */
+::view-transition-group(*) { animation-duration: .55s; animation-timing-function: cubic-bezier(.2,.75,.2,1); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; }
 
 :root {
-  --bg: #07080c;
-  --bg-2: #0e1018;
-  --text: #eef0f6;
-  --muted: #9097a8;
-  --line: rgba(255, 255, 255, 0.08);
-  --accent: #8b7bff;
-  --accent-2: #3ee0c5;
+  /* Graphite neutrals with one calm signal blue (and a quiet mint for rare second accents).
+     Project pages override these with their own theme. */
+  --bg: #0a0b0e;
+  --bg-2: #111318;
+  --text: #e9ebef;
+  --muted: #8b919c;
+  --line: rgba(255, 255, 255, 0.07);
+  --accent: #8fb4ff;
+  --accent-2: #7fd6c2;
   --radius: 18px;
   --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --display: "Space Grotesk", var(--font);
@@ -133,6 +138,24 @@ p { margin: 0; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ---------- Project page "open": one agent sketches the header (assets/js/arrive.js) ---------- */
+.arr-wait { opacity: 0 !important; }
+.arr-in { animation: arrIn .45s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes arrIn { from { opacity: 0; transform: translateY(6px); } }
+.arr-layer { position: fixed; inset: 0; z-index: 60; pointer-events: none; overflow: hidden; }
+.arr-ghost {
+  position: absolute; border: 1px dashed color-mix(in srgb, var(--c) 30%, transparent); border-radius: 6px;
+  animation: arrGhost .35s ease-out both; transition: border-color .2s, opacity .4s;
+}
+.arr-ghost.is-drawn { border-style: solid; border-color: color-mix(in srgb, var(--c) 70%, transparent); box-shadow: 0 0 22px color-mix(in srgb, var(--c) 18%, transparent); }
+.arr-ghost.is-out { opacity: 0; }
+@keyframes arrGhost { from { opacity: 0; } }
+.arr-agent { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .2s; will-change: transform; }
+.arr-agent.is-on { opacity: 1; }
+.arr-agent svg { display: block; filter: drop-shadow(0 2px 4px rgba(0,0,0,.5)); }
+.arr-agent path { fill: var(--c); stroke: #fff; stroke-width: 1.2; stroke-linejoin: round; }
+@media (prefers-reduced-motion: reduce) { .arr-wait { opacity: 1 !important; } .arr-layer { display: none; } }
 
 /* ---------- Sound toggle (added to the nav by sound.js) ---------- */
 .sound-toggle { display: inline-flex; align-items: center; gap: 7px; background: none; border: 0; padding: 0; cursor: pointer; font: 12px var(--font); letter-spacing: -0.01em; color: rgba(245,245,247,0.8); }
