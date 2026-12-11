@@ -179,9 +179,9 @@ p { margin: 0; }
 .app { display: block; }
 .xv { --n: 10; position: relative; height: calc(100vh + var(--n) * 62vh + 60vh); }
 .xv__pin {
-  position: sticky; top: 0; height: 100vh; height: 100svh; max-width: 1440px; margin: 0 auto;
-  display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); grid-template-rows: minmax(0, 1fr); gap: 0 40px; align-items: center;
-  padding: 92px 32px 28px;
+  position: sticky; top: 0; height: 100vh; height: 100svh; max-width: 2400px; margin: 0 auto;
+  display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(320px, 1fr); grid-template-rows: minmax(0, 1fr); gap: 0 40px; align-items: center;
+  padding: 84px clamp(24px, 3vw, 64px) 16px;
 }
 /* The live demo: fills everything under the nav, scaled to fit. */
 .xv__live { position: absolute; inset: 88px 24px 22px; display: grid; place-items: center; z-index: 3; }
@@ -252,7 +252,7 @@ p { margin: 0; }
 .xv__tag.is-dim b, .xv__tag.is-dim::before { opacity: .45; }
 
 /* The slides panel: one slide at a time, all of them in the HTML for search and screen readers. */
-.xv__panel { position: relative; z-index: 2; opacity: 0; display: grid; gap: 22px; align-content: center; min-height: 0; max-height: 100%; }
+.xv__panel { position: relative; z-index: 2; opacity: 0; display: grid; gap: 22px; align-content: center; min-height: 0; max-height: 100%; max-width: 640px; }
 .xv__slides { list-style: none; margin: 0; padding: 0; display: grid; }
 .xv__slides > li {
   grid-area: 1 / 1; align-self: center; opacity: 0; visibility: hidden; transform: translateY(14px);
@@ -282,6 +282,15 @@ p { margin: 0; }
 .xv__dots span { margin-left: 8px; font: 500 0.72rem var(--mono); color: var(--muted); letter-spacing: .08em; }
 .xv__after { padding: 40px 24px 100px; }
 
+/* Big screens: the type grows with the drawing. */
+@media (min-width: 1800px) {
+  .xv__panel { max-width: 760px; }
+  .xv__slides h1 { font-size: 6.4rem; }
+  .xv__slides h2 { font-size: 3.2rem; }
+  .xv__slides p:not(.eyebrow) { font-size: 1.3rem; }
+  .xv__items b { font-size: 1.2rem; } .xv__items span { font-size: 1.02rem; }
+  .xv__stats b { font-size: 3.8rem; } .xv__stats span { font-size: 1.15rem; }
+}
 @media (max-width: 860px) {
   .xv { height: calc(100vh + var(--n) * 55vh + 40vh); }
   .xv__pin { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; padding: 76px 18px 18px; gap: 10px; align-items: stretch; }

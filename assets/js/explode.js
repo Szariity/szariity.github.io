@@ -8,7 +8,7 @@
 //   0–5%     the live demo hands over to its schematic (and stops taking clicks)
 //   3–13%    the schematic tilts back and its layers separate
 //   13–98%   the slides step through one by one; a layer slide lifts and lights its plate
-// Hovering a plate shows that layer's slide; the dots under the panel jump to any slide.
+// Hovering a plate highlights it; the dots under the panel jump to any slide.
 // Reduced motion gets everything static: demo, exploded drawing, then all slides.
 
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -70,13 +70,13 @@ function setup(sec) {
 
   // Lay the stack out fully apart at scale 1, read its real projected bounds, and work out the
   // scale and offset that centre the exploded drawing in the stage (leaving room for callouts).
-  const gapFor = (w, h) => Math.min(Math.max(w * 0.17, h * 0.14), h * 0.3, 130);
+  const gapFor = (w, h) => Math.min(Math.max(w * 0.24, h * 0.2), h * 0.42, 220);
   let fit = null;
   function measure() {
     const w = stack.offsetWidth, h = stack.offsetHeight, gap = gapFor(w, h);
     plates.forEach((p, k) => { p.style.transform = `translateZ(${(n - 1 - k) * gap + (k === 0 ? gap * 0.45 : 0)}px)`; });
     const sr = stage.getBoundingClientRect();
-    const aw = (sr.width - 70) * 0.94, ah = sr.height * 0.9;
+    const aw = (sr.width - 70) * 0.97, ah = sr.height * 0.94;
     // Perspective makes size depend on scale, so settle it in a few passes.
     let sc = 1, box;
     for (let i = 0; i < 4; i++) {
@@ -84,7 +84,7 @@ function setup(sec) {
       let l = Infinity, t = Infinity, r = -Infinity, b = -Infinity;
       for (const p of plates) { const q = p.getBoundingClientRect(); l = Math.min(l, q.left); t = Math.min(t, q.top); r = Math.max(r, q.right); b = Math.max(b, q.bottom); }
       box = { l, t, r, b };
-      sc = Math.min(1.8, sc * Math.min(aw / (r - l), ah / (b - t)));
+      sc = Math.min(3, sc * Math.min(aw / (r - l), ah / (b - t)));
     }
     const cx = (box.l + box.r) / 2 - (sr.left + sr.width / 2), cy = (box.t + box.b) / 2 - (sr.top + sr.height / 2);
     fit = { s: sc, x: -cx - 28, y: -cy };
@@ -125,7 +125,7 @@ function setup(sec) {
     const slide = p < OPEN_B * 0.85 ? -1 : Math.min(m - 1, Math.max(0, Math.floor(q * m)));
     if (slide !== state.slide) {
       state.slide = slide;
-      if (state.hover < 0) showSlide(slide);
+      showSlide(slide);
     }
     kick();
   }
@@ -208,12 +208,10 @@ function setup(sec) {
   });
   stage.addEventListener("pointerleave", () => { state.pxT = state.pyT = 0; setHover(-1); });
 
-  // Hovering a plate (once apart) shows that layer's slide; leaving goes back to where you were.
+  // Hovering a plate (once apart) only highlights it; the slide panel stays where you scrolled.
   function setHover(k) {
     if (state.hover === k) return;
     state.hover = k;
-    const slide = k >= 0 ? layerOf.indexOf(k) : -1;
-    showSlide(slide >= 0 ? slide : state.slide);
     kick();
   }
   plates.forEach((p, k) => {
