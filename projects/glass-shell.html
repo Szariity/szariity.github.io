@@ -104,66 +104,80 @@
   <div class="nav__links"><a href="../#projects">← All projects</a></div>
 </nav>
 
-<main class="wrap">
-  <header class="p-hero">
-    <p class="eyebrow reveal">Windows shell · C# / WPF · .NET 8</p>
-    <h1 class="p-hero__title reveal" data-delay="1">Glass Shell</h1>
-    <p class="lead p-hero__tag reveal" data-delay="2">I replaced the Windows taskbar. Two stacked ultrawide screens get an auto-hiding glass dock at the bottom, and an iOS-style status bar, Dynamic Island and notification centre at the top.</p>
-
-    <div class="p-demo reveal" data-delay="3" style="view-transition-name: art-glass">
-      <div class="gs" id="gs">
-        <div class="screen" id="top">
-          <span class="screen__label">Top screen</span>
-          <div class="statusbar glass"><span>Fri 9:41</span><span>☁ 22°&nbsp; ⌁ 84%&nbsp; ᯤ</span></div>
-          <div class="island" id="island" title="Click me">
-            <div class="island__art"></div>
-            <div class="island__text"><b>Now playing</b><small>Late-night coding mix</small></div>
-            <div class="island__bars"><i></i><i></i><i></i><i></i></div>
-          </div>
-          <div class="notif glass" id="notif"><b>Build succeeded</b>GlassShell · 0 warnings, 0 errors</div>
-        </div>
-        <div class="screen" id="bottom">
-          <span class="screen__label">Bottom screen</span>
-          <div class="dock-zone" id="dockZone"></div>
-          <div class="dock glass" id="dock"></div>
-          <span class="dock-hint">Move to the bottom edge ↓</span>
-        </div>
+<main class="app">
+  <section class="xv" aria-label="Glass Shell">
+    <div class="xv__pin">
+      <div class="xv__live">
+        <div class="p-demo" style="view-transition-name: art-glass">
+<div class="gs" id="gs">
+<div class="screen" id="top">
+<span class="screen__label">Top screen</span>
+<div class="statusbar glass"><span>Fri 9:41</span><span>☁ 22°  ⌁ 84%  ᯤ</span></div>
+<div class="island" id="island" title="Click me">
+<div class="island__art"></div>
+<div class="island__text"><b>Now playing</b><small>Late-night coding mix</small></div>
+<div class="island__bars"><i></i><i></i><i></i><i></i></div>
+</div>
+<div class="notif glass" id="notif"><b>Build succeeded</b>GlassShell · 0 warnings, 0 errors</div>
+</div>
+<div class="screen" id="bottom">
+<span class="screen__label">Bottom screen</span>
+<div class="dock-zone" id="dockZone"></div>
+<div class="dock glass" id="dock"></div>
+<span class="dock-hint">Move to the bottom edge ↓</span>
+</div>
+</div>
+<span class="p-demo__hint">Click the island · hover the bottom edge</span>
+</div>
       </div>
-      <span class="p-demo__hint">Click the island · hover the bottom edge</span>
+      <div class="xv__stage" aria-hidden="true">
+        <div class="xv__stack" style="--ar: 2560 / 1080; --pr: 10px">
+<div class="xv__plate">
+<i class="g p" style="--x:4%;--y:7%;--w:92%;--h:13%"></i>
+<i class="k p" style="--x:41%;--y:5%;--w:18%;--h:17%"></i>
+<i class="g" style="--x:70%;--y:28%;--w:26%;--h:22%;border-radius:10px"></i>
+<i class="g" style="--x:28%;--y:76%;--w:44%;--h:16%;border-radius:12px"></i>
+<em style="--x:5%;--y:28%">glass layer</em>
+</div>
+<div class="xv__plate in">
+<i class="o" style="--x:0%;--y:68%;--w:100%;--h:32%;border-radius:0 0 10px 10px"></i>
+<i class="o" style="--x:0%;--y:0%;--w:100%;--h:24%;border-radius:10px 10px 0 0"></i>
+<i class="s d" style="--x:52%;--y:80%;--w:2.2%;--h:5.2%"></i>
+<em style="--x:4%;--y:74%">cursor zones · no windows</em>
+</div>
+<div class="xv__plate in">
+<i style="--x:6%;--y:16%;--w:40%;--h:68%"></i>
+<i style="--x:54%;--y:16%;--w:40%;--h:68%"></i>
+<em style="--x:9%;--y:22%">display · hw id a</em>
+<em style="--x:57%;--y:22%">display · hw id b</em>
+</div>
+<div class="xv__plate in">
+<i class="o" style="--x:30%;--y:30%;--w:40%;--h:40%;border-radius:999px"></i>
+<i class="s d" style="--x:47%;--y:43%;--w:6%;--h:14%"></i>
+<em style="--x:34%;--y:76%">watchdog · hotkey · restore</em>
+</div>
+<div class="xv__plate" style="--plate-bg: radial-gradient(circle at 20% 30%, #ff8e9a, transparent 45%), radial-gradient(circle at 75% 25%, #8fc7ff, transparent 45%), radial-gradient(circle at 60% 90%, #c99cff, transparent 55%), #3b2a5e">
+</div>
+</div>
+      </div>
+      <div class="xv__panel">
+        <ol class="xv__slides">
+          <li><p class="eyebrow">Windows shell · C# / WPF · .NET 8</p><h1>Glass Shell</h1><p class="lead">I replaced the Windows taskbar. Two stacked ultrawide screens get an auto-hiding glass dock at the bottom, and an iOS-style status bar, Dynamic Island and notification centre at the top.</p></li>
+          <li><p class="eyebrow">By the numbers</p><div class="xv__stats"><div><b>0</b><span>pixels of taskbar left on either screen</span></div><div><b>0</b><span>dead zones that steal clicks from games</span></div><div><b>4</b><span>ways to get the real taskbar back: exit, crash, hotkey, script</span></div></div></li>
+          <li><p class="eyebrow">What it is</p><h2>A desktop that looks like it belongs together.</h2><p>My desk has two 2560×1080 ultrawides stacked on top of each other. Windows' taskbar wasted space on both and looked nothing like the rest of my setup. Glass Shell gives each screen exactly one job. The bottom screen gets an auto-hiding dock. The top screen gets the status bar, a Dynamic Island for music and alerts, and a notification centre. Everything is real frosted glass with a slow light sheen.</p></li>
+          <li data-layer="0"><p class="eyebrow">Layer 1 of 5</p><h2><span class="xv__balloon" aria-hidden="true">1</span>Glass surfaces</h2><p>Status bar, Dynamic Island, notification centre and dock. Real frosted glass with a slow light sheen, each on the screen where it belongs.</p></li>
+          <li data-layer="1"><p class="eyebrow">Layer 2 of 5</p><h2><span class="xv__balloon" aria-hidden="true">2</span>Cursor watcher</h2><p>No invisible edge windows. The shell watches where the cursor is, so nothing steals clicks or focus from a game.</p></li>
+          <li data-layer="2"><p class="eyebrow">Layer 3 of 5</p><h2><span class="xv__balloon" aria-hidden="true">3</span>Monitor map</h2><p>Each screen is recognised by its stable hardware ID, so the top and bottom never swap after a reboot or driver update.</p></li>
+          <li data-layer="3"><p class="eyebrow">Layer 4 of 5</p><h2><span class="xv__balloon" aria-hidden="true">4</span>Safety net</h2><p>A watchdog, a panic hotkey and a standalone restore script. The real taskbar always comes back, even after a crash.</p></li>
+          <li data-layer="4"><p class="eyebrow">Layer 5 of 5</p><h2><span class="xv__balloon" aria-hidden="true">5</span>The Windows desktop</h2><p>Two stacked 2560×1080 ultrawides, with the stock taskbar gone from both.</p></li>
+          <li><p class="eyebrow">The hard parts</p><h2>Making it feel invisible until you want it.</h2><ul class="xv__items"><li><b>No dead zones</b><span>The old approach was invisible windows at the screen edge, which kept pulling me out of games. The shell now watches the cursor position instead, so nothing ever sits in your way.</span></li><li><b>Never steal focus</b><span>The dock, the island and the notifications all appear without taking the keyboard from whatever app or game you're in.</span></li><li><b>Screens that don't swap places</b><span>Windows renames displays after a reboot or a driver update. The shell recognises each monitor by its stable hardware ID instead.</span></li><li><b>Always a way back</b><span>A watchdog, a panic hotkey and a standalone restore script mean the real taskbar always comes back, even after a crash.</span></li></ul></li>
+          <li><p class="eyebrow">Built with</p><h2>The stack.</h2><div class="chips"><span class="chip">C#</span><span class="chip">WPF</span><span class="chip">.NET 8</span><span class="chip">Win32 P/Invoke</span><span class="chip">DWM composition</span><span class="chip">Windows media sessions</span></div></li>
+        </ol>
+      </div>
+      <p class="xv__hint">Scroll to take it apart</p>
     </div>
-  </header>
-
-  <div class="p-body">
-    <section class="stats">
-      <div class="stat glassy reveal"><b>0</b><span>pixels of taskbar left on either screen</span></div>
-      <div class="stat glassy reveal" data-delay="1"><b>0</b><span>dead zones that steal clicks from games</span></div>
-      <div class="stat glassy reveal" data-delay="2"><b>4</b><span>ways to get the real taskbar back: exit, crash, hotkey, script</span></div>
-    </section>
-
-    <section class="p-grid">
-      <div class="reveal"><p class="eyebrow">What it is</p><h2>A desktop that looks like it belongs together.</h2></div>
-      <div class="reveal" data-delay="1">
-        <p class="lead">My desk has two 2560×1080 ultrawides stacked on top of each other. Windows' taskbar wasted space on both and looked nothing like the rest of my setup. Glass Shell gives each screen exactly one job. The bottom screen gets an auto-hiding dock. The top screen gets the status bar, a Dynamic Island for music and alerts, and a notification centre. Everything is real frosted glass with a slow light sheen.</p>
-      </div>
-    </section>
-
-    <section class="p-grid">
-      <div class="reveal"><p class="eyebrow">The hard parts</p><h2>Making it feel invisible until you want it.</h2></div>
-      <ul class="p-list">
-        <li class="reveal"><b>No dead zones</b><span>The old approach was invisible windows at the screen edge, which kept pulling me out of games. The shell now watches the cursor position instead, so nothing ever sits in your way.</span></li>
-        <li class="reveal" data-delay="1"><b>Never steal focus</b><span>The dock, the island and the notifications all appear without taking the keyboard from whatever app or game you're in.</span></li>
-        <li class="reveal" data-delay="2"><b>Screens that don't swap places</b><span>Windows renames displays after a reboot or a driver update. The shell recognises each monitor by its stable hardware ID instead.</span></li>
-        <li class="reveal" data-delay="3"><b>Always a way back</b><span>A watchdog, a panic hotkey and a standalone restore script mean the real taskbar always comes back, even after a crash.</span></li>
-      </ul>
-    </section>
-
-    <section class="p-grid">
-      <div class="reveal"><p class="eyebrow">Built with</p></div>
-      <div class="chips reveal" data-delay="1"><span class="chip">C#</span><span class="chip">WPF</span><span class="chip">.NET 8</span><span class="chip">Win32 P/Invoke</span><span class="chip">DWM composition</span><span class="chip">Windows media sessions</span></div>
-    </section>
-
-    <a class="p-next reveal" href="mousebridge.html"><div><small>Next project</small><strong>MouseBridge</strong></div><span class="arrow">→</span></a>
-  </div>
+  </section>
+  <div class="wrap xv__after"><a class="p-next" href="mousebridge.html"><div><small>Next project</small><strong>MouseBridge</strong></div><span class="arrow">→</span></a></div>
 </main>
 
 <footer class="footer"><div class="wrap"><span>Szariity</span><a href="../#projects">Back to all projects</a></div></footer>

@@ -39,40 +39,78 @@
   <div class="nav__links"><a href="../#work">← Work projects</a></div>
 </nav>
 
-<main class="wrap">
-  <header class="p-hero">
-    <p class="eyebrow reveal">Work project · Automation · PowerShell · Microsoft Graph</p>
-    <h1 class="p-hero__title reveal" data-delay="1">Intune Toolkit</h1>
-    <p class="lead p-hero__tag reveal" data-delay="2">“It works on my machine but not on theirs.” In Intune, the answer is usually buried in nested groups and assignments. These scripts dig it out: they export the effective policies for each user, then diff them side by side.</p>
-
-    <div class="p-demo reveal" data-delay="3" style="view-transition-name: art-intune">
-      <div class="it">
-        <div class="it__bar"><b>Effective policies · User A (works) vs User B (broken)</b><button id="cmp">Compare</button></div>
-        <table>
-          <thead><tr><th>Policy</th><th>User A</th><th>User B</th></tr></thead>
-          <tbody id="rows"></tbody>
-        </table>
-        <div class="why" id="why"></div>
+<main class="app">
+  <section class="xv" aria-label="Intune Toolkit">
+    <div class="xv__pin">
+      <div class="xv__live">
+        <div class="p-demo" style="view-transition-name: art-intune">
+<div class="it">
+<div class="it__bar"><b>Effective policies · User A (works) vs User B (broken)</b><button id="cmp">Compare</button></div>
+<table>
+<thead><tr><th>Policy</th><th>User A</th><th>User B</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<div class="why" id="why"></div>
+</div>
+<span class="p-demo__hint">Sample data · press Compare</span>
+</div>
       </div>
-      <span class="p-demo__hint">Sample data · press Compare</span>
+      <div class="xv__stage" aria-hidden="true">
+        <div class="xv__stack" style="--ar: 16 / 10">
+<div class="xv__plate">
+<i style="--x:6%;--y:12%;--w:42%;--h:70%;background:rgba(255,255,255,.04);border:0"></i>
+<i style="--x:52%;--y:12%;--w:42%;--h:70%;background:rgba(255,255,255,.04);border:0"></i>
+<i class="t" style="--x:9%;--y:20%;--w:30%;--h:2.4%"></i>
+<i class="t" style="--x:9%;--y:28%;--w:26%;--h:2.4%"></i>
+<i class="t" style="--x:55%;--y:20%;--w:30%;--h:2.4%"></i>
+<i class="s" style="--x:55%;--y:28%;--w:34%;--h:3.4%;background:#f87171;border:0;opacity:.7"></i>
+<i class="s" style="--x:55%;--y:36%;--w:30%;--h:3.4%;background:#f87171;border:0;opacity:.7"></i>
+<em style="--x:52%;--y:86%">differences jump out</em>
+</div>
+<div class="xv__plate in">
+<i class="t" style="--x:10%;--y:24%;--w:20%;--h:2.4%"></i>
+<i class="s p" style="--x:34%;--y:23%;--w:10%;--h:4%"></i>
+<i class="t" style="--x:10%;--y:34%;--w:24%;--h:2.4%"></i>
+<i class="p" style="--x:34%;--y:33%;--w:10%;--h:4%;background:#f87171;border:0"></i>
+<i class="t" style="--x:10%;--y:44%;--w:18%;--h:2.4%"></i>
+<i class="p" style="--x:34%;--y:43%;--w:10%;--h:4%;opacity:.4"></i>
+<em style="--x:10%;--y:60%">included · excluded · not targeted</em>
+</div>
+<div class="xv__plate in">
+<i class="d" style="--x:44%;--y:12%;--w:12%;--h:19%"></i>
+<i class="d" style="--x:24%;--y:46%;--w:10%;--h:16%"></i>
+<i class="d" style="--x:44%;--y:46%;--w:10%;--h:16%"></i>
+<i class="d" style="--x:64%;--y:46%;--w:10%;--h:16%"></i>
+<i class="d" style="--x:54%;--y:74%;--w:8%;--h:13%"></i>
+<em style="--x:8%;--y:86%">nested groups, resolved</em>
+</div>
+<div class="xv__plate in">
+<i class="o" style="--x:12%;--y:20%;--w:22%;--h:30%"></i>
+<i class="o" style="--x:39%;--y:20%;--w:22%;--h:30%"></i>
+<i class="o" style="--x:66%;--y:20%;--w:22%;--h:30%"></i>
+<em style="--x:12%;--y:56%">app control · applocker · versioned</em>
+</div>
+<div class="xv__plate" style="--plate-bg: #0a1426">
+<em style="--x:4%;--y:4%">user a (works) vs user b (broken)</em>
+</div>
+</div>
+      </div>
+      <div class="xv__panel">
+        <ol class="xv__slides">
+          <li><p class="eyebrow">Work project · Automation · PowerShell · Microsoft Graph</p><h1>Intune Toolkit</h1><p class="lead">“It works on my machine but not on theirs.” In Intune, the answer is usually buried in nested groups and assignments. These scripts dig it out: they export the effective policies for each user, then diff them side by side.</p></li>
+          <li data-layer="0"><p class="eyebrow">Layer 1 of 5</p><h2><span class="xv__balloon" aria-hidden="true">1</span>The diff</h2><p>Users from “works perfectly” to “most broken”, side by side. The policies that only appear on the broken side stand out.</p></li>
+          <li data-layer="1"><p class="eyebrow">Layer 2 of 5</p><h2><span class="xv__balloon" aria-hidden="true">2</span>Assignment check</h2><p>Every Intune policy assignment is checked against the user and marked included, excluded or not targeted.</p></li>
+          <li data-layer="2"><p class="eyebrow">Layer 3 of 5</p><h2><span class="xv__balloon" aria-hidden="true">3</span>Group resolver</h2><p>Every group the user is in, nested ones included, is resolved before anything is compared.</p></li>
+          <li data-layer="3"><p class="eyebrow">Layer 4 of 5</p><h2><span class="xv__balloon" aria-hidden="true">4</span>Policy as code</h2><p>App Control and AppLocker policies live as versioned files with docs and deployment scripts, so changes are reviewable.</p></li>
+          <li data-layer="4"><p class="eyebrow">Layer 5 of 5</p><h2><span class="xv__balloon" aria-hidden="true">5</span>The question</h2><p>“It works on my machine but not on theirs.” The answer is usually buried in nested groups and assignments.</p></li>
+          <li><p class="eyebrow">What it does</p><h2>From guesswork to a diff.</h2><ul class="xv__items"><li><b>Effective policy export</b><span>For any user, it resolves every group they're in (including nested ones) and checks every Intune policy assignment against them, marking each as included, excluded or not targeted.</span></li><li><b>Layered comparisons</b><span>Compare users from “works perfectly” to “most broken” and the policies that only appear on the broken side jump out.</span></li><li><b>Policy as code</b><span>App Control and AppLocker policies are kept as versioned files with documentation, deployment scripts and setup guides, so changes are reviewable and repeatable.</span></li></ul></li>
+          <li><p class="eyebrow">Built with</p><h2>The stack.</h2><div class="chips"><span class="chip">PowerShell</span><span class="chip">Microsoft Graph</span><span class="chip">Intune</span><span class="chip">Entra ID</span><span class="chip">App Control for Business</span></div></li>
+        </ol>
+      </div>
+      <p class="xv__hint">Scroll to take it apart</p>
     </div>
-  </header>
-
-  <div class="p-body">
-    <section class="p-grid">
-      <div class="reveal"><p class="eyebrow">What it does</p><h2>From guesswork to a diff.</h2></div>
-      <ul class="p-list">
-        <li class="reveal"><b>Effective policy export</b><span>For any user, it resolves every group they're in (including nested ones) and checks every Intune policy assignment against them, marking each as included, excluded or not targeted.</span></li>
-        <li class="reveal" data-delay="1"><b>Layered comparisons</b><span>Compare users from “works perfectly” to “most broken” and the policies that only appear on the broken side jump out.</span></li>
-        <li class="reveal" data-delay="2"><b>Policy as code</b><span>App Control and AppLocker policies are kept as versioned files with documentation, deployment scripts and setup guides, so changes are reviewable and repeatable.</span></li>
-      </ul>
-    </section>
-    <section class="p-grid">
-      <div class="reveal"><p class="eyebrow">Built with</p></div>
-      <div class="chips reveal" data-delay="1"><span class="chip">PowerShell</span><span class="chip">Microsoft Graph</span><span class="chip">Intune</span><span class="chip">Entra ID</span><span class="chip">App Control for Business</span></div>
-    </section>
-    <a class="p-next reveal" href="atlas.html"><div><small>Next project</small><strong>Atlas</strong></div><span class="arrow">→</span></a>
-  </div>
+  </section>
+  <div class="wrap xv__after"><a class="p-next" href="atlas.html"><div><small>Next project</small><strong>Atlas</strong></div><span class="arrow">→</span></a></div>
 </main>
 
 <footer class="footer"><div class="wrap"><span>Szariity</span><a href="../#work">Back to work projects</a></div></footer>

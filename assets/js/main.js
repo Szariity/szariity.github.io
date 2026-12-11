@@ -1,6 +1,7 @@
 // Shared behaviour for every page: scroll reveals, card tilt, tabs, sound.
 import { sfx } from "./sound.js";
 import "./arrive.js"; // project pages: one-agent "open" (runs before the reveal observer below)
+import "./explode.js"; // project pages: scroll-driven exploded view
 
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -12,18 +13,21 @@ const io = new IntersectionObserver((entries) => {
 }, { threshold: 0.15 });
 document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 
-// 3D tilt + spotlight on cards that ask for it.
+// 3D tilt + layered parallax on cards that ask for it (no glow: see .card in home.css).
 if (!reduceMotion) {
   document.querySelectorAll("[data-tilt]").forEach((card) => {
     card.addEventListener("pointermove", (ev) => {
       const r = card.getBoundingClientRect();
       const x = (ev.clientX - r.left) / r.width;
       const y = (ev.clientY - r.top) / r.height;
-      card.style.setProperty("--mx", `${x * 100}%`);
-      card.style.setProperty("--my", `${y * 100}%`);
-      card.style.transform = `perspective(900px) rotateY(${(x - 0.5) * 8}deg) rotateX(${(0.5 - y) * 8}deg) translateY(-4px)`;
+      card.style.setProperty("--px", (x - 0.5).toFixed(3));
+      card.style.setProperty("--py", (y - 0.5).toFixed(3));
+      card.style.transform = `perspective(900px) rotateY(${(x - 0.5) * 6}deg) rotateX(${(0.5 - y) * 6}deg) translateY(-4px)`;
     });
-    card.addEventListener("pointerleave", () => { card.style.transform = ""; });
+    card.addEventListener("pointerleave", () => {
+      card.style.transform = "";
+      card.style.setProperty("--px", 0); card.style.setProperty("--py", 0);
+    });
   });
 }
 

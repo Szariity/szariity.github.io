@@ -9,13 +9,14 @@
 :root {
   /* Graphite neutrals with one calm signal blue (and a quiet mint for rare second accents).
      Project pages override these with their own theme. */
-  --bg: #0a0b0e;
-  --bg-2: #111318;
-  --text: #e9ebef;
-  --muted: #8b919c;
-  --line: rgba(255, 255, 255, 0.07);
-  --accent: #8fb4ff;
-  --accent-2: #7fd6c2;
+  --bg: #08090c;
+  --bg-2: #0f1116;
+  --text: #e7e9ee;
+  --muted: #8a909c;
+  --line: rgba(214, 224, 255, 0.075);
+  --accent: #9ab8ff;
+  --accent-2: #86d9c6;
+  --signal: #e8c27a; /* rare warm highlight: active states, "selected" parts */
   --radius: 18px;
   --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --display: "Space Grotesk", var(--font);
@@ -169,3 +170,144 @@ p { margin: 0; }
 .sound-toggle.is-on .sound-toggle__bars i:nth-child(4) { animation-delay: -.15s; }
 @keyframes eq { 0%, 100% { height: 3px; } 50% { height: 12px; } }
 @media (max-width: 560px) { .sound-toggle__label { display: none; } }
+
+/* ---------- Project pages: open like an app, scroll to take it apart (assets/js/explode.js) ----------
+   One pinned scroll section. At the top it is only the live, interactive demo, as big as the
+   screen allows. Scrolling hands over to a schematic of the same app that tilts back and comes
+   apart into layers like a mechanical drawing, while a panel walks through slides: the name,
+   then every layer and every point about the project. Plates are listed top layer first. */
+.app { display: block; }
+.xv { --n: 10; position: relative; height: calc(100vh + var(--n) * 62vh + 60vh); }
+.xv__pin {
+  position: sticky; top: 0; height: 100vh; height: 100svh; max-width: 2400px; margin: 0 auto;
+  display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(320px, 1fr); grid-template-rows: minmax(0, 1fr); gap: 0 40px; align-items: center;
+  padding: 84px clamp(24px, 3vw, 64px) 16px;
+}
+/* The live demo: fills everything under the nav, scaled to fit. */
+.xv__live { position: absolute; inset: 88px 24px 22px; display: grid; place-items: center; z-index: 3; }
+.xv__live .p-demo { margin: 0; width: min(100%, var(--dw, 1100px)); transform-origin: center; flex: none; }
+.xv.is-past .xv__live { pointer-events: none; }
+.xv__hint {
+  position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); z-index: 4; margin: 0; white-space: nowrap;
+  font: 500 0.72rem var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); transition: opacity .4s; pointer-events: none;
+}
+.xv__hint::after { content: " ↓"; display: inline-block; animation: xvNudge 1.6s ease-in-out infinite; }
+@keyframes xvNudge { 50% { transform: translateY(4px); } }
+.xv.is-past .xv__hint { opacity: 0; }
+
+.xv__stage { position: relative; height: 100%; display: grid; place-items: center; perspective: 2400px; min-height: 0; opacity: 0; }
+.xv__stage::before {
+  content: ""; position: absolute; inset: -20px; pointer-events: none; opacity: calc(var(--t, 0) * .9);
+  background-image: linear-gradient(color-mix(in srgb, var(--accent) 7%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--accent) 7%, transparent) 1px, transparent 1px);
+  background-size: 36px 36px; background-position: center;
+  mask-image: radial-gradient(closest-side, #000 45%, transparent);
+}
+.xv__stack { position: relative; width: min(100%, var(--sw, 820px)); aspect-ratio: var(--ar, 16 / 10); transform-style: preserve-3d; will-change: transform; }
+.xv__plate { position: absolute; inset: 0; border-radius: var(--pr, 12px); transform-style: preserve-3d; transition: opacity .35s; will-change: transform; }
+.xv__plate::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  border: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent);
+  background: color-mix(in srgb, var(--accent) 5%, transparent);
+  opacity: var(--t, 0); transition: border-color .3s, background .3s;
+}
+.xv__plate.in > *:not(.xv__anchor), .xv__plate > em { filter: opacity(var(--t, 0)); }
+.xv__plate.is-base { background: var(--plate-bg, var(--bg-2)); box-shadow: 0 0 0 1px var(--line), 0 40px 80px -40px rgba(0,0,0,.8); overflow: hidden; }
+.xv__plate.is-base::before { border-style: solid; }
+.xv__plate.is-on::before { border-style: solid; border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent); }
+.xv__plate.is-dim { opacity: .28; }
+.xv__plate.is-base.is-dim { opacity: .55; }
+
+/* Drawing vocabulary for a plate: absolutely placed pieces, sized in % of the plate. */
+.xv__plate > i, .xv__plate > em {
+  position: absolute; left: var(--x, 0); top: var(--y, 0); width: var(--w, 20%); height: var(--h, 10%);
+  border-radius: 6px; background: color-mix(in srgb, var(--accent) 20%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.xv__plate > .g { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.28); box-shadow: inset 0 1px 0 rgba(255,255,255,.3); }
+.xv__plate > .p { border-radius: 999px; }
+.xv__plate > .d { border-radius: 50%; }
+.xv__plate > .s { background: var(--accent); border-color: transparent; }
+.xv__plate > .k { background: #000; border-color: rgba(255,255,255,.1); }
+.xv__plate > .o { background: transparent; border-style: dashed; }
+.xv__plate > .t { background: rgba(255,255,255,.22); border: 0; border-radius: 2px; height: var(--h, 3%); }
+.xv__plate > .a { background: var(--accent-2, var(--accent)); border-color: transparent; }
+.xv__plate > .grid { background-image: linear-gradient(color-mix(in srgb, var(--accent) 35%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--accent) 35%, transparent) 1px, transparent 1px); background-size: 12.5% 12.5%; background-color: transparent; }
+.xv__plate > em {
+  width: auto; height: auto; background: none; border: 0; padding: 0;
+  font: 600 clamp(0.45rem, 0.85vw, 0.66rem) var(--mono); font-style: normal; letter-spacing: .12em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--accent) 80%, #fff); white-space: nowrap;
+}
+
+/* Numbered balloons on leader lines, drawn flat in an overlay and placed by JS. */
+.xv__plate > .xv__anchor { position: absolute; left: 100%; top: var(--ty, 50%); width: 0; height: 0; border: 0; background: none; }
+.xv__callouts { position: absolute; inset: 0; pointer-events: none; }
+.xv__tag { position: absolute; left: 0; top: 0; height: 0; opacity: 0; border-top: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent); transition: border-color .3s; }
+.xv__tag::before { content: ""; position: absolute; left: -3px; top: -4px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.xv__tag b {
+  position: absolute; right: -12px; top: -13px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+  font: 600 0.72rem var(--mono); color: var(--accent); background: var(--bg); border: 1px solid var(--accent); transition: background .3s, color .3s;
+}
+.xv__tag.is-on { border-top-color: var(--accent); }
+.xv__tag.is-on b { background: var(--accent); color: var(--bg); }
+.xv__tag.is-dim b, .xv__tag.is-dim::before { opacity: .45; }
+
+/* The slides panel: one slide at a time, all of them in the HTML for search and screen readers. */
+.xv__panel { position: relative; z-index: 2; opacity: 0; display: grid; gap: 22px; align-content: center; min-height: 0; max-height: 100%; max-width: 640px; }
+.xv__slides { list-style: none; margin: 0; padding: 0; display: grid; }
+.xv__slides > li {
+  grid-area: 1 / 1; align-self: center; opacity: 0; visibility: hidden; transform: translateY(14px);
+  transition: opacity .45s, transform .5s cubic-bezier(.2,.7,.2,1), visibility 0s .45s;
+}
+.xv__slides > li.is-on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.xv__slides .eyebrow { margin-bottom: 12px; }
+.xv__slides h1 { font-size: clamp(2.8rem, 6vw, 5.4rem); }
+.xv__slides h2 { font-size: clamp(1.7rem, 3vw, 2.6rem); }
+.xv__slides p:not(.eyebrow) { color: var(--muted); margin-top: 14px; font-size: clamp(1rem, 1.25vw, 1.12rem); max-width: 52ch; }
+.xv__slides .lead { color: var(--muted); }
+.xv__balloon { display: inline-grid; place-items: center; width: 30px; height: 30px; margin-right: 10px; vertical-align: 6px; border-radius: 50%; font: 600 0.85rem var(--mono); background: var(--accent); color: var(--bg); }
+.xv__items { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 22px; }
+.xv__items li { padding-left: 14px; border-left: 2px solid color-mix(in srgb, var(--accent) 45%, transparent); }
+.xv__items b { display: block; font-family: var(--display); font-size: 1.02rem; }
+.xv__items span { display: block; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+.xv__stats { display: grid; gap: 18px; margin-top: 18px; }
+.xv__stats div { display: grid; grid-template-columns: 4.2rem 1fr; align-items: baseline; gap: 14px; }
+.xv__stats b { font-family: var(--display); font-size: 3rem; line-height: 1; color: var(--accent); }
+.xv__stats span { color: var(--muted); }
+.xv__slides .chips { margin-top: 18px; }
+/* Progress: one tick per slide; click to jump. */
+.xv__dots { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.xv__dots button { width: 18px; height: 4px; padding: 0; border: 0; border-radius: 2px; background: color-mix(in srgb, var(--text) 18%, transparent); cursor: pointer; transition: background .3s, width .3s; }
+.xv__dots button.is-on { width: 34px; background: var(--accent); }
+.xv__dots button:hover { background: color-mix(in srgb, var(--accent) 60%, transparent); }
+.xv__dots span { margin-left: 8px; font: 500 0.72rem var(--mono); color: var(--muted); letter-spacing: .08em; }
+.xv__after { padding: 40px 24px 100px; }
+
+/* Big screens: the type grows with the drawing. */
+@media (min-width: 1800px) {
+  .xv__panel { max-width: 760px; }
+  .xv__slides h1 { font-size: 6.4rem; }
+  .xv__slides h2 { font-size: 3.2rem; }
+  .xv__slides p:not(.eyebrow) { font-size: 1.3rem; }
+  .xv__items b { font-size: 1.2rem; } .xv__items span { font-size: 1.02rem; }
+  .xv__stats b { font-size: 3.8rem; } .xv__stats span { font-size: 1.15rem; }
+}
+@media (max-width: 860px) {
+  .xv { height: calc(100vh + var(--n) * 55vh + 40vh); }
+  .xv__pin { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; padding: 76px 18px 18px; gap: 10px; align-items: stretch; }
+  .xv__live { inset: 76px 12px 20px; }
+  .xv__panel { align-content: end; }
+  .xv__slides h1 { font-size: 2.6rem; }
+  .xv__slides h2 { font-size: 1.45rem; }
+  .xv__slides p:not(.eyebrow) { font-size: 0.95rem; margin-top: 8px; }
+  .xv__items { gap: 8px; grid-template-columns: 1fr; } .xv__items span { display: none; }
+  .xv__stats b { font-size: 2rem; } .xv__stats { gap: 10px; }
+}
+/* Reduced motion: nothing pinned. The demo, then the drawing already apart, then every slide. */
+.xv.xv--static { height: auto; }
+.xv.xv--static .xv__pin { position: relative; height: auto; display: block; padding: 92px 24px 40px; }
+.xv.xv--static .xv__live { position: relative; inset: auto; margin-bottom: 40px; }
+.xv.xv--static .xv__stage { opacity: 1; height: 520px; }
+.xv.xv--static .xv__panel { opacity: 1; }
+.xv.xv--static .xv__slides { gap: 48px; }
+.xv.xv--static .xv__slides > li { grid-area: auto; opacity: 1; visibility: visible; transform: none; }
+.xv.xv--static .xv__dots, .xv.xv--static .xv__hint { display: none; }

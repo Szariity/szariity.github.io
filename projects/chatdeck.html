@@ -64,59 +64,83 @@
   <div class="nav__links"><a href="../#projects">← All projects</a></div>
 </nav>
 
-<main class="wrap">
-  <header class="p-hero">
-    <p class="eyebrow reveal">Minecraft mod · Fabric + NeoForge · Java</p>
-    <h1 class="p-hero__title reveal" data-delay="1">ChatDeck</h1>
-    <p class="lead p-hero__tag reveal" data-delay="2">On a busy server, Minecraft chat is a waterfall. ChatDeck turns it into a workspace: tabs that are always visible, full-session history, search, DM threads, mention alerts and one-click teleport requests.</p>
-
-    <div class="p-demo reveal" data-delay="3" style="view-transition-name: art-chatdeck; border-radius: 0; border: 3px solid #2b3a29">
-      <div class="mc" id="mc">
-        <div class="mc__sun"></div>
-        <div class="mc__cloud" style="left:10%"></div><div class="mc__cloud" style="left:55%; top:22%; width:90px; animation-duration:80s"></div>
-        <div class="mc__hills"></div>
-        <div class="mc__cross"></div>
-        <div class="toast" id="toast"></div>
-        <div class="tpa" id="tpa">
-          <div><b>TPA request</b></div>
-          <div><span class="c-aqua" id="tpaName">Steve_42</span> wants to teleport → you</div>
-          <div class="tpa__btns"><button class="yes" id="tpaYes">✓ Accept</button><button class="no" id="tpaNo">✗ Deny</button></div>
-        </div>
-        <div class="cd">
-          <div class="cd__tabs" role="tablist" id="tabs"></div>
-          <div class="cd__log" id="log"></div>
-          <label class="cd__input"><span>&gt;</span><input id="input" placeholder="Type to chat, or /search…" maxlength="80"></label>
-        </div>
+<main class="app">
+  <section class="xv" aria-label="ChatDeck">
+    <div class="xv__pin">
+      <div class="xv__live">
+        <div class="p-demo" style="view-transition-name: art-chatdeck; border-radius: 0; border: 3px solid #2b3a29">
+<div class="mc" id="mc">
+<div class="mc__sun"></div>
+<div class="mc__cloud" style="left:10%"></div><div class="mc__cloud" style="left:55%; top:22%; width:90px; animation-duration:80s"></div>
+<div class="mc__hills"></div>
+<div class="mc__cross"></div>
+<div class="toast" id="toast"></div>
+<div class="tpa" id="tpa">
+<div><b>TPA request</b></div>
+<div><span class="c-aqua" id="tpaName">Steve_42</span> wants to teleport → you</div>
+<div class="tpa__btns"><button class="yes" id="tpaYes">✓ Accept</button><button class="no" id="tpaNo">✗ Deny</button></div>
+</div>
+<div class="cd">
+<div class="cd__tabs" id="tabs" role="tablist"></div>
+<div class="cd__log" id="log"></div>
+<label class="cd__input"><span>&gt;</span><input id="input" maxlength="80" placeholder="Type to chat, or /search…"/></label>
+</div>
+</div>
+<span class="p-demo__hint">Switch tabs · type a message · try “/search diamond”</span>
+</div>
       </div>
-      <span class="p-demo__hint">Switch tabs · type a message · try “/search diamond”</span>
+      <div class="xv__stage" aria-hidden="true">
+        <div class="xv__stack" style="--ar: 16 / 10; --pr: 2px">
+<div class="xv__plate">
+<i style="--x:62%;--y:10%;--w:32%;--h:22%;background:#1a2318;border:2px solid #62d86b;border-radius:2px"></i>
+<i class="s" style="--x:66%;--y:22%;--w:10%;--h:5%;border-radius:0"></i>
+<em style="--x:62%;--y:4%">tpa card · alerts</em>
+</div>
+<div class="xv__plate">
+<i style="--x:4%;--y:40%;--w:56%;--h:8%;background:rgba(0,0,0,.6);border:0;border-radius:0"></i>
+<i class="s" style="--x:5%;--y:41.5%;--w:10%;--h:5%;border-radius:0"></i>
+<i style="--x:16%;--y:41.5%;--w:10%;--h:5%;border-radius:0;background:rgba(255,255,255,.15);border:0"></i>
+<i style="--x:27%;--y:41.5%;--w:10%;--h:5%;border-radius:0;background:rgba(255,255,255,.15);border:0"></i>
+<i style="--x:4%;--y:50%;--w:56%;--h:34%;background:rgba(0,0,0,.45);border:0;border-radius:0"></i>
+<i class="t" style="--x:7%;--y:56%;--w:40%;--h:3%"></i>
+<i class="t" style="--x:7%;--y:63%;--w:30%;--h:3%"></i>
+<i class="t" style="--x:7%;--y:70%;--w:46%;--h:3%"></i>
+<em style="--x:4%;--y:32%">tabs · history · search</em>
+</div>
+<div class="xv__plate in">
+<i class="o" style="--x:4%;--y:40%;--w:56%;--h:46%;border-radius:0"></i>
+<em style="--x:6%;--y:30%">mixins → chat hud + screen</em>
+</div>
+<div class="xv__plate in">
+<i class="o" style="--x:8%;--y:24%;--w:38%;--h:50%;border-radius:0"></i>
+<i class="o" style="--x:54%;--y:24%;--w:38%;--h:50%;border-radius:0"></i>
+<em style="--x:12%;--y:30%">fabric</em>
+<em style="--x:58%;--y:30%">neoforge</em>
+<em style="--x:8%;--y:80%">plain javac · no gradle</em>
+</div>
+<div class="xv__plate" style="--plate-bg: linear-gradient(#5d8bd8, #9cc0f0 62%, #6aa84f 62%, #4f8a3a)">
+<i style="--x:4%;--y:76%;--w:40%;--h:4%;background:rgba(0,0,0,.4);border:0;border-radius:0"></i>
+<i style="--x:4%;--y:82%;--w:30%;--h:4%;background:rgba(0,0,0,.4);border:0;border-radius:0"></i>
+</div>
+</div>
+      </div>
+      <div class="xv__panel">
+        <ol class="xv__slides">
+          <li><p class="eyebrow">Minecraft mod · Fabric + NeoForge · Java</p><h1>ChatDeck</h1><p class="lead">On a busy server, Minecraft chat is a waterfall. ChatDeck turns it into a workspace: tabs that are always visible, full-session history, search, DM threads, mention alerts and one-click teleport requests.</p></li>
+          <li><p class="eyebrow">What it is</p><h2>Chat that respects your attention.</h2><p>ChatDeck is a client-side mod for Fabric and NeoForge. Messages are sorted into tabs you define with match rules, so trade, party, clan and DMs each get their own lane. Each tab shows its unread count. Nothing scrolls away, so you can search the whole session, pin notes, fire off quick replies, and get alerted when someone mentions you. Teleport requests pop up as a card you can accept or deny with one click.</p></li>
+          <li data-layer="0"><p class="eyebrow">Layer 1 of 5</p><h2><span class="xv__balloon" aria-hidden="true">1</span>Overlays</h2><p>Teleport requests pop up as a card you accept with one click, and mentions raise an alert.</p></li>
+          <li data-layer="1"><p class="eyebrow">Layer 2 of 5</p><h2><span class="xv__balloon" aria-hidden="true">2</span>Tabs and search</h2><p>Messages are sorted into tabs by match rules, each with an unread count. Nothing scrolls away, so the whole session is searchable.</p></li>
+          <li data-layer="2"><p class="eyebrow">Layer 3 of 5</p><h2><span class="xv__balloon" aria-hidden="true">3</span>Mixins</h2><p>Hooks into the chat HUD and screen, while vanilla links and server buttons keep working underneath.</p></li>
+          <li data-layer="3"><p class="eyebrow">Layer 4 of 5</p><h2><span class="xv__balloon" aria-hidden="true">4</span>Two loaders</h2><p>Fabric and NeoForge builds side by side, compiled with plain javac and checked with a build-and-verify report on every release.</p></li>
+          <li data-layer="4"><p class="eyebrow">Layer 5 of 5</p><h2><span class="xv__balloon" aria-hidden="true">5</span>Vanilla Minecraft</h2><p>The game underneath, untouched. ChatDeck is client-side only.</p></li>
+          <li><p class="eyebrow">The hard parts</p><h2>Modding the hard way.</h2><ul class="xv__items"><li><b>Two loaders, one mod</b><span>Fabric and NeoForge builds are maintained side by side. Every feature lands in both, apart from the small loader-specific hooks.</span></li><li><b>No Gradle, no template</b><span>The mod is compiled with plain javac against the game and loader jars, then spliced into the release jar. Each release ships with a written build-and-verify report.</span></li><li><b>Living alongside vanilla</b><span>Mixins hook the chat HUD and screen, while vanilla behaviour like clickable links and server buttons keeps working underneath.</span></li><li><b>Built for players</b><span>A first-run setup wizard, suggested tabs based on your actual chat, a drag-and-drop layout editor and accessibility settings.</span></li></ul></li>
+          <li><p class="eyebrow">Built with</p><h2>The stack.</h2><div class="chips"><span class="chip">Java</span><span class="chip">Mixins</span><span class="chip">Fabric</span><span class="chip">NeoForge</span><span class="chip">javac</span></div></li>
+        </ol>
+      </div>
+      <p class="xv__hint">Scroll to take it apart</p>
     </div>
-  </header>
-
-  <div class="p-body">
-    <section class="p-grid">
-      <div class="reveal"><p class="eyebrow">What it is</p><h2>Chat that respects your attention.</h2></div>
-      <div class="reveal" data-delay="1">
-        <p class="lead">ChatDeck is a client-side mod for Fabric and NeoForge. Messages are sorted into tabs you define with match rules, so trade, party, clan and DMs each get their own lane. Each tab shows its unread count. Nothing scrolls away, so you can search the whole session, pin notes, fire off quick replies, and get alerted when someone mentions you. Teleport requests pop up as a card you can accept or deny with one click.</p>
-      </div>
-    </section>
-
-    <section class="p-grid">
-      <div class="reveal"><p class="eyebrow">The hard parts</p><h2>Modding the hard way.</h2></div>
-      <ul class="p-list">
-        <li class="reveal"><b>Two loaders, one mod</b><span>Fabric and NeoForge builds are maintained side by side. Every feature lands in both, apart from the small loader-specific hooks.</span></li>
-        <li class="reveal" data-delay="1"><b>No Gradle, no template</b><span>The mod is compiled with plain javac against the game and loader jars, then spliced into the release jar. Each release ships with a written build-and-verify report.</span></li>
-        <li class="reveal" data-delay="2"><b>Living alongside vanilla</b><span>Mixins hook the chat HUD and screen, while vanilla behaviour like clickable links and server buttons keeps working underneath.</span></li>
-        <li class="reveal" data-delay="3"><b>Built for players</b><span>A first-run setup wizard, suggested tabs based on your actual chat, a drag-and-drop layout editor and accessibility settings.</span></li>
-      </ul>
-    </section>
-
-    <section class="p-grid">
-      <div class="reveal"><p class="eyebrow">Built with</p></div>
-      <div class="chips reveal" data-delay="1"><span class="chip">Java</span><span class="chip">Mixins</span><span class="chip">Fabric</span><span class="chip">NeoForge</span><span class="chip">javac</span></div>
-    </section>
-
-    <a class="p-next reveal" href="declare.html"><div><small>Next project</small><strong>Declare</strong></div><span class="arrow">→</span></a>
-  </div>
+  </section>
+  <div class="wrap xv__after"><a class="p-next" href="declare.html"><div><small>Next project</small><strong>Declare</strong></div><span class="arrow">→</span></a></div>
 </main>
 
 <footer class="footer"><div class="wrap"><span>Szariity</span><a href="../#projects">Back to all projects</a></div></footer>

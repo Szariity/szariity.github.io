@@ -83,54 +83,83 @@
   <div class="nav__links"><a href="../#projects">← All projects</a></div>
 </nav>
 
-<main class="wrap">
-  <header class="p-hero">
-    <p class="eyebrow reveal">Tactics RPG · JavaScript · Three.js</p>
-    <h1 class="p-hero__title reveal" data-delay="1">Delve</h1>
-    <p class="lead p-hero__tag reveal" data-delay="2">A tabletop tactics game built for iOS devices. Every round, everyone plans their moves in secret. Then the round plays out in initiative order across a miniature 3D diorama, with real dice tumbling across the table.</p>
-
-    <div class="p-demo reveal" data-delay="3" style="view-transition-name: art-delve; border-radius: 6px; border-color: rgba(242,177,92,0.25)">
-      <div class="dv" id="dv">
-        <div class="dv__torch" style="left:6%; top:10%"></div>
-        <div class="dv__torch" style="right:4%; bottom:4%; animation-delay:-1.2s"></div>
-        <div class="dv__stage"><div class="board" id="board"></div></div>
-        <div class="dv__ui">
-          <div class="party" id="party"></div>
-          <div class="stagebox" id="stage">Planning · pick a hero, then a tile</div>
-        </div>
-        <div class="log" id="log">Your party enters the sunken chapel…</div>
-        <button class="go" id="go">End planning</button>
-        <div class="die" id="die">20</div>
+<main class="app">
+  <section class="xv" aria-label="Delve">
+    <div class="xv__pin">
+      <div class="xv__live">
+        <div class="p-demo" style="view-transition-name: art-delve; border-radius: 6px; border-color: rgba(242,177,92,0.25)">
+<div class="dv" id="dv">
+<div class="dv__torch" style="left:6%; top:10%"></div>
+<div class="dv__torch" style="right:4%; bottom:4%; animation-delay:-1.2s"></div>
+<div class="dv__stage"><div class="board" id="board"></div></div>
+<div class="dv__ui">
+<div class="party" id="party"></div>
+<div class="stagebox" id="stage">Planning · pick a hero, then a tile</div>
+</div>
+<div class="log" id="log">Your party enters the sunken chapel…</div>
+<button class="go" id="go">End planning</button>
+<div class="die" id="die">20</div>
+</div>
+<span class="p-demo__hint" style="bottom:auto; top:64px">Plan blind, then resolve</span>
+</div>
       </div>
-      <span class="p-demo__hint" style="bottom:auto; top:64px">Plan blind, then resolve</span>
+      <div class="xv__stage" aria-hidden="true">
+        <div class="xv__stack" style="--ar: 4 / 3">
+<div class="xv__plate">
+<i class="g" style="--x:6%;--y:80%;--w:16%;--h:14%;border-radius:6px;transform:rotate(-6deg)"></i>
+<i class="g" style="--x:24%;--y:80%;--w:16%;--h:14%;border-radius:6px;transform:rotate(4deg)"></i>
+<i class="a d" style="--x:80%;--y:78%;--w:10%;--h:13%"></i>
+<em style="--x:6%;--y:72%">action cards · dice tray</em>
+</div>
+<div class="xv__plate">
+<i style="--x:30%;--y:22%;--w:40%;--h:50%;transform:rotate(45deg);background:color-mix(in srgb,var(--accent) 10%,transparent)"></i>
+<i class="s" style="--x:44%;--y:36%;--w:5%;--h:10%;border-radius:3px"></i>
+<i class="a" style="--x:54%;--y:48%;--w:5%;--h:10%;border-radius:3px"></i>
+<i class="d" style="--x:38%;--y:26%;--w:24%;--h:30%;background:radial-gradient(circle,rgba(255,190,110,.5),transparent 70%);border:0"></i>
+<em style="--x:6%;--y:8%">three.js diorama</em>
+</div>
+<div class="xv__plate in">
+<i class="t" style="--x:10%;--y:20%;--w:60%;--h:3%"></i>
+<i class="t" style="--x:10%;--y:30%;--w:46%;--h:3%"></i>
+<i class="t" style="--x:10%;--y:40%;--w:66%;--h:3%"></i>
+<i class="t" style="--x:10%;--y:50%;--w:38%;--h:3%"></i>
+<i class="t" style="--x:10%;--y:60%;--w:54%;--h:3%"></i>
+<em style="--x:10%;--y:72%">event stream</em>
+</div>
+<div class="xv__plate in">
+<i class="o" style="--x:8%;--y:16%;--w:38%;--h:30%"></i>
+<i class="o" style="--x:54%;--y:16%;--w:38%;--h:30%"></i>
+<i class="o" style="--x:8%;--y:54%;--w:38%;--h:30%"></i>
+<i class="o" style="--x:54%;--y:54%;--w:38%;--h:30%"></i>
+<em style="--x:11%;--y:20%">plan</em>
+<em style="--x:57%;--y:20%">initiative</em>
+<em style="--x:11%;--y:58%">move</em>
+<em style="--x:57%;--y:58%">act</em>
+</div>
+<div class="xv__plate" style="--plate-bg: radial-gradient(circle at 50% 40%, #3a2a18, #120d08 75%)">
+<i class="grid" style="--x:4%;--y:6%;--w:92%;--h:88%;border-radius:6px"></i>
+<i style="--x:58%;--y:10%;--w:36%;--h:40%;background:rgba(0,0,0,.55);border:0;border-radius:6px"></i>
+<em style="--x:6%;--y:90%">one persistent map</em>
+</div>
+</div>
+      </div>
+      <div class="xv__panel">
+        <ol class="xv__slides">
+          <li><p class="eyebrow">Tactics RPG · JavaScript · Three.js</p><h1>Delve</h1><p class="lead">A tabletop tactics game built for iOS devices. Every round, everyone plans their moves in secret. Then the round plays out in initiative order across a miniature 3D diorama, with real dice tumbling across the table.</p></li>
+          <li><p class="eyebrow">What it is</p><h2>Board game feel, without the bookkeeping.</h2><p>Delve plays like a classic tabletop RPG: armour class, THAC0, morale and backstabs, but the game does the maths. Campaigns are long and seamless. One persistent map holds the story, exploration, ambushes and conversations, so you walk the world, talk to NPCs (and sometimes enemies), trigger fights, clear them and keep walking.</p></li>
+          <li data-layer="0"><p class="eyebrow">Layer 1 of 5</p><h2><span class="xv__balloon" aria-hidden="true">1</span>Made for touch</h2><p>Drag an action card onto the board to aim it, flick dice from a tray, pinch to zoom.</p></li>
+          <li data-layer="1"><p class="eyebrow">Layer 2 of 5</p><h2><span class="xv__balloon" aria-hidden="true">2</span>The diorama</h2><p>A Three.js board with torch-lit shadows, walls that cut away towards the camera, paper-mini pawns and real dice physics. A 2D fallback covers devices without WebGL.</p></li>
+          <li data-layer="2"><p class="eyebrow">Layer 3 of 5</p><h2><span class="xv__balloon" aria-hidden="true">3</span>Event stream</h2><p>The rules engine only emits events. The renderer replays them, which made the whole game testable with simulated battles.</p></li>
+          <li data-layer="3"><p class="eyebrow">Layer 4 of 5</p><h2><span class="xv__balloon" aria-hidden="true">4</span>Rules engine</h2><p>Armour class, THAC0, morale and backstabs. Everyone plans in secret, then it all resolves by initiative, and spells fizzle if the caster is hit first.</p></li>
+          <li data-layer="4"><p class="eyebrow">Layer 5 of 5</p><h2><span class="xv__balloon" aria-hidden="true">5</span>One persistent map</h2><p>Exploration, ambushes and conversations all happen on one map with fog of war that remembers what you have seen. It all runs offline.</p></li>
+          <li><p class="eyebrow">The hard parts</p><h2>Rules and theatre, kept apart.</h2><ul class="xv__items"><li><b>Blind planning, ordered chaos</b><span>Every round has a move stage and an action stage. Everyone commits in secret, then it all resolves by initiative. Spells take time to cast and fizzle if the caster is hit first.</span></li><li><b>An engine that only emits events</b><span>The rules engine runs headless and outputs a list of events. The renderer replays them, which made the whole game testable with automated simulated battles.</span></li><li><b>A diorama in the browser</b><span>A Three.js board with torch-lit shadows, walls that cut away towards the camera, paper-mini pawns and real polyhedral dice with lightweight physics. There's a 2D fallback when WebGL isn't available.</span></li><li><b>Made for touch</b><span>Drag an action card onto the board to aim it, flick dice from a tray, pinch to zoom. Fog of war remembers what you've seen. It all runs offline, right on the device.</span></li></ul></li>
+          <li><p class="eyebrow">Built with</p><h2>The stack.</h2><div class="chips"><span class="chip">JavaScript</span><span class="chip">Three.js</span><span class="chip">WebAudio</span><span class="chip">JSON campaigns</span><span class="chip">No build step</span></div></li>
+        </ol>
+      </div>
+      <p class="xv__hint">Scroll to take it apart</p>
     </div>
-  </header>
-
-  <div class="p-body">
-    <section class="p-grid">
-      <div class="reveal"><p class="eyebrow">What it is</p><h2>Board game feel, without the bookkeeping.</h2></div>
-      <div class="reveal" data-delay="1">
-        <p class="lead">Delve plays like a classic tabletop RPG: armour class, THAC0, morale and backstabs, but the game does the maths. Campaigns are long and seamless. One persistent map holds the story, exploration, ambushes and conversations, so you walk the world, talk to NPCs (and sometimes enemies), trigger fights, clear them and keep walking.</p>
-      </div>
-    </section>
-
-    <section class="p-grid">
-      <div class="reveal"><p class="eyebrow">The hard parts</p><h2>Rules and theatre, kept apart.</h2></div>
-      <ul class="p-list">
-        <li class="reveal"><b>Blind planning, ordered chaos</b><span>Every round has a move stage and an action stage. Everyone commits in secret, then it all resolves by initiative. Spells take time to cast and fizzle if the caster is hit first.</span></li>
-        <li class="reveal" data-delay="1"><b>An engine that only emits events</b><span>The rules engine runs headless and outputs a list of events. The renderer replays them, which made the whole game testable with automated simulated battles.</span></li>
-        <li class="reveal" data-delay="2"><b>A diorama in the browser</b><span>A Three.js board with torch-lit shadows, walls that cut away towards the camera, paper-mini pawns and real polyhedral dice with lightweight physics. There's a 2D fallback when WebGL isn't available.</span></li>
-        <li class="reveal" data-delay="3"><b>Made for touch</b><span>Drag an action card onto the board to aim it, flick dice from a tray, pinch to zoom. Fog of war remembers what you've seen. It all runs offline, right on the device.</span></li>
-      </ul>
-    </section>
-
-    <section class="p-grid">
-      <div class="reveal"><p class="eyebrow">Built with</p></div>
-      <div class="chips reveal" data-delay="1"><span class="chip">JavaScript</span><span class="chip">Three.js</span><span class="chip">WebAudio</span><span class="chip">JSON campaigns</span><span class="chip">No build step</span></div>
-    </section>
-
-    <a class="p-next reveal" href="discord-tools.html"><div><small>Next project</small><strong>Discord Server Tools</strong></div><span class="arrow">→</span></a>
-  </div>
+  </section>
+  <div class="wrap xv__after"><a class="p-next" href="discord-tools.html"><div><small>Next project</small><strong>Discord Server Tools</strong></div><span class="arrow">→</span></a></div>
 </main>
 
 <footer class="footer"><div class="wrap"><span>Szariity</span><a href="../#projects">Back to all projects</a></div></footer>
@@ -210,9 +239,9 @@
 
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   function floatAt(u, text, miss) {
-    const r = u.el.getBoundingClientRect(), h = document.getElementById("dv").getBoundingClientRect();
+    const dv = document.getElementById("dv"), r = u.el.getBoundingClientRect(), h = dv.getBoundingClientRect(), k = dv.offsetWidth / h.width; // demo may be scaled to fit
     const f = document.createElement("div"); f.className = "float" + (miss ? " miss" : ""); f.textContent = text;
-    f.style.left = r.left - h.left - 10 + "px"; f.style.top = r.top - h.top - 70 + "px";
+    f.style.left = (r.left - h.left) * k - 10 + "px"; f.style.top = (r.top - h.top) * k - 70 + "px";
     document.getElementById("dv").appendChild(f); setTimeout(() => f.remove(), 1400);
   }
   async function rollD20() {

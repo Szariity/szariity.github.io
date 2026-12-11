@@ -43,46 +43,76 @@
   <div class="nav__links"><a href="../#projects">← All projects</a></div>
 </nav>
 
-<main class="wrap">
-  <header class="p-hero">
-    <p class="eyebrow reveal">Software KVM · C# · .NET 8 · WebView2</p>
-    <h1 class="p-hero__title reveal" data-delay="1">MouseBridge</h1>
-    <p class="lead p-hero__tag reveal" data-delay="2">Two PCs on one desk, one mouse and keyboard. Push the cursor off the edge of one screen and it appears on the other computer, bringing your keyboard, clipboard and even dragged files with it.</p>
-
-    <div class="p-demo reveal" data-delay="3" style="view-transition-name: art-mousebridge">
-      <div class="mb" id="mb">
-        <button class="copybtn" id="copy">Copy “meeting-notes.txt” on PC 1</button>
-        <div class="mon" id="m1"><div class="mon__screen"><span class="mon__label">PC 1 · desk</span><div class="mon__win">notes.txt<br><br>- ship v1.4<br>- fix edge glow</div><div class="edge right" id="e1"></div></div><div class="mon__stand"></div></div>
-        <div class="mon" id="m2"><div class="mon__screen"><span class="mon__label">PC 2 · laptop</span><div class="mon__win">terminal<br><br>&gt; _</div><div class="edge left" id="e2"></div></div><div class="mon__stand"></div></div>
-        <div class="cursor" id="cur"><svg viewBox="0 0 18 26"><path d="M1 1 L1 21 L6 16 L10 25 L13 24 L9 15 L16 15 Z" fill="#fff" stroke="#000" stroke-width="1.5"/></svg></div>
-        <div class="status" id="status">Controlling PC 1 · move to the right edge →</div>
+<main class="app">
+  <section class="xv" aria-label="MouseBridge">
+    <div class="xv__pin">
+      <div class="xv__live">
+        <div class="p-demo" style="view-transition-name: art-mousebridge">
+<div class="mb" id="mb">
+<button class="copybtn" id="copy">Copy “meeting-notes.txt” on PC 1</button>
+<div class="mon" id="m1"><div class="mon__screen"><span class="mon__label">PC 1 · desk</span><div class="mon__win">notes.txt<br/><br/>- ship v1.4<br/>- fix edge glow</div><div class="edge right" id="e1"></div></div><div class="mon__stand"></div></div>
+<div class="mon" id="m2"><div class="mon__screen"><span class="mon__label">PC 2 · laptop</span><div class="mon__win">terminal<br/><br/>&gt; _</div><div class="edge left" id="e2"></div></div><div class="mon__stand"></div></div>
+<div class="cursor" id="cur"><svg viewbox="0 0 18 26"><path d="M1 1 L1 21 L6 16 L10 25 L13 24 L9 15 L16 15 Z" fill="#fff" stroke="#000" stroke-width="1.5"></path></svg></div>
+<div class="status" id="status">Controlling PC 1 · move to the right edge →</div>
+</div>
+<span class="p-demo__hint">Move across the gap between the screens</span>
+</div>
       </div>
-      <span class="p-demo__hint">Move across the gap between the screens</span>
+      <div class="xv__stage" aria-hidden="true">
+        <div class="xv__stack" style="--ar: 16 / 9">
+<div class="xv__plate">
+<i class="s" style="--x:48.5%;--y:18%;--w:3%;--h:64%;border-radius:999px;box-shadow:0 0 18px var(--accent)"></i>
+<em style="--x:53%;--y:12%">liquid border</em>
+</div>
+<div class="xv__plate in">
+<i class="o" style="--x:6%;--y:20%;--w:40%;--h:60%"></i>
+<i class="o" style="--x:54%;--y:20%;--w:40%;--h:60%"></i>
+<i class="s d" style="--x:30%;--y:44%;--w:3%;--h:5.3%"></i>
+<i class="s d" style="--x:70%;--y:52%;--w:3%;--h:5.3%"></i>
+<em style="--x:8%;--y:84%">hooks · capture</em>
+<em style="--x:56%;--y:84%">replay</em>
+</div>
+<div class="xv__plate in">
+<i class="p" style="--x:8%;--y:46%;--w:84%;--h:8%"></i>
+<i class="s p" style="--x:14%;--y:47%;--w:10%;--h:6%"></i>
+<i class="a p" style="--x:38%;--y:47%;--w:16%;--h:6%"></i>
+<i class="p" style="--x:62%;--y:47%;--w:12%;--h:6%"></i>
+<em style="--x:8%;--y:34%">one tcp link · framed</em>
+</div>
+<div class="xv__plate in">
+<i class="g" style="--x:14%;--y:26%;--w:22%;--h:30%;border-radius:8px"></i>
+<i class="g" style="--x:62%;--y:40%;--w:22%;--h:30%;border-radius:8px"></i>
+<i class="o" style="--x:38%;--y:46%;--w:22%;--h:2%;border-radius:0"></i>
+<em style="--x:14%;--y:62%">clipboard</em>
+<em style="--x:62%;--y:76%">file drop</em>
+</div>
+<div class="xv__plate" style="--plate-bg: #0a1c27">
+<i class="k" style="--x:4%;--y:12%;--w:44%;--h:70%;border-radius:6px;background:#06121a"></i>
+<i class="k" style="--x:52%;--y:12%;--w:44%;--h:70%;border-radius:6px;background:#06121a"></i>
+<i class="t" style="--x:8%;--y:20%;--w:18%;--h:3%"></i>
+<i class="t" style="--x:56%;--y:20%;--w:14%;--h:3%"></i>
+<em style="--x:6%;--y:86%">pc 1</em>
+<em style="--x:54%;--y:86%">pc 2</em>
+</div>
+</div>
+      </div>
+      <div class="xv__panel">
+        <ol class="xv__slides">
+          <li><p class="eyebrow">Software KVM · C# · .NET 8 · WebView2</p><h1>MouseBridge</h1><p class="lead">Two PCs on one desk, one mouse and keyboard. Push the cursor off the edge of one screen and it appears on the other computer, bringing your keyboard, clipboard and even dragged files with it.</p></li>
+          <li><p class="eyebrow">What it is</p><h2>Two computers, one desk.</h2><p>MouseBridge is a single exe you run on both machines. One PC owns the mouse and keyboard. When the cursor crosses the shared edge, input is captured and streamed over the local network, so the other PC behaves as if they were plugged into it. Copy on one machine and paste on the other. Drag a file to the edge and it lands on the other PC after a short countdown.</p></li>
+          <li data-layer="0"><p class="eyebrow">Layer 1 of 5</p><h2><span class="xv__balloon" aria-hidden="true">1</span>Liquid border</h2><p>A click-through, per-pixel-alpha window draws a flowing glow on the shared edge, so you always know where the bridge is.</p></li>
+          <li data-layer="1"><p class="eyebrow">Layer 2 of 5</p><h2><span class="xv__balloon" aria-hidden="true">2</span>Input hooks</h2><p>Mouse and keyboard are captured with low-level Windows hooks and replayed on the other PC, fast enough that you forget it is happening.</p></li>
+          <li data-layer="2"><p class="eyebrow">Layer 3 of 5</p><h2><span class="xv__balloon" aria-hidden="true">3</span>Framed protocol</h2><p>One TCP link carries JSON control messages, JPEG preview frames and chunked file transfers, with version checks between builds.</p></li>
+          <li data-layer="3"><p class="eyebrow">Layer 4 of 5</p><h2><span class="xv__balloon" aria-hidden="true">4</span>Clipboard and file drop</h2><p>Copy on one machine, paste on the other. Drag a file to the edge and it lands on the other PC after a short countdown.</p></li>
+          <li data-layer="4"><p class="eyebrow">Layer 5 of 5</p><h2><span class="xv__balloon" aria-hidden="true">5</span>Two PCs, one exe</h2><p>The same single exe runs on both machines, and it serves itself over the LAN so the second PC installs in one click.</p></li>
+          <li><p class="eyebrow">The hard parts</p><h2>Making two PCs feel like one.</h2><ul class="xv__items"><li><b>Low-level input hooks</b><span>Mouse and keyboard events are captured at the Windows hook level and replayed on the other machine, fast enough that you forget it's happening.</span></li><li><b>A tiny framed protocol</b><span>One TCP link carries JSON control messages, JPEG preview frames and chunked file transfers, with version checks so mismatched builds warn each other.</span></li><li><b>The liquid border</b><span>A click-through, per-pixel-alpha window draws a flowing glow on the crossing edge, so you always know where the bridge is.</span></li><li><b>Effortless setup</b><span>The app serves its own exe over the LAN, so the second PC can download it in one click.</span></li></ul></li>
+          <li><p class="eyebrow">Built with</p><h2>The stack.</h2><div class="chips"><span class="chip">C#</span><span class="chip">.NET 8</span><span class="chip">WinForms</span><span class="chip">WebView2</span><span class="chip">TCP</span><span class="chip">Win32 hooks</span></div></li>
+        </ol>
+      </div>
+      <p class="xv__hint">Scroll to take it apart</p>
     </div>
-  </header>
-
-  <div class="p-body">
-    <section class="p-grid">
-      <div class="reveal"><p class="eyebrow">What it is</p><h2>Two computers, one desk.</h2></div>
-      <div class="reveal" data-delay="1">
-        <p class="lead">MouseBridge is a single exe you run on both machines. One PC owns the mouse and keyboard. When the cursor crosses the shared edge, input is captured and streamed over the local network, so the other PC behaves as if they were plugged into it. Copy on one machine and paste on the other. Drag a file to the edge and it lands on the other PC after a short countdown.</p>
-      </div>
-    </section>
-    <section class="p-grid">
-      <div class="reveal"><p class="eyebrow">The hard parts</p><h2>Making two PCs feel like one.</h2></div>
-      <ul class="p-list">
-        <li class="reveal"><b>Low-level input hooks</b><span>Mouse and keyboard events are captured at the Windows hook level and replayed on the other machine, fast enough that you forget it's happening.</span></li>
-        <li class="reveal" data-delay="1"><b>A tiny framed protocol</b><span>One TCP link carries JSON control messages, JPEG preview frames and chunked file transfers, with version checks so mismatched builds warn each other.</span></li>
-        <li class="reveal" data-delay="2"><b>The liquid border</b><span>A click-through, per-pixel-alpha window draws a flowing glow on the crossing edge, so you always know where the bridge is.</span></li>
-        <li class="reveal" data-delay="3"><b>Effortless setup</b><span>The app serves its own exe over the LAN, so the second PC can download it in one click.</span></li>
-      </ul>
-    </section>
-    <section class="p-grid">
-      <div class="reveal"><p class="eyebrow">Built with</p></div>
-      <div class="chips reveal" data-delay="1"><span class="chip">C#</span><span class="chip">.NET 8</span><span class="chip">WinForms</span><span class="chip">WebView2</span><span class="chip">TCP</span><span class="chip">Win32 hooks</span></div>
-    </section>
-    <a class="p-next reveal" href="tandem.html"><div><small>Next project</small><strong>Tandem</strong></div><span class="arrow">→</span></a>
-  </div>
+  </section>
+  <div class="wrap xv__after"><a class="p-next" href="tandem.html"><div><small>Next project</small><strong>Tandem</strong></div><span class="arrow">→</span></a></div>
 </main>
 
 <footer class="footer"><div class="wrap"><span>Szariity</span><a href="../#projects">Back to all projects</a></div></footer>
@@ -96,10 +126,10 @@
   let clipboard = null;
 
   function showAt(screen, fx, fy) {
-    const r = screen.getBoundingClientRect(), h = mb.getBoundingClientRect();
+    const r = screen.getBoundingClientRect(), h = mb.getBoundingClientRect(), k = mb.offsetWidth / h.width; // the demo may be scaled to fit
     cur.style.display = "block";
-    cur.style.left = r.left - h.left + fx * r.width + "px";
-    cur.style.top = r.top - h.top + fy * r.height + "px";
+    cur.style.left = (r.left - h.left + fx * r.width) * k + "px";
+    cur.style.top = (r.top - h.top + fy * r.height) * k + "px";
   }
   mb.addEventListener("pointermove", (e) => {
     const r1 = s1.getBoundingClientRect(), r2 = s2.getBoundingClientRect();
@@ -121,11 +151,11 @@
   mb.addEventListener("pointerleave", () => { cur.style.display = "none"; e1.classList.remove("on"); e2.classList.remove("on"); });
 
   document.getElementById("copy").addEventListener("click", () => {
-    const h = mb.getBoundingClientRect(), a = s1.getBoundingClientRect(), b = s2.getBoundingClientRect();
+    const h = mb.getBoundingClientRect(), a = s1.getBoundingClientRect(), b = s2.getBoundingClientRect(), k = mb.offsetWidth / h.width;
     const pill = document.createElement("div"); pill.className = "clip"; pill.textContent = "📋 meeting-notes.txt";
-    pill.style.left = a.left - h.left + a.width * 0.3 + "px"; pill.style.top = a.top - h.top + a.height * 0.5 + "px";
+    pill.style.left = (a.left - h.left + a.width * 0.3) * k + "px"; pill.style.top = (a.top - h.top + a.height * 0.5) * k + "px";
     mb.appendChild(pill);
-    requestAnimationFrame(() => requestAnimationFrame(() => { pill.style.left = b.left - h.left + b.width * 0.4 + "px"; pill.style.top = b.top - h.top + b.height * 0.5 + "px"; }));
+    requestAnimationFrame(() => requestAnimationFrame(() => { pill.style.left = (b.left - h.left + b.width * 0.4) * k + "px"; pill.style.top = (b.top - h.top + b.height * 0.5) * k + "px"; }));
     setTimeout(() => { pill.style.opacity = 0; setTimeout(() => pill.remove(), 400); }, 1500);
     clipboard = true; status.textContent = "Clipboard synced to PC 2 ✓";
   });

@@ -1,7 +1,7 @@
 /* ===== "Built live" intro: agent cursors that build the home page (see assets/js/build.js) ===== */
 
 /* Until the script has picked its targets, keep the content out of sight so nothing flashes. */
-html.bld:not(.bld-ready) :is(.nav, .hero__inner, .about .wrap, .projects .wrap, .contact .wrap) { opacity: 0; }
+html.bld:not(.bld-ready) :is(.nav, .hero__inner, .about .wrap, .projects .wrap, .contact .wrap, .toolbox .wrap) { opacity: 0; }
 
 /* Opacity only, so the text is still in the page for screen readers and search engines. */
 .bld-wait { opacity: 0 !important; }

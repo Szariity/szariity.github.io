@@ -47,49 +47,85 @@
   <div class="nav__links"><a href="../#projects">← All projects</a></div>
 </nav>
 
-<main class="wrap">
-  <header class="p-hero">
-    <p class="eyebrow reveal">iOS & iPadOS app · SwiftUI</p>
-    <h1 class="p-hero__title reveal" data-delay="1">Declare</h1>
-    <p class="lead p-hero__tag reveal" data-delay="2">A Bible study app built around sermon series. It has a full reader where scripture references link to each other, notes on any verse, and a “Plain Talk” mode that explains each chapter in everyday language.</p>
-
-    <div class="p-demo reveal" data-delay="3" style="view-transition-name: art-declare; border-color: rgba(233,196,106,0.2)">
-      <div class="dc">
-        <aside class="dc__side" id="side">
-          <small>Reader</small>
-          <button data-ch="john" aria-pressed="true">John 1</button>
-          <button data-ch="psalm">Psalm 119</button>
-          <small>Series</small>
-          <button disabled style="opacity:.6; cursor:default">Foundations · 1 of 10</button>
-          <button disabled style="opacity:.6; cursor:default">Prayer · 4 of 10</button>
-        </aside>
-        <section class="dc__main">
-          <div class="dc__head"><h3 id="title">John 1</h3>
-            <div class="toggle"><button id="kjv" aria-pressed="true">KJV</button><button id="plainBtn" aria-pressed="false">Plain Talk</button></div></div>
-          <div id="body"></div>
-          <div class="marked" id="marked"></div>
-        </section>
+<main class="app">
+  <section class="xv" aria-label="Declare">
+    <div class="xv__pin">
+      <div class="xv__live">
+        <div class="p-demo" style="view-transition-name: art-declare; border-color: rgba(233,196,106,0.2)">
+<div class="dc">
+<aside class="dc__side" id="side">
+<small>Reader</small>
+<button aria-pressed="true" data-ch="john">John 1</button>
+<button data-ch="psalm">Psalm 119</button>
+<small>Series</small>
+<button disabled="" style="opacity:.6; cursor:default">Foundations · 1 of 10</button>
+<button disabled="" style="opacity:.6; cursor:default">Prayer · 4 of 10</button>
+</aside>
+<section class="dc__main">
+<div class="dc__head"><h3 id="title">John 1</h3>
+<div class="toggle"><button aria-pressed="true" id="kjv">KJV</button><button aria-pressed="false" id="plainBtn">Plain Talk</button></div></div>
+<div id="body"></div>
+<div class="marked" id="marked"></div>
+</section>
+</div>
+<span class="p-demo__hint">Tap verses to mark them · switch to Plain Talk</span>
+</div>
       </div>
-      <span class="p-demo__hint">Tap verses to mark them · switch to Plain Talk</span>
+      <div class="xv__stage" aria-hidden="true">
+        <div class="xv__stack" style="--ar: 4 / 3">
+<div class="xv__plate">
+<i class="g" style="--x:58%;--y:18%;--w:36%;--h:40%;border-radius:10px"></i>
+<i class="t" style="--x:62%;--y:26%;--w:26%;--h:2.4%"></i>
+<i class="t" style="--x:62%;--y:32%;--w:22%;--h:2.4%"></i>
+<i class="t" style="--x:62%;--y:38%;--w:28%;--h:2.4%"></i>
+<em style="--x:58%;--y:10%">plain talk</em>
+</div>
+<div class="xv__plate">
+<i class="s" style="--x:30%;--y:28%;--w:22%;--h:4%;opacity:.55;border-radius:2px"></i>
+<i class="g" style="--x:30%;--y:62%;--w:24%;--h:16%;border-radius:8px"></i>
+<em style="--x:30%;--y:82%">notes · marked verses</em>
+</div>
+<div class="xv__plate in">
+<i class="t" style="--x:28%;--y:20%;--w:26%;--h:2.4%"></i>
+<i class="t" style="--x:28%;--y:28%;--w:24%;--h:2.4%"></i>
+<i class="t" style="--x:28%;--y:36%;--w:26%;--h:2.4%"></i>
+<i class="o" style="--x:40%;--y:27%;--w:30%;--h:0.5%;border-radius:0;transform:rotate(-12deg)"></i>
+<em style="--x:28%;--y:44%">linked references</em>
+</div>
+<div class="xv__plate in">
+<i class="o" style="--x:6%;--y:14%;--w:18%;--h:12%"></i>
+<i class="o" style="--x:6%;--y:30%;--w:18%;--h:12%"></i>
+<i class="o" style="--x:6%;--y:46%;--w:18%;--h:12%"></i>
+<i class="o" style="--x:6%;--y:62%;--w:18%;--h:12%"></i>
+<em style="--x:6%;--y:80%">10 series × 10 lessons</em>
+</div>
+<div class="xv__plate" style="--plate-bg: #17130b">
+<i style="--x:3%;--y:4%;--w:22%;--h:92%;background:rgba(255,255,255,.05);border:0;border-radius:8px"></i>
+<i class="t" style="--x:28%;--y:12%;--w:30%;--h:4%"></i>
+<i class="t" style="--x:28%;--y:22%;--w:54%;--h:2.4%"></i>
+<i class="t" style="--x:28%;--y:28%;--w:50%;--h:2.4%"></i>
+<i class="t" style="--x:28%;--y:34%;--w:56%;--h:2.4%"></i>
+<i class="t" style="--x:28%;--y:40%;--w:42%;--h:2.4%"></i>
+<i class="t" style="--x:28%;--y:46%;--w:52%;--h:2.4%"></i>
+</div>
+</div>
+      </div>
+      <div class="xv__panel">
+        <ol class="xv__slides">
+          <li><p class="eyebrow">iOS & iPadOS app · SwiftUI</p><h1>Declare</h1><p class="lead">A Bible study app built around sermon series. It has a full reader where scripture references link to each other, notes on any verse, and a “Plain Talk” mode that explains each chapter in everyday language.</p></li>
+          <li data-layer="0"><p class="eyebrow">Layer 1 of 5</p><h2><span class="xv__balloon" aria-hidden="true">1</span>Plain Talk</h2><p>A mode that explains each chapter in everyday language.</p></li>
+          <li data-layer="1"><p class="eyebrow">Layer 2 of 5</p><h2><span class="xv__balloon" aria-hidden="true">2</span>Notes and marks</h2><p>Notes on verses, sermon sections and your own responses, with every highlight reviewable in one place.</p></li>
+          <li data-layer="2"><p class="eyebrow">Layer 3 of 5</p><h2><span class="xv__balloon" aria-hidden="true">3</span>Linked reader</h2><p>Scripture references link to each other, and every verse links back to the sermons that use it.</p></li>
+          <li data-layer="3"><p class="eyebrow">Layer 4 of 5</p><h2><span class="xv__balloon" aria-hidden="true">4</span>Sermon series</h2><p>Ten series of ten lessons, searchable by tag, title or summary. New lesson packs import as JSON.</p></li>
+          <li data-layer="4"><p class="eyebrow">Layer 5 of 5</p><h2><span class="xv__balloon" aria-hidden="true">5</span>One shell, two screens</h2><p>A sidebar layout on iPad and a tab bar on iPhone, on the same Calm Glass design system as Tandem.</p></li>
+          <li><p class="eyebrow">What's inside</p><h2>Study, not just reading.</h2><ul class="xv__items"><li><b>Sermon series</b><span>Ten series of ten lessons each. Every lesson links to the passages it covers, and every verse links back to the sermons that use it.</span></li><li><b>Notes and marked verses</b><span>Write notes on verses, sermon sections and your own responses, then review every highlight in one place.</span></li><li><b>Search and lesson packs</b><span>Search sermons by tag, title or summary and verses by text. New lesson packs can be imported as JSON.</span></li><li><b>Made for both screens</b><span>A sidebar layout on iPad and a tab bar on iPhone, using the same Calm Glass design system as Tandem.</span></li></ul></li>
+          <li><p class="eyebrow">Built with</p><h2>The stack.</h2><div class="chips"><span class="chip">Swift</span><span class="chip">SwiftUI</span><span class="chip">XcodeGen</span><span class="chip">GitHub Actions</span><span class="chip">Calm Glass</span></div></li>
+        </ol>
+      </div>
+      <p class="xv__hint">Scroll to take it apart</p>
     </div>
-  </header>
-
-  <div class="p-body">
-    <section class="p-grid">
-      <div class="reveal"><p class="eyebrow">What's inside</p><h2>Study, not just reading.</h2></div>
-      <ul class="p-list">
-        <li class="reveal"><b>Sermon series</b><span>Ten series of ten lessons each. Every lesson links to the passages it covers, and every verse links back to the sermons that use it.</span></li>
-        <li class="reveal" data-delay="1"><b>Notes and marked verses</b><span>Write notes on verses, sermon sections and your own responses, then review every highlight in one place.</span></li>
-        <li class="reveal" data-delay="2"><b>Search and lesson packs</b><span>Search sermons by tag, title or summary and verses by text. New lesson packs can be imported as JSON.</span></li>
-        <li class="reveal" data-delay="3"><b>Made for both screens</b><span>A sidebar layout on iPad and a tab bar on iPhone, using the same Calm Glass design system as Tandem.</span></li>
-      </ul>
-    </section>
-    <section class="p-grid">
-      <div class="reveal"><p class="eyebrow">Built with</p></div>
-      <div class="chips reveal" data-delay="1"><span class="chip">Swift</span><span class="chip">SwiftUI</span><span class="chip">XcodeGen</span><span class="chip">GitHub Actions</span><span class="chip">Calm Glass</span></div>
-    </section>
-    <a class="p-next reveal" href="incident-copilot.html"><div><small>Up next · Work</small><strong>Incident Copilot</strong></div><span class="arrow">→</span></a>
-  </div>
+  </section>
+  <div class="wrap xv__after"><a class="p-next" href="incident-copilot.html"><div><small>Up next · Work</small><strong>Incident Copilot</strong></div><span class="arrow">→</span></a></div>
 </main>
 
 <footer class="footer"><div class="wrap"><span>Szariity</span><a href="../#projects">Back to all projects</a></div></footer>

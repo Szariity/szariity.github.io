@@ -5,8 +5,9 @@
 //   2. Claim: free agents claim pieces (the blueprint takes on their colour).
 //   3. Build: they drag out boxes, type headlines and sweep in paragraphs.
 //   4. Hand off: when a card's frame is done, another agent types its title.
-// Anything that scrolls fully out of view is taken down again and rebuilt when it comes back,
-// whichever way you scroll. It's tuned to stay calm: at most a few agents start at once.
+// Anything that scrolls fully out of view is taken down and rebuilt when it comes back, whichever
+// way you scroll. Scrolling faster than normal steps the agents' pace up in 10% tiers.
+// It's tuned to stay calm: at most a few agents start at once.
 //
 // Everything is already in the HTML (so search engines and screen readers get the full page).
 // This only hides pieces with opacity until a cursor "builds" them. It is switched on by the
@@ -24,7 +25,7 @@ export function built(el) { const t = el && current.get(el); return (t && t.prom
 if (enabled) start();
 
 function start() {
-  const SECTIONS = [".nav", ".hero", ".about", ".projects", ".contact"];
+  const SECTIONS = [".nav", ".hero", ".about", ".projects", ".contact", ".toolbox"];
   const RULES = [
     [".eyebrow", "type"],
     ["h1, h2", "type"],
@@ -41,8 +42,8 @@ function start() {
   const AGENTS = [
     ["glass", "#8fb4ff"], ["wallmap", "#7fd6c2"], ["delve", "#b8a9f5"],
     ["chatdeck", "#e3c48a"], ["mousebridge", "#a9b6c8"], ["tandem", "#e6a5b5"],
-    ["discord", "#7b86ff"], ["declare", "#e9c46a"], ["copilot", "#3b82f6"],
-    ["packager", "#4ade80"], ["intune", "#60a5fa"], ["atlas", "#ffcc00"],
+    ["discord", "#a3a9f0"], ["declare", "#d9c48f"], ["copilot", "#8fb0e8"],
+    ["packager", "#8fd0aa"], ["intune", "#95bde6"], ["atlas", "#dccb8a"],
   ];
   const small = innerWidth < 700;
 
@@ -144,7 +145,23 @@ function start() {
 
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   // When lots of work piles up (fast scrolling), everyone speeds up so reading is never held back.
-  const speed = () => Math.min(2.5, 1 + Math.max(0, queue.length - 4) * 0.12);
+  // TEMPO scales every agent's pace at once (flights, drags, typing, pauses); relative differences stay.
+  const TEMPO = 1.25;
+  // Scroll speed drives the pace too: scroll faster and they build faster, never slower than TEMPO.
+  let scrollV = 0, scrollLastY = scrollY, scrollLastT = performance.now();
+  addEventListener("scroll", () => {
+    const now = performance.now(), v = Math.abs(scrollY - scrollLastY) / Math.max(8, now - scrollLastT); // px per ms
+    scrollV = scrollV * 0.5 + v * 0.5; scrollLastY = scrollY; scrollLastT = now;
+  }, { passive: true });
+  const scrollBoost = () => {
+    const idle = performance.now() - scrollLastT;
+    const v = idle > 250 ? scrollV * Math.max(0, 1 - (idle - 250) / 600) : scrollV; // eases back after you stop
+    // Tiers: normal scrolling (up to ~1.2 px/ms) keeps the base pace. Past that, every extra
+    // 0.4 px/ms adds another 10%: 110%, 120%, 130%... up to 250%. Never instant.
+    const tiers = Math.max(0, Math.floor((v - 1.2) / 0.4) + 1);
+    return v <= 1.2 ? 1 : Math.min(2.5, 1 + tiers * 0.1);
+  };
+  const speed = () => TEMPO * Math.max(scrollBoost(), Math.min(2.5, 1 + Math.max(0, queue.length - 4) * 0.12));
   // mode: "fly" to a piece, "drag" while drawing or sweeping, "exit" off screen.
   function moveTo(a, x, y, mode = "fly") {
     const d = Math.hypot(x - a.x, y - a.y);
@@ -289,7 +306,7 @@ function start() {
         const ch = chars[i].textContent, gap = chars[i + 1] && chars[i + 1].previousSibling?.nodeType === 3;
         await sleep(per * (0.55 + Math.random() * 0.9) + (gap ? per * 1.2 : 0) + (/[.,!?:]/.test(ch) ? per * 3 : 0));
       }
-      if (alive()) await sleep(160);
+      if (alive()) await sleep(160 / TEMPO);
       carets.delete(caret); caret.el.remove();
       if (alive()) finish(t);
     },
@@ -377,14 +394,14 @@ function start() {
       if (t.done || t.gen !== gen) continue; // already built, or torn down since it was queued
       claim(t, a);
       if (!a.on) {
-        await sleep((spawned++ < agents.length ? a.i * 100 : 120) / t.rate); // ease agents in one by one
+        await sleep((spawned++ < agents.length ? a.i * 100 : 120) / (t.rate * TEMPO)); // ease agents in one by one
         if (t.gen !== gen || t.done) continue;
         spawnNear(a, page(t.el.getBoundingClientRect()));
       }
       const alive = () => !skipAll && !t.done && t.gen === gen;
       a.job = t; a.rate = t.rate;
       try { await JOBS[t.kind](a, t, alive); } finally { a.job = null; a.rate = 1; }
-      if (sfx.on && t.done) sfx.note(a.i + 2, { dur: 0.08, vol: 0.025 });
+      if (sfx.on && t.done) sfx.tick({ vol: 0.025, freq: 3800 + a.i * 300 });
     }
     a.busy = false;
     a.leaveT = setTimeout(() => leave(a), 200);
@@ -399,22 +416,14 @@ function start() {
   }
 
   // Build a piece once enough of it is on screen. Take it down again once it's fully off screen,
-  // so scrolling back (up or down) gets it rebuilt.
-  // Scrolling fast means you're looking for something: show pieces straight away instead.
-  let lastY = scrollY, lastT = performance.now(), flick = 0;
-  addEventListener("scroll", () => {
-    const now = performance.now(), v = Math.abs(scrollY - lastY) / Math.max(1, now - lastT);
-    flick = flick * 0.6 + v * 0.4; lastY = scrollY; lastT = now;
-  }, { passive: true });
-  const fast = () => performance.now() - lastT < 150 && flick > 2.5;
+  // so scrolling back (up or down) gets it rebuilt by the agents. Nothing is ever pre-built.
   const buildIO = new IntersectionObserver((entries) => {
     if (skipAll) return;
     const batch = [];
     for (const e of entries) {
       const t = byEl.get(e.target);
       if (!e.isIntersecting || !t || t.done || t.queued) continue;
-      if (fast()) { t.queued = true; t.kids.forEach((k) => finish(k)); finish(t); }
-      else batch.push(t);
+      batch.push(t);
     }
     enqueue(batch);
   }, { rootMargin: "0px 0px -12% 0px", threshold: 0.2 });
