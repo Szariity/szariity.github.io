@@ -37,7 +37,9 @@ async function run(parts) {
   cur.className = "arr-agent";
   cur.innerHTML = `<svg viewBox="0 0 16 20" width="16" height="20"><path d="M1.2 1.2v15.6l4.1-3.7 2.7 6 2.6-1.1-2.7-5.9h5.4z"/></svg>`;
   layer.append(cur);
+  const TEMPO = 1.25; // same pace boost as the home page swarm
   const at = (x, y, ms) => {
+    ms /= TEMPO;
     cur.style.transition = `transform ${ms}ms cubic-bezier(.65,0,.35,1)`;
     cur.style.transform = `translate3d(${x}px, ${y}px, 0)`;
     return sleep(ms);

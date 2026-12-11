@@ -58,6 +58,62 @@
     </div>
   </header>
 
+  <section class="xv" aria-labelledby="xv-title">
+    <div class="xv__pin">
+      <div class="xv__head">
+        <div><p class="eyebrow">Exploded view</p><h2 id="xv-title">Take the answer apart.</h2></div>
+        <p class="xv__hint">Scroll to separate the layers</p>
+      </div>
+      <div class="xv__stage" aria-hidden="true">
+        <div class="xv__stack" style="--ar: 16 / 10">
+          <div class="xv__plate">
+            <i style="--x:6%;--y:12%;--w:42%;--h:70%;background:rgba(255,255,255,.04);border:0"></i>
+            <i style="--x:52%;--y:12%;--w:42%;--h:70%;background:rgba(255,255,255,.04);border:0"></i>
+            <i class="t" style="--x:9%;--y:20%;--w:30%;--h:2.4%"></i>
+            <i class="t" style="--x:9%;--y:28%;--w:26%;--h:2.4%"></i>
+            <i class="t" style="--x:55%;--y:20%;--w:30%;--h:2.4%"></i>
+            <i class="s" style="--x:55%;--y:28%;--w:34%;--h:3.4%;background:#f87171;border:0;opacity:.7"></i>
+            <i class="s" style="--x:55%;--y:36%;--w:30%;--h:3.4%;background:#f87171;border:0;opacity:.7"></i>
+            <em style="--x:52%;--y:86%">differences jump out</em>
+          </div>
+          <div class="xv__plate in">
+            <i class="t" style="--x:10%;--y:24%;--w:20%;--h:2.4%"></i>
+            <i class="s p" style="--x:34%;--y:23%;--w:10%;--h:4%"></i>
+            <i class="t" style="--x:10%;--y:34%;--w:24%;--h:2.4%"></i>
+            <i class="p" style="--x:34%;--y:33%;--w:10%;--h:4%;background:#f87171;border:0"></i>
+            <i class="t" style="--x:10%;--y:44%;--w:18%;--h:2.4%"></i>
+            <i class="p" style="--x:34%;--y:43%;--w:10%;--h:4%;opacity:.4"></i>
+            <em style="--x:10%;--y:60%">included · excluded · not targeted</em>
+          </div>
+          <div class="xv__plate in">
+            <i class="d" style="--x:44%;--y:12%;--w:12%;--h:19%"></i>
+            <i class="d" style="--x:24%;--y:46%;--w:10%;--h:16%"></i>
+            <i class="d" style="--x:44%;--y:46%;--w:10%;--h:16%"></i>
+            <i class="d" style="--x:64%;--y:46%;--w:10%;--h:16%"></i>
+            <i class="d" style="--x:54%;--y:74%;--w:8%;--h:13%"></i>
+            <em style="--x:8%;--y:86%">nested groups, resolved</em>
+          </div>
+          <div class="xv__plate in">
+            <i class="o" style="--x:12%;--y:20%;--w:22%;--h:30%"></i>
+            <i class="o" style="--x:39%;--y:20%;--w:22%;--h:30%"></i>
+            <i class="o" style="--x:66%;--y:20%;--w:22%;--h:30%"></i>
+            <em style="--x:12%;--y:56%">app control · applocker · versioned</em>
+          </div>
+          <div class="xv__plate" style="--plate-bg: #0a1426">
+            <em style="--x:4%;--y:4%">user a (works) vs user b (broken)</em>
+          </div>
+        </div>
+      </div>
+      <ol class="xv__notes">
+        <li><b>The diff</b><span>Users from “works perfectly” to “most broken”, side by side. The policies that only appear on the broken side stand out.</span></li>
+        <li><b>Assignment check</b><span>Every Intune policy assignment is checked against the user and marked included, excluded or not targeted.</span></li>
+        <li><b>Group resolver</b><span>Every group the user is in, nested ones included, is resolved before anything is compared.</span></li>
+        <li><b>Policy as code</b><span>App Control and AppLocker policies live as versioned files with docs and deployment scripts, so changes are reviewable.</span></li>
+        <li><b>The question</b><span>“It works on my machine but not on theirs.” The answer is usually buried in nested groups and assignments.</span></li>
+      </ol>
+    </div>
+  </section>
+
   <div class="p-body">
     <section class="p-grid">
       <div class="reveal"><p class="eyebrow">What it does</p><h2>From guesswork to a diff.</h2></div>

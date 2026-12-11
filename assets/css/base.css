@@ -9,13 +9,14 @@
 :root {
   /* Graphite neutrals with one calm signal blue (and a quiet mint for rare second accents).
      Project pages override these with their own theme. */
-  --bg: #0a0b0e;
-  --bg-2: #111318;
-  --text: #e9ebef;
-  --muted: #8b919c;
-  --line: rgba(255, 255, 255, 0.07);
-  --accent: #8fb4ff;
-  --accent-2: #7fd6c2;
+  --bg: #08090c;
+  --bg-2: #0f1116;
+  --text: #e7e9ee;
+  --muted: #8a909c;
+  --line: rgba(214, 224, 255, 0.075);
+  --accent: #9ab8ff;
+  --accent-2: #86d9c6;
+  --signal: #e8c27a; /* rare warm highlight: active states, "selected" parts */
   --radius: 18px;
   --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --display: "Space Grotesk", var(--font);
@@ -169,3 +170,122 @@ p { margin: 0; }
 .sound-toggle.is-on .sound-toggle__bars i:nth-child(4) { animation-delay: -.15s; }
 @keyframes eq { 0%, 100% { height: 3px; } 50% { height: 12px; } }
 @media (max-width: 560px) { .sound-toggle__label { display: none; } }
+
+/* ---------- Exploded view (project pages, assets/js/explode.js) ----------
+   A pinned scroll section. At first it is just the app, assembled and flat. Scroll and it tilts
+   back and comes apart into its layers like a mechanical drawing; each layer then gets a numbered
+   balloon and its note, one at a time. Plates are listed top layer first; the last is the base. */
+.xv { --n: 5; position: relative; height: calc(100vh + var(--n) * 62vh + 40vh); }
+.xv__pin {
+  position: sticky; top: 0; height: 100vh; height: 100svh;
+  display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr);
+  gap: 8px 48px; padding: 96px 0 32px;
+}
+.xv__head { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; }
+.xv__head h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); margin-top: 8px; }
+.xv__hint { font: 500 0.75rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); transition: opacity .4s; }
+.xv__hint::after { content: " ↓"; display: inline-block; animation: xvNudge 1.6s ease-in-out infinite; }
+@keyframes xvNudge { 50% { transform: translateY(4px); } }
+.xv.is-open .xv__hint { opacity: 0; }
+
+.xv__stage { position: relative; display: grid; place-items: center; perspective: 2200px; min-height: 0; }
+/* A drafting grid that only shows up once the thing comes apart. */
+.xv__stage::before {
+  content: ""; position: absolute; inset: -20px; pointer-events: none; opacity: calc(var(--t, 0) * .9);
+  background-image: linear-gradient(color-mix(in srgb, var(--accent) 7%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--accent) 7%, transparent) 1px, transparent 1px);
+  background-size: 32px 32px; background-position: center;
+  mask-image: radial-gradient(closest-side, #000 40%, transparent);
+}
+.xv__stack { position: relative; width: min(100%, var(--sw, 600px)); aspect-ratio: var(--ar, 16 / 10); transform-style: preserve-3d; will-change: transform; }
+.xv__plate { position: absolute; inset: 0; border-radius: var(--pr, 12px); transform-style: preserve-3d; transition: opacity .35s; will-change: transform; }
+/* Each sheet's outline and tint appear only as the stack separates. */
+.xv__plate::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  border: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent);
+  background: color-mix(in srgb, var(--accent) 5%, transparent);
+  opacity: var(--t, 0); transition: border-color .3s, background .3s;
+}
+/* Inner layers (plumbing you can't see in the finished app) and labels only show once apart. */
+.xv__plate.in > *:not(.xv__anchor), .xv__plate > em { filter: opacity(var(--t, 0)); }
+.xv__plate.is-base { background: var(--plate-bg, var(--bg-2)); box-shadow: 0 0 0 1px var(--line), 0 40px 80px -40px rgba(0,0,0,.8); overflow: hidden; }
+.xv__plate.is-base::before { border-style: solid; }
+.xv__plate.is-on::before { border-style: solid; border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent); }
+.xv__plate.is-dim { opacity: .28; }
+.xv__plate.is-base.is-dim { opacity: .55; }
+
+/* Drawing vocabulary for a plate: absolutely placed pieces, sized in % of the plate. */
+.xv__plate > i, .xv__plate > em {
+  position: absolute; left: var(--x, 0); top: var(--y, 0); width: var(--w, 20%); height: var(--h, 10%);
+  border-radius: 6px; background: color-mix(in srgb, var(--accent) 20%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.xv__plate > .g { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.28); box-shadow: inset 0 1px 0 rgba(255,255,255,.3); }
+.xv__plate > .p { border-radius: 999px; }
+.xv__plate > .d { border-radius: 50%; }
+.xv__plate > .s { background: var(--accent); border-color: transparent; }
+.xv__plate > .k { background: #000; border-color: rgba(255,255,255,.1); }
+.xv__plate > .o { background: transparent; border-style: dashed; }
+.xv__plate > .t { background: rgba(255,255,255,.22); border: 0; border-radius: 2px; height: var(--h, 3%); }
+.xv__plate > .a { background: var(--accent-2, var(--accent)); border-color: transparent; }
+.xv__plate > .grid { background-image: linear-gradient(color-mix(in srgb, var(--accent) 35%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--accent) 35%, transparent) 1px, transparent 1px); background-size: 12.5% 12.5%; background-color: transparent; }
+.xv__plate > em {
+  width: auto; height: auto; background: none; border: 0; padding: 0;
+  font: 600 clamp(0.42rem, 0.9vw, 0.62rem) var(--mono); font-style: normal; letter-spacing: .12em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--accent) 80%, #fff); white-space: nowrap;
+}
+
+/* Numbered balloons on leader lines, like a parts callout. Drawn flat in an overlay; JS
+   places each one at its plate's anchor and runs the line out to a column on the right. */
+.xv__plate > .xv__anchor { position: absolute; left: 100%; top: var(--ty, 50%); width: 0; height: 0; border: 0; background: none; }
+.xv__callouts { position: absolute; inset: 0; pointer-events: none; }
+.xv__tag {
+  position: absolute; left: 0; top: 0; height: 0; opacity: 0;
+  border-top: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent); transition: border-color .3s;
+}
+.xv__tag::before { content: ""; position: absolute; left: -3px; top: -4px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.xv__tag b {
+  position: absolute; right: -12px; top: -13px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+  font: 600 0.72rem var(--mono); color: var(--accent); background: var(--bg); border: 1px solid var(--accent); transition: background .3s, color .3s;
+}
+.xv__tag.is-on { border-top-color: var(--accent); }
+.xv__tag.is-on b { background: var(--accent); color: var(--bg); }
+.xv__tag.is-dim b, .xv__tag.is-dim::before { opacity: .45; }
+
+/* Notes: one per layer, revealed as you reach it. Click one to jump to that layer. */
+.xv__notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; align-content: center; counter-reset: xv; min-height: 0; }
+.xv__notes li {
+  counter-increment: xv; display: grid; grid-template-columns: 28px 1fr; gap: 2px 14px; padding: 12px 14px; border-radius: 12px;
+  border: 1px solid transparent; cursor: pointer; opacity: 0; transform: translateY(10px);
+  transition: opacity .4s, transform .4s cubic-bezier(.2,.7,.2,1), border-color .3s, background .3s;
+}
+.xv__notes li::before {
+  content: counter(xv); grid-row: span 2; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+  font: 600 0.72rem var(--mono); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent);
+}
+.xv__notes b { font-family: var(--display); font-size: 1.08rem; letter-spacing: -0.01em; }
+.xv__notes span { color: var(--muted); font-size: 0.92rem; line-height: 1.5; max-height: 0; overflow: hidden; transition: max-height .45s; }
+.xv__notes li.is-seen { opacity: .5; transform: none; }
+.xv__notes li.is-seen:hover, .xv__notes li.is-seen.is-peek { opacity: .85; }
+.xv__notes li.is-on { opacity: 1; border-color: color-mix(in srgb, var(--accent) 30%, transparent); background: color-mix(in srgb, var(--accent) 6%, transparent); }
+.xv__notes li.is-on::before { background: var(--accent); color: var(--bg); border-color: transparent; }
+.xv__notes li.is-on span, .xv.is-done .xv__notes span { max-height: 8em; }
+.xv.is-done .xv__notes li { opacity: 1; }
+.xv__notes li:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@media (max-width: 800px) {
+  .xv { height: calc(100vh + var(--n) * 55vh + 30vh); }
+  .xv__pin { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr) auto; padding: 78px 0 20px; gap: 6px; }
+  .xv__stack { width: min(88%, var(--sw-sm, 340px)); }
+  .xv__notes { align-content: end; min-height: 9.5em; }
+  .xv__notes li { display: none; }
+  .xv__notes li.is-on { display: grid; }
+  .xv__notes li.is-on span { max-height: 8em; }
+  .xv.is-done .xv__notes li { display: none; }
+  .xv.is-done .xv__notes li:last-child { display: grid; }
+}
+/* Reduced motion: no pinning. The drawing is shown already apart, with every note open. */
+.xv.xv--static { height: auto; }
+.xv.xv--static .xv__pin { position: relative; height: auto; min-height: 0; padding: 40px 0; }
+.xv.xv--static .xv__stage { min-height: 380px; }
+.xv.xv--static .xv__notes li { display: grid; opacity: 1; transform: none; cursor: default; }
+.xv.xv--static .xv__notes span { max-height: none; }

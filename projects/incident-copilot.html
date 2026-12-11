@@ -83,6 +83,56 @@
     </div>
   </header>
 
+  <section class="xv" aria-labelledby="xv-title">
+    <div class="xv__pin">
+      <div class="xv__head">
+        <div><p class="eyebrow">Exploded view</p><h2 id="xv-title">Take the agent apart.</h2></div>
+        <p class="xv__hint">Scroll to separate the layers</p>
+      </div>
+      <div class="xv__stage" aria-hidden="true">
+        <div class="xv__stack" style="--ar: 16 / 10">
+          <div class="xv__plate">
+            <i class="g" style="--x:8%;--y:14%;--w:50%;--h:12%;border-radius:12px"></i>
+            <i class="s" style="--x:42%;--y:32%;--w:50%;--h:12%;border-radius:12px;opacity:.8"></i>
+            <i class="g" style="--x:8%;--y:50%;--w:44%;--h:12%;border-radius:12px"></i>
+            <i class="g p" style="--x:8%;--y:82%;--w:84%;--h:9%"></i>
+          </div>
+          <div class="xv__plate in">
+            <i class="o" style="--x:30%;--y:18%;--w:40%;--h:50%"></i>
+            <i class="t" style="--x:34%;--y:26%;--w:24%;--h:2.4%"></i>
+            <i class="t" style="--x:34%;--y:34%;--w:30%;--h:2.4%"></i>
+            <i class="t" style="--x:34%;--y:42%;--w:20%;--h:2.4%"></i>
+            <i class="t" style="--x:34%;--y:50%;--w:28%;--h:2.4%"></i>
+            <em style="--x:30%;--y:72%">free text → strict json</em>
+          </div>
+          <div class="xv__plate in">
+            <i class="d" style="--x:44%;--y:26%;--w:12%;--h:19%"></i>
+            <i class="s d" style="--x:47.5%;--y:31.5%;--w:5%;--h:8%"></i>
+            <em style="--x:36%;--y:52%">m365 service health</em>
+          </div>
+          <div class="xv__plate in">
+            <i class="o" style="--x:14%;--y:20%;--w:22%;--h:30%"></i>
+            <i class="o" style="--x:39%;--y:20%;--w:22%;--h:30%"></i>
+            <i class="s" style="--x:64%;--y:20%;--w:22%;--h:30%;opacity:.35"></i>
+            <em style="--x:14%;--y:56%">approved articles only</em>
+            <em style="--x:64%;--y:56%">draft → approval</em>
+          </div>
+          <div class="xv__plate" style="--plate-bg: #0b1222">
+            <i style="--x:0%;--y:0%;--w:100%;--h:8%;background:rgba(255,255,255,.04);border:0;border-radius:0"></i>
+            <em style="--x:3%;--y:2%">service desk chat</em>
+          </div>
+        </div>
+      </div>
+      <ol class="xv__notes">
+        <li><b>The conversation</b><span>One diagnostic question at a time, and the user can ask for a person whenever they like.</span></li>
+        <li><b>Structured understanding</b><span>A generative step turns a free-text complaint into strict JSON: system, symptoms, error code, impact and what was already tried.</span></li>
+        <li><b>Outage check</b><span>Before troubleshooting, it checks Microsoft 365 service health so nobody fixes an outage by hand.</span></li>
+        <li><b>Approved knowledge</b><span>It only answers from knowledge base articles marked Approved. New articles written from solved cases go through an approval flow first.</span></li>
+        <li><b>Escalation</b><span>When it hands over, the ticket arrives with everything already filled in.</span></li>
+      </ol>
+    </div>
+  </section>
+
   <div class="p-body">
     <section class="p-grid">
       <div class="reveal"><p class="eyebrow">The idea</p><h2>Every solved ticket should make the next one faster.</h2></div>

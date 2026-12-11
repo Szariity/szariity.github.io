@@ -68,6 +68,67 @@
     </div>
   </header>
 
+  <section class="xv" aria-labelledby="xv-title">
+    <div class="xv__pin">
+      <div class="xv__head">
+        <div><p class="eyebrow">Exploded view</p><h2 id="xv-title">Take the server apart.</h2></div>
+        <p class="xv__hint">Scroll to separate the layers</p>
+      </div>
+      <div class="xv__stage" aria-hidden="true">
+        <div class="xv__stack" style="--ar: 16 / 10">
+          <div class="xv__plate">
+            <i style="--x:4%;--y:6%;--w:20%;--h:88%;background:#2b2d31;border:0;border-radius:6px"></i>
+            <i class="t" style="--x:7%;--y:14%;--w:12%;--h:3%"></i>
+            <i class="t" style="--x:7%;--y:22%;--w:14%;--h:3%"></i>
+            <i class="t" style="--x:7%;--y:30%;--w:10%;--h:3%"></i>
+            <i class="t" style="--x:7%;--y:38%;--w:13%;--h:3%"></i>
+            <i class="d" style="--x:28%;--y:14%;--w:5%;--h:8%;background:#7b86ff;border:0"></i>
+            <i class="t" style="--x:35%;--y:16%;--w:30%;--h:3%"></i>
+            <i class="t" style="--x:35%;--y:22%;--w:46%;--h:3%"></i>
+            <i class="d" style="--x:28%;--y:32%;--w:5%;--h:8%;background:#3ba55c;border:0"></i>
+            <i class="t" style="--x:35%;--y:34%;--w:24%;--h:3%"></i>
+            <i class="t" style="--x:35%;--y:40%;--w:40%;--h:3%"></i>
+          </div>
+          <div class="xv__plate in">
+            <i class="g" style="--x:28%;--y:56%;--w:62%;--h:22%;border-radius:10px"></i>
+            <i class="s" style="--x:32%;--y:62%;--w:24%;--h:4%;border-radius:999px"></i>
+            <i class="t" style="--x:32%;--y:70%;--w:40%;--h:3%"></i>
+            <em style="--x:28%;--y:48%">progression bot · discord.js</em>
+          </div>
+          <div class="xv__plate in">
+            <i class="o" style="--x:8%;--y:16%;--w:38%;--h:60%"></i>
+            <i class="o" style="--x:54%;--y:16%;--w:38%;--h:60%"></i>
+            <i class="s" style="--x:47%;--y:42%;--w:6%;--h:4%;border-radius:999px"></i>
+            <em style="--x:8%;--y:82%">desired</em>
+            <em style="--x:54%;--y:82%">existing → apply missing</em>
+          </div>
+          <div class="xv__plate in">
+            <i class="p" style="--x:10%;--y:34%;--w:80%;--h:12%"></i>
+            <i class="t" style="--x:16%;--y:39%;--w:50%;--h:2.5%"></i>
+            <em style="--x:10%;--y:26%">powershell rest toolkit · no deps</em>
+          </div>
+          <div class="xv__plate" style="--plate-bg: #1e1f24">
+            <i class="t" style="--x:8%;--y:10%;--w:30%;--h:3%"></i>
+            <i class="t" style="--x:12%;--y:18%;--w:40%;--h:3%"></i>
+            <i class="t" style="--x:12%;--y:26%;--w:34%;--h:3%"></i>
+            <i class="t" style="--x:16%;--y:34%;--w:44%;--h:3%"></i>
+            <i class="t" style="--x:16%;--y:42%;--w:30%;--h:3%"></i>
+            <i class="t" style="--x:12%;--y:50%;--w:38%;--h:3%"></i>
+            <i class="t" style="--x:8%;--y:58%;--w:20%;--h:3%"></i>
+            <em style="--x:8%;--y:86%">server.json</em>
+          </div>
+        </div>
+      </div>
+      <ol class="xv__notes">
+        <li><b>What members see</b><span>Roles, categories, channels and permissions, exactly as described in the config.</span></li>
+        <li><b>Progression bot</b><span>An always-on discord.js bot tracks activity, hands out ranks, runs age-gated voice access and spins up temporary voice rooms.</span></li>
+        <li><b>Apply script</b><span>It compares the ideal server with what exists and only creates what is missing, so it is safe to run again and again.</span></li>
+        <li><b>REST toolkit</b><span>A small PowerShell module wraps the Discord API for channels, roles, overwrites and member roles, with zero dependencies.</span></li>
+        <li><b>server.json</b><span>One declarative file describes the whole server. The same tools built two communities, tutorials and changelog forums included.</span></li>
+      </ol>
+    </div>
+  </section>
+
   <div class="p-body">
     <section class="p-grid">
       <div class="reveal"><p class="eyebrow">The hard parts</p><h2>Servers as code.</h2></div>

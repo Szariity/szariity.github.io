@@ -61,6 +61,60 @@
     </div>
   </header>
 
+  <section class="xv" aria-labelledby="xv-title">
+    <div class="xv__pin">
+      <div class="xv__head">
+        <div><p class="eyebrow">Exploded view</p><h2 id="xv-title">Take the bridge apart.</h2></div>
+        <p class="xv__hint">Scroll to separate the layers</p>
+      </div>
+      <div class="xv__stage" aria-hidden="true">
+        <div class="xv__stack" style="--ar: 16 / 9">
+          <div class="xv__plate">
+            <i class="s" style="--x:48.5%;--y:18%;--w:3%;--h:64%;border-radius:999px;box-shadow:0 0 18px var(--accent)"></i>
+            <em style="--x:53%;--y:12%">liquid border</em>
+          </div>
+          <div class="xv__plate in">
+            <i class="o" style="--x:6%;--y:20%;--w:40%;--h:60%"></i>
+            <i class="o" style="--x:54%;--y:20%;--w:40%;--h:60%"></i>
+            <i class="s d" style="--x:30%;--y:44%;--w:3%;--h:5.3%"></i>
+            <i class="s d" style="--x:70%;--y:52%;--w:3%;--h:5.3%"></i>
+            <em style="--x:8%;--y:84%">hooks · capture</em>
+            <em style="--x:56%;--y:84%">replay</em>
+          </div>
+          <div class="xv__plate in">
+            <i class="p" style="--x:8%;--y:46%;--w:84%;--h:8%"></i>
+            <i class="s p" style="--x:14%;--y:47%;--w:10%;--h:6%"></i>
+            <i class="a p" style="--x:38%;--y:47%;--w:16%;--h:6%"></i>
+            <i class="p" style="--x:62%;--y:47%;--w:12%;--h:6%"></i>
+            <em style="--x:8%;--y:34%">one tcp link · framed</em>
+          </div>
+          <div class="xv__plate in">
+            <i class="g" style="--x:14%;--y:26%;--w:22%;--h:30%;border-radius:8px"></i>
+            <i class="g" style="--x:62%;--y:40%;--w:22%;--h:30%;border-radius:8px"></i>
+            <i class="o" style="--x:38%;--y:46%;--w:22%;--h:2%;border-radius:0"></i>
+            <em style="--x:14%;--y:62%">clipboard</em>
+            <em style="--x:62%;--y:76%">file drop</em>
+          </div>
+          <div class="xv__plate" style="--plate-bg: #0a1c27">
+            <i class="k" style="--x:4%;--y:12%;--w:44%;--h:70%;border-radius:6px;background:#06121a"></i>
+            <i class="k" style="--x:52%;--y:12%;--w:44%;--h:70%;border-radius:6px;background:#06121a"></i>
+            <i class="t" style="--x:8%;--y:20%;--w:18%;--h:3%"></i>
+            <i class="t" style="--x:56%;--y:20%;--w:14%;--h:3%"></i>
+            <em style="--x:6%;--y:86%">pc 1</em>
+            <em style="--x:54%;--y:86%">pc 2</em>
+          </div>
+        </div>
+      </div>
+      <ol class="xv__notes">
+        <li><b>Liquid border</b><span>A click-through, per-pixel-alpha window draws a flowing glow on the shared edge, so you always know where the bridge is.</span></li>
+        <li><b>Input hooks</b><span>Mouse and keyboard are captured with low-level Windows hooks and replayed on the other PC, fast enough that you forget it is happening.</span></li>
+        <li><b>Framed protocol</b><span>One TCP link carries JSON control messages, JPEG preview frames and chunked file transfers, with version checks between builds.</span></li>
+        <li><b>Clipboard and file drop</b><span>Copy on one machine, paste on the other. Drag a file to the edge and it lands on the other PC after a short countdown.</span></li>
+        <li><b>Two PCs, one exe</b><span>The same single exe runs on both machines, and it serves itself over the LAN so the second PC installs in one click.</span></li>
+      </ol>
+    </div>
+  </section>
+
   <div class="p-body">
     <section class="p-grid">
       <div class="reveal"><p class="eyebrow">What it is</p><h2>Two computers, one desk.</h2></div>

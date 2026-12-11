@@ -2,11 +2,18 @@
 
 /* ---------- Hero ---------- */
 .hero { position: relative; min-height: 100vh; display: grid; align-items: center; overflow: hidden; }
+/* A faint drafting grid behind the headline: technical, not decorative. */
+.hero::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(154,184,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(154,184,255,.045) 1px, transparent 1px);
+  background-size: 48px 48px; background-position: center;
+  mask-image: radial-gradient(70% 60% at 35% 45%, #000, transparent 75%);
+}
 .hero::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background:
-    radial-gradient(60% 50% at 20% 30%, rgba(143,180,255,0.10), transparent 70%),
-    radial-gradient(50% 50% at 85% 75%, rgba(127,214,194,0.05), transparent 70%),
+    radial-gradient(60% 50% at 20% 30%, rgba(154,184,255,0.09), transparent 70%),
+    radial-gradient(50% 50% at 85% 75%, rgba(134,217,198,0.045), transparent 70%),
     linear-gradient(to bottom, transparent 70%, var(--bg));
 }
 .hero__inner { position: relative; z-index: 2; padding-top: 80px; pointer-events: none; }
@@ -33,7 +40,8 @@
 .about__card h3 { font-size: 1.4rem; margin: 18px 0 10px; }
 .about__card p { color: var(--muted); }
 .about__icon { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 14px; font-size: 1.3rem; background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); }
-.stack { margin-top: 80px; }
+.toolbox { padding: 0 0 100px; }
+.toolbox .eyebrow { text-align: center; }
 .marquee { margin-top: 18px; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
 .marquee__track { display: flex; gap: 12px; width: max-content; animation: marquee 40s linear infinite; }
 .marquee:hover .marquee__track { animation-play-state: paused; }
@@ -61,12 +69,37 @@
   transform-style: preserve-3d; animation: cardIn .6s both;
 }
 @keyframes cardIn { from { opacity: 0; transform: translateY(20px); } }
+/* Hover: no glow. The card gets "selected" like a part in a drawing: corner marks snap in,
+   the art separates into depth layers that follow the pointer (a hint of the exploded view
+   inside), and a plain shadow falls away from the pointer as if lit from it. */
+.card { --px: 0; --py: 0; }
 .card::before {
-  content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; transition: opacity .3s;
-  background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--c) 22%, transparent), transparent 60%);
+  content: ""; position: absolute; inset: 18px; z-index: 3; pointer-events: none; opacity: 0;
+  transition: opacity .25s, inset .35s cubic-bezier(.2,.8,.2,1);
+  --m: color-mix(in srgb, var(--c) 85%, #fff);
+  background:
+    linear-gradient(var(--m), var(--m)) top left / 14px 1.5px, linear-gradient(var(--m), var(--m)) top left / 1.5px 14px,
+    linear-gradient(var(--m), var(--m)) top right / 14px 1.5px, linear-gradient(var(--m), var(--m)) top right / 1.5px 14px,
+    linear-gradient(var(--m), var(--m)) bottom left / 14px 1.5px, linear-gradient(var(--m), var(--m)) bottom left / 1.5px 14px,
+    linear-gradient(var(--m), var(--m)) bottom right / 14px 1.5px, linear-gradient(var(--m), var(--m)) bottom right / 1.5px 14px;
+  background-repeat: no-repeat;
 }
-.card:hover { border-color: color-mix(in srgb, var(--c) 60%, transparent); box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--c) 60%, transparent); }
-.card:hover::before { opacity: 1; }
+.card::after {
+  content: "open ↗"; position: absolute; top: 16px; right: 18px; z-index: 3; pointer-events: none;
+  font: 600 0.68rem var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #fff;
+  padding: 5px 9px; border-radius: 6px; background: rgba(8,10,14,.6); backdrop-filter: blur(6px);
+  opacity: 0; transform: translateY(-4px); transition: opacity .25s, transform .25s;
+}
+.card:hover { border-color: color-mix(in srgb, var(--c) 38%, var(--line));
+  box-shadow: calc(var(--px) * -26px) calc(28px - var(--py) * 18px) 50px -26px rgba(0,0,0,.85); }
+.card:hover::before { opacity: 1; inset: 10px; }
+.card:hover::after { opacity: 1; transform: none; }
+.card__art { filter: saturate(.72) brightness(.9); transition: filter .4s; }
+.card:hover .card__art { filter: none; }
+/* Depth layers: the backdrop drifts against the pointer, the pieces on top drift with it. */
+.card__art > * { translate: calc(var(--px) * 16px) calc(var(--py) * 12px); transition: translate .5s cubic-bezier(.2,.8,.2,1); }
+.card:hover .card__art > * { transition-duration: .12s; }
+.card__text { transition: translate .5s cubic-bezier(.2,.8,.2,1); translate: calc(var(--px) * 4px) 0; }
 .card__text { padding: 22px 24px 26px; position: relative; z-index: 2; }
 .card__kind { font-family: var(--mono); font-size: 0.72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--c); }
 .card h3 { font-size: 1.6rem; margin: 8px 0 8px; }
@@ -125,7 +158,7 @@
 .art-diff i:nth-child(2) { background: #f8717155; width: 70%; } .art-diff i:nth-child(3) { background: #4ade8055; width: 85%; } .art-diff i:nth-child(4) { width: 55%; }
 
 /* ---------- Contact ---------- */
-.contact { padding: 120px 0 140px; text-align: center; }
+.contact { padding: 120px 0 110px; text-align: center; }
 .contact .wrap { display: grid; justify-items: center; gap: 22px; }
 .contact h2 { font-size: clamp(2.4rem, 7vw, 5rem); }
 

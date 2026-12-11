@@ -67,6 +67,54 @@
     </div>
   </header>
 
+  <section class="xv" aria-labelledby="xv-title">
+    <div class="xv__pin">
+      <div class="xv__head">
+        <div><p class="eyebrow">Exploded view</p><h2 id="xv-title">Take the projection apart.</h2></div>
+        <p class="xv__hint">Scroll to separate the layers</p>
+      </div>
+      <div class="xv__stage" aria-hidden="true">
+        <div class="xv__stack" style="--ar: 16 / 10">
+          <div class="xv__plate">
+            <i style="--x:12%;--y:14%;--w:38%;--h:44%;clip-path:polygon(8% 4%,96% 14%,88% 92%,2% 80%);background:linear-gradient(120deg,#ff5fd2,#6a5cff,#36e0ff);border:0"></i>
+            <i style="--x:58%;--y:20%;--w:28%;--h:28%;border-radius:50%;background:radial-gradient(circle,#36e0ff,#6a5cff);border:0"></i>
+            <i class="g p" style="--x:30%;--y:72%;--w:40%;--h:10%"></i>
+            <em style="--x:58%;--y:54%">visuals · widgets</em>
+          </div>
+          <div class="xv__plate in">
+            <i class="o" style="--x:12%;--y:14%;--w:38%;--h:44%;clip-path:polygon(8% 4%,96% 14%,88% 92%,2% 80%);border-style:solid"></i>
+            <i class="o" style="--x:58%;--y:20%;--w:28%;--h:28%;border-radius:50%"></i>
+            <i class="s d" style="--x:12.5%;--y:15%;--w:2.4%;--h:4%"></i>
+            <i class="s d" style="--x:47%;--y:19%;--w:2.4%;--h:4%"></i>
+            <i class="s d" style="--x:44%;--y:54%;--w:2.4%;--h:4%"></i>
+            <i class="s d" style="--x:12%;--y:48%;--w:2.4%;--h:4%"></i>
+            <em style="--x:12%;--y:64%">quads · ellipses · masks</em>
+          </div>
+          <div class="xv__plate in">
+            <i class="grid" style="--x:10%;--y:10%;--w:80%;--h:70%;transform:perspective(300px) rotateY(18deg) rotateX(8deg)"></i>
+            <em style="--x:10%;--y:86%">homography · gpu</em>
+          </div>
+          <div class="xv__plate in">
+            <i class="g p" style="--x:30%;--y:72%;--w:40%;--h:10%"></i>
+            <i class="s p" style="--x:32%;--y:74%;--w:8%;--h:6%"></i>
+            <em style="--x:30%;--y:62%">media sessions · notifications</em>
+          </div>
+          <div class="xv__plate" style="--plate-bg: linear-gradient(180deg,#120a16,#050307)">
+            <i style="--x:0%;--y:0%;--w:100%;--h:100%;background:conic-gradient(from 80deg at 0% 50%,transparent 0deg,rgba(255,95,210,.16) 12deg,transparent 26deg);border:0;border-radius:0"></i>
+            <em style="--x:4%;--y:90%">the wall · projector output</em>
+          </div>
+        </div>
+      </div>
+      <ol class="xv__notes">
+        <li><b>Content</b><span>Generative visuals like plasma, aurora, starfield and fire, or live widgets: clocks, countdowns, weather, system stats and now playing.</span></li>
+        <li><b>Surfaces</b><span>Quads, ellipses and masks. Drag a corner, nudge it one pixel with the arrow keys, axis-lock with Shift, mirror with Alt.</span></li>
+        <li><b>Real-time warp</b><span>Each surface is warped with a true homography in Three.js shaders, so content stays perspective-correct however hard you skew it.</span></li>
+        <li><b>Live Windows data</b><span>Now playing comes from Windows media sessions, and a notification island turns app toasts into animated pills.</span></li>
+        <li><b>The wall</b><span>An editor on the main monitor and a borderless fullscreen output on the projector. Any layout can be exported to MP4.</span></li>
+      </ol>
+    </div>
+  </section>
+
   <div class="p-body">
     <section class="p-grid">
       <div class="reveal"><p class="eyebrow">What it is</p><h2>Your wall becomes a second screen.</h2></div>

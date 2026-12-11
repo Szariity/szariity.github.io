@@ -106,6 +106,62 @@
     </div>
   </header>
 
+  <section class="xv" aria-labelledby="xv-title">
+    <div class="xv__pin">
+      <div class="xv__head">
+        <div><p class="eyebrow">Exploded view</p><h2 id="xv-title">Take the table apart.</h2></div>
+        <p class="xv__hint">Scroll to separate the layers</p>
+      </div>
+      <div class="xv__stage" aria-hidden="true">
+        <div class="xv__stack" style="--ar: 4 / 3; --sw: 480px">
+          <div class="xv__plate">
+            <i class="g" style="--x:6%;--y:80%;--w:16%;--h:14%;border-radius:6px;transform:rotate(-6deg)"></i>
+            <i class="g" style="--x:24%;--y:80%;--w:16%;--h:14%;border-radius:6px;transform:rotate(4deg)"></i>
+            <i class="a d" style="--x:80%;--y:78%;--w:10%;--h:13%"></i>
+            <em style="--x:6%;--y:72%">action cards · dice tray</em>
+          </div>
+          <div class="xv__plate">
+            <i style="--x:30%;--y:22%;--w:40%;--h:50%;transform:rotate(45deg);background:color-mix(in srgb,var(--accent) 10%,transparent)"></i>
+            <i class="s" style="--x:44%;--y:36%;--w:5%;--h:10%;border-radius:3px"></i>
+            <i class="a" style="--x:54%;--y:48%;--w:5%;--h:10%;border-radius:3px"></i>
+            <i class="d" style="--x:38%;--y:26%;--w:24%;--h:30%;background:radial-gradient(circle,rgba(255,190,110,.5),transparent 70%);border:0"></i>
+            <em style="--x:6%;--y:8%">three.js diorama</em>
+          </div>
+          <div class="xv__plate in">
+            <i class="t" style="--x:10%;--y:20%;--w:60%;--h:3%"></i>
+            <i class="t" style="--x:10%;--y:30%;--w:46%;--h:3%"></i>
+            <i class="t" style="--x:10%;--y:40%;--w:66%;--h:3%"></i>
+            <i class="t" style="--x:10%;--y:50%;--w:38%;--h:3%"></i>
+            <i class="t" style="--x:10%;--y:60%;--w:54%;--h:3%"></i>
+            <em style="--x:10%;--y:72%">event stream</em>
+          </div>
+          <div class="xv__plate in">
+            <i class="o" style="--x:8%;--y:16%;--w:38%;--h:30%"></i>
+            <i class="o" style="--x:54%;--y:16%;--w:38%;--h:30%"></i>
+            <i class="o" style="--x:8%;--y:54%;--w:38%;--h:30%"></i>
+            <i class="o" style="--x:54%;--y:54%;--w:38%;--h:30%"></i>
+            <em style="--x:11%;--y:20%">plan</em>
+            <em style="--x:57%;--y:20%">initiative</em>
+            <em style="--x:11%;--y:58%">move</em>
+            <em style="--x:57%;--y:58%">act</em>
+          </div>
+          <div class="xv__plate" style="--plate-bg: radial-gradient(circle at 50% 40%, #3a2a18, #120d08 75%)">
+            <i class="grid" style="--x:4%;--y:6%;--w:92%;--h:88%;border-radius:6px"></i>
+            <i style="--x:58%;--y:10%;--w:36%;--h:40%;background:rgba(0,0,0,.55);border:0;border-radius:6px"></i>
+            <em style="--x:6%;--y:90%">one persistent map</em>
+          </div>
+        </div>
+      </div>
+      <ol class="xv__notes">
+        <li><b>Made for touch</b><span>Drag an action card onto the board to aim it, flick dice from a tray, pinch to zoom.</span></li>
+        <li><b>The diorama</b><span>A Three.js board with torch-lit shadows, walls that cut away towards the camera, paper-mini pawns and real dice physics. A 2D fallback covers devices without WebGL.</span></li>
+        <li><b>Event stream</b><span>The rules engine only emits events. The renderer replays them, which made the whole game testable with simulated battles.</span></li>
+        <li><b>Rules engine</b><span>Armour class, THAC0, morale and backstabs. Everyone plans in secret, then it all resolves by initiative, and spells fizzle if the caster is hit first.</span></li>
+        <li><b>One persistent map</b><span>Exploration, ambushes and conversations all happen on one map with fog of war that remembers what you have seen. It all runs offline.</span></li>
+      </ol>
+    </div>
+  </section>
+
   <div class="p-body">
     <section class="p-grid">
       <div class="reveal"><p class="eyebrow">What it is</p><h2>Board game feel, without the bookkeeping.</h2></div>

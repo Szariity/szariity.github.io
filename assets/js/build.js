@@ -24,7 +24,7 @@ export function built(el) { const t = el && current.get(el); return (t && t.prom
 if (enabled) start();
 
 function start() {
-  const SECTIONS = [".nav", ".hero", ".about", ".projects", ".contact"];
+  const SECTIONS = [".nav", ".hero", ".about", ".projects", ".contact", ".toolbox"];
   const RULES = [
     [".eyebrow", "type"],
     ["h1, h2", "type"],
@@ -41,8 +41,8 @@ function start() {
   const AGENTS = [
     ["glass", "#8fb4ff"], ["wallmap", "#7fd6c2"], ["delve", "#b8a9f5"],
     ["chatdeck", "#e3c48a"], ["mousebridge", "#a9b6c8"], ["tandem", "#e6a5b5"],
-    ["discord", "#7b86ff"], ["declare", "#e9c46a"], ["copilot", "#3b82f6"],
-    ["packager", "#4ade80"], ["intune", "#60a5fa"], ["atlas", "#ffcc00"],
+    ["discord", "#a3a9f0"], ["declare", "#d9c48f"], ["copilot", "#8fb0e8"],
+    ["packager", "#8fd0aa"], ["intune", "#95bde6"], ["atlas", "#dccb8a"],
   ];
   const small = innerWidth < 700;
 
@@ -144,7 +144,9 @@ function start() {
 
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   // When lots of work piles up (fast scrolling), everyone speeds up so reading is never held back.
-  const speed = () => Math.min(2.5, 1 + Math.max(0, queue.length - 4) * 0.12);
+  // TEMPO scales every agent's pace at once (flights, drags, typing, pauses); relative differences stay.
+  const TEMPO = 1.25;
+  const speed = () => TEMPO * Math.min(2.5, 1 + Math.max(0, queue.length - 4) * 0.12);
   // mode: "fly" to a piece, "drag" while drawing or sweeping, "exit" off screen.
   function moveTo(a, x, y, mode = "fly") {
     const d = Math.hypot(x - a.x, y - a.y);
@@ -289,7 +291,7 @@ function start() {
         const ch = chars[i].textContent, gap = chars[i + 1] && chars[i + 1].previousSibling?.nodeType === 3;
         await sleep(per * (0.55 + Math.random() * 0.9) + (gap ? per * 1.2 : 0) + (/[.,!?:]/.test(ch) ? per * 3 : 0));
       }
-      if (alive()) await sleep(160);
+      if (alive()) await sleep(160 / TEMPO);
       carets.delete(caret); caret.el.remove();
       if (alive()) finish(t);
     },
@@ -377,7 +379,7 @@ function start() {
       if (t.done || t.gen !== gen) continue; // already built, or torn down since it was queued
       claim(t, a);
       if (!a.on) {
-        await sleep((spawned++ < agents.length ? a.i * 100 : 120) / t.rate); // ease agents in one by one
+        await sleep((spawned++ < agents.length ? a.i * 100 : 120) / (t.rate * TEMPO)); // ease agents in one by one
         if (t.gen !== gen || t.done) continue;
         spawnNear(a, page(t.el.getBoundingClientRect()));
       }

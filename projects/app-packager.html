@@ -72,6 +72,58 @@
     </div>
   </header>
 
+  <section class="xv" aria-labelledby="xv-title">
+    <div class="xv__pin">
+      <div class="xv__head">
+        <div><p class="eyebrow">Exploded view</p><h2 id="xv-title">Take the pipeline apart.</h2></div>
+        <p class="xv__hint">Scroll to separate the layers</p>
+      </div>
+      <div class="xv__stage" aria-hidden="true">
+        <div class="xv__stack" style="--ar: 16 / 10; --pr: 4px">
+          <div class="xv__plate">
+            <i class="o" style="--x:58%;--y:12%;--w:36%;--h:70%;border-style:solid;border-radius:4px"></i>
+            <i class="t" style="--x:62%;--y:20%;--w:24%;--h:2.4%"></i>
+            <i class="t" style="--x:62%;--y:28%;--w:28%;--h:2.4%"></i>
+            <i class="t" style="--x:62%;--y:36%;--w:20%;--h:2.4%"></i>
+            <i class="t" style="--x:62%;--y:44%;--w:26%;--h:2.4%"></i>
+            <em style="--x:58%;--y:86%">intune-ready package</em>
+          </div>
+          <div class="xv__plate in">
+            <i class="s" style="--x:8%;--y:20%;--w:4%;--h:14%;background:#f5a524;border:0"></i>
+            <i class="t" style="--x:14%;--y:24%;--w:30%;--h:2.4%"></i>
+            <i class="s" style="--x:8%;--y:40%;--w:4%;--h:14%;background:#f5a524;border:0"></i>
+            <i class="t" style="--x:14%;--y:44%;--w:24%;--h:2.4%"></i>
+            <em style="--x:8%;--y:60%">known issues</em>
+          </div>
+          <div class="xv__plate in">
+            <i class="grid" style="--x:10%;--y:16%;--w:40%;--h:56%"></i>
+            <i class="s d" style="--x:22%;--y:30%;--w:3%;--h:4.8%"></i>
+            <i class="s d" style="--x:36%;--y:48%;--w:3%;--h:4.8%"></i>
+            <em style="--x:10%;--y:78%">files · registry · uninstall keys</em>
+          </div>
+          <div class="xv__plate in">
+            <i class="p" style="--x:10%;--y:40%;--w:80%;--h:10%"></i>
+            <i class="s p" style="--x:12%;--y:42%;--w:14%;--h:6%"></i>
+            <i class="p" style="--x:28%;--y:42%;--w:14%;--h:6%"></i>
+            <i class="p" style="--x:44%;--y:42%;--w:14%;--h:6%"></i>
+            <em style="--x:10%;--y:30%">msi · installshield · inno · nsis</em>
+          </div>
+          <div class="xv__plate" style="--plate-bg: #07110a">
+            <i class="o" style="--x:6%;--y:10%;--w:88%;--h:80%;border-style:solid;border-radius:4px;border-color:color-mix(in srgb,var(--accent) 25%,transparent)"></i>
+            <em style="--x:8%;--y:13%">throwaway windows vm</em>
+          </div>
+        </div>
+      </div>
+      <ol class="xv__notes">
+        <li><b>The package</b><span>Silent install and uninstall commands, tested detection rules, wrappers and fallbacks: everything a deployment needs.</span></li>
+        <li><b>Known-issue findings</b><span>Reboots, UI prompts, per-user installs and other gotchas are flagged before they become a failed deployment.</span></li>
+        <li><b>Change capture</b><span>It watches what the install changed (files, registry, uninstall keys) and writes detection rules verified against a real install and uninstall.</span></li>
+        <li><b>Silent switch prober</b><span>It detects the installer technology, tries the known silent switches and keeps only the ones that actually work.</span></li>
+        <li><b>A clean machine</b><span>Every installer runs in a throwaway Windows VM, so each test starts from nothing.</span></li>
+      </ol>
+    </div>
+  </section>
+
   <div class="p-body">
     <section class="p-grid">
       <div class="reveal"><p class="eyebrow">What it produces</p><h2>Everything a deployment needs.</h2></div>
