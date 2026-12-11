@@ -5,7 +5,8 @@
 //   2. Claim: free agents claim pieces (the blueprint takes on their colour).
 //   3. Build: they drag out boxes, type headlines and sweep in paragraphs.
 //   4. Hand off: when a card's frame is done, another agent types its title.
-// Once built, a piece stays built. Scrolling faster makes the agents build faster.
+// Anything that scrolls fully out of view is taken down and rebuilt when it comes back, whichever
+// way you scroll. Scrolling faster than normal steps the agents' pace up in 10% tiers.
 // It's tuned to stay calm: at most a few agents start at once.
 //
 // Everything is already in the HTML (so search engines and screen readers get the full page).
@@ -155,7 +156,10 @@ function start() {
   const scrollBoost = () => {
     const idle = performance.now() - scrollLastT;
     const v = idle > 250 ? scrollV * Math.max(0, 1 - (idle - 250) / 600) : scrollV; // eases back after you stop
-    return 1 + Math.min(2.2, v * 1.4);
+    // Tiers: normal scrolling (up to ~1.2 px/ms) keeps the base pace. Past that, every extra
+    // 0.4 px/ms adds another 10%: 110%, 120%, 130%... up to 250%. Never instant.
+    const tiers = Math.max(0, Math.floor((v - 1.2) / 0.4) + 1);
+    return v <= 1.2 ? 1 : Math.min(2.5, 1 + tiers * 0.1);
   };
   const speed = () => TEMPO * Math.max(scrollBoost(), Math.min(2.5, 1 + Math.max(0, queue.length - 4) * 0.12));
   // mode: "fly" to a piece, "drag" while drawing or sweeping, "exit" off screen.
@@ -388,9 +392,6 @@ function start() {
     while (queue.length && !skipAll) {
       const { t, gen } = next(a);
       if (t.done || t.gen !== gen) continue; // already built, or torn down since it was queued
-      // Scrolled past before anyone got to it: just put it in place, so nothing is left behind.
-      const vr = t.el.getBoundingClientRect();
-      if (vr.bottom < 0 || vr.top > innerHeight) { t.kids.forEach((k) => finish(k)); finish(t); continue; }
       claim(t, a);
       if (!a.on) {
         await sleep((spawned++ < agents.length ? a.i * 100 : 120) / (t.rate * TEMPO)); // ease agents in one by one
@@ -414,28 +415,30 @@ function start() {
     a.on = false; a.el.classList.remove("is-on");
   }
 
-  // Build a piece once enough of it is on screen. Once built, it stays built for the rest of the visit.
-  // Scrolling fast means you're looking for something: show pieces straight away instead.
-  let lastY = scrollY, lastT = performance.now(), flick = 0;
-  addEventListener("scroll", () => {
-    const now = performance.now(), v = Math.abs(scrollY - lastY) / Math.max(1, now - lastT);
-    flick = flick * 0.6 + v * 0.4; lastY = scrollY; lastT = now;
-  }, { passive: true });
-  const fast = () => performance.now() - lastT < 150 && flick > 2.5;
+  // Build a piece once enough of it is on screen. Take it down again once it's fully off screen,
+  // so scrolling back (up or down) gets it rebuilt by the agents. Nothing is ever pre-built.
   const buildIO = new IntersectionObserver((entries) => {
     if (skipAll) return;
     const batch = [];
     for (const e of entries) {
       const t = byEl.get(e.target);
       if (!e.isIntersecting || !t || t.done || t.queued) continue;
-      if (fast()) { t.queued = true; t.kids.forEach((k) => finish(k)); finish(t); }
-      else batch.push(t);
+      batch.push(t);
     }
     enqueue(batch);
   }, { rootMargin: "0px 0px -12% 0px", threshold: 0.2 });
-  // Pieces that were built leave the observer; nothing is ever taken down again.
-  const outIO = { disconnect() {} };
-  targets.forEach((t) => buildIO.observe(t.el));
+  const outIO = new IntersectionObserver((entries) => {
+    if (skipAll) return;
+    for (const e of entries) {
+      const t = byEl.get(e.target);
+      if (t && !e.isIntersecting) {
+        teardown(t);
+        // It may already be back in the build zone (a big jump), so ask again.
+        buildIO.unobserve(t.el); buildIO.observe(t.el);
+      }
+    }
+  }, { threshold: 0 });
+  targets.forEach((t) => { buildIO.observe(t.el); outIO.observe(t.el); });
 
   // Coming back from a project page: the card you came from is shown at once, so the page
   // transition can shrink the project back into it.
