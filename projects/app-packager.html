@@ -49,101 +49,79 @@
   <div class="nav__links"><a href="../#work">← Work projects</a></div>
 </nav>
 
-<main class="wrap">
-  <header class="p-hero">
-    <p class="eyebrow reveal">Work project · Desktop app · PowerShell / .NET</p>
-    <h1 class="p-hero__title reveal" data-delay="1">App Packager</h1>
-    <p class="lead p-hero__tag reveal" data-delay="2">Packaging an app for Intune used to mean hours of trial and error: which silent switch works, what to detect, how to uninstall cleanly. App Packager takes the installer, tests it in a throwaway Windows machine, and hands back the answers, already tested.</p>
-
-    <div class="p-demo reveal" data-delay="3" style="view-transition-name: art-packager; border-radius: 6px; border-color: rgba(74,222,128,0.25)">
-      <div class="ap">
-        <div class="ap__left">
-          <div class="drop" id="drop"><b>Drop an installer</b>or pick a sample below</div>
-          <div class="picks" id="picks">
-            <button data-app="msi">📦 ExampleViewer-4.2.msi</button>
-            <button data-app="exe">⚙️ DesignSuite_Setup.exe (InstallShield)</button>
-            <button data-app="inno">🧩 TinyNotes-setup.exe (Inno)</button>
-          </div>
-          <div class="steps" id="steps"></div>
-        </div>
-        <div class="ap__term" id="term"><div class="dim">app-packager v2 · waiting for an installer…</div></div>
-      </div>
-      <span class="p-demo__hint" style="top:12px; bottom:auto">Pick a sample installer to package it</span>
-    </div>
-  </header>
-
-  <section class="xv" aria-labelledby="xv-title">
+<main class="app">
+  <section class="xv" aria-label="App Packager">
     <div class="xv__pin">
-      <div class="xv__head">
-        <div><p class="eyebrow">Exploded view</p><h2 id="xv-title">Take the pipeline apart.</h2></div>
-        <p class="xv__hint">Scroll to separate the layers</p>
+      <div class="xv__live">
+        <div class="p-demo" style="view-transition-name: art-packager; border-radius: 6px; border-color: rgba(74,222,128,0.25)">
+<div class="ap">
+<div class="ap__left">
+<div class="drop" id="drop"><b>Drop an installer</b>or pick a sample below</div>
+<div class="picks" id="picks">
+<button data-app="msi">📦 ExampleViewer-4.2.msi</button>
+<button data-app="exe">⚙️ DesignSuite_Setup.exe (InstallShield)</button>
+<button data-app="inno">🧩 TinyNotes-setup.exe (Inno)</button>
+</div>
+<div class="steps" id="steps"></div>
+</div>
+<div class="ap__term" id="term"><div class="dim">app-packager v2 · waiting for an installer…</div></div>
+</div>
+<span class="p-demo__hint" style="top:12px; bottom:auto">Pick a sample installer to package it</span>
+</div>
       </div>
       <div class="xv__stage" aria-hidden="true">
         <div class="xv__stack" style="--ar: 16 / 10; --pr: 4px">
-          <div class="xv__plate">
-            <i class="o" style="--x:58%;--y:12%;--w:36%;--h:70%;border-style:solid;border-radius:4px"></i>
-            <i class="t" style="--x:62%;--y:20%;--w:24%;--h:2.4%"></i>
-            <i class="t" style="--x:62%;--y:28%;--w:28%;--h:2.4%"></i>
-            <i class="t" style="--x:62%;--y:36%;--w:20%;--h:2.4%"></i>
-            <i class="t" style="--x:62%;--y:44%;--w:26%;--h:2.4%"></i>
-            <em style="--x:58%;--y:86%">intune-ready package</em>
-          </div>
-          <div class="xv__plate in">
-            <i class="s" style="--x:8%;--y:20%;--w:4%;--h:14%;background:#f5a524;border:0"></i>
-            <i class="t" style="--x:14%;--y:24%;--w:30%;--h:2.4%"></i>
-            <i class="s" style="--x:8%;--y:40%;--w:4%;--h:14%;background:#f5a524;border:0"></i>
-            <i class="t" style="--x:14%;--y:44%;--w:24%;--h:2.4%"></i>
-            <em style="--x:8%;--y:60%">known issues</em>
-          </div>
-          <div class="xv__plate in">
-            <i class="grid" style="--x:10%;--y:16%;--w:40%;--h:56%"></i>
-            <i class="s d" style="--x:22%;--y:30%;--w:3%;--h:4.8%"></i>
-            <i class="s d" style="--x:36%;--y:48%;--w:3%;--h:4.8%"></i>
-            <em style="--x:10%;--y:78%">files · registry · uninstall keys</em>
-          </div>
-          <div class="xv__plate in">
-            <i class="p" style="--x:10%;--y:40%;--w:80%;--h:10%"></i>
-            <i class="s p" style="--x:12%;--y:42%;--w:14%;--h:6%"></i>
-            <i class="p" style="--x:28%;--y:42%;--w:14%;--h:6%"></i>
-            <i class="p" style="--x:44%;--y:42%;--w:14%;--h:6%"></i>
-            <em style="--x:10%;--y:30%">msi · installshield · inno · nsis</em>
-          </div>
-          <div class="xv__plate" style="--plate-bg: #07110a">
-            <i class="o" style="--x:6%;--y:10%;--w:88%;--h:80%;border-style:solid;border-radius:4px;border-color:color-mix(in srgb,var(--accent) 25%,transparent)"></i>
-            <em style="--x:8%;--y:13%">throwaway windows vm</em>
-          </div>
-        </div>
+<div class="xv__plate">
+<i class="o" style="--x:58%;--y:12%;--w:36%;--h:70%;border-style:solid;border-radius:4px"></i>
+<i class="t" style="--x:62%;--y:20%;--w:24%;--h:2.4%"></i>
+<i class="t" style="--x:62%;--y:28%;--w:28%;--h:2.4%"></i>
+<i class="t" style="--x:62%;--y:36%;--w:20%;--h:2.4%"></i>
+<i class="t" style="--x:62%;--y:44%;--w:26%;--h:2.4%"></i>
+<em style="--x:58%;--y:86%">intune-ready package</em>
+</div>
+<div class="xv__plate in">
+<i class="s" style="--x:8%;--y:20%;--w:4%;--h:14%;background:#f5a524;border:0"></i>
+<i class="t" style="--x:14%;--y:24%;--w:30%;--h:2.4%"></i>
+<i class="s" style="--x:8%;--y:40%;--w:4%;--h:14%;background:#f5a524;border:0"></i>
+<i class="t" style="--x:14%;--y:44%;--w:24%;--h:2.4%"></i>
+<em style="--x:8%;--y:60%">known issues</em>
+</div>
+<div class="xv__plate in">
+<i class="grid" style="--x:10%;--y:16%;--w:40%;--h:56%"></i>
+<i class="s d" style="--x:22%;--y:30%;--w:3%;--h:4.8%"></i>
+<i class="s d" style="--x:36%;--y:48%;--w:3%;--h:4.8%"></i>
+<em style="--x:10%;--y:78%">files · registry · uninstall keys</em>
+</div>
+<div class="xv__plate in">
+<i class="p" style="--x:10%;--y:40%;--w:80%;--h:10%"></i>
+<i class="s p" style="--x:12%;--y:42%;--w:14%;--h:6%"></i>
+<i class="p" style="--x:28%;--y:42%;--w:14%;--h:6%"></i>
+<i class="p" style="--x:44%;--y:42%;--w:14%;--h:6%"></i>
+<em style="--x:10%;--y:30%">msi · installshield · inno · nsis</em>
+</div>
+<div class="xv__plate" style="--plate-bg: #07110a">
+<i class="o" style="--x:6%;--y:10%;--w:88%;--h:80%;border-style:solid;border-radius:4px;border-color:color-mix(in srgb,var(--accent) 25%,transparent)"></i>
+<em style="--x:8%;--y:13%">throwaway windows vm</em>
+</div>
+</div>
       </div>
-      <ol class="xv__notes">
-        <li><b>The package</b><span>Silent install and uninstall commands, tested detection rules, wrappers and fallbacks: everything a deployment needs.</span></li>
-        <li><b>Known-issue findings</b><span>Reboots, UI prompts, per-user installs and other gotchas are flagged before they become a failed deployment.</span></li>
-        <li><b>Change capture</b><span>It watches what the install changed (files, registry, uninstall keys) and writes detection rules verified against a real install and uninstall.</span></li>
-        <li><b>Silent switch prober</b><span>It detects the installer technology, tries the known silent switches and keeps only the ones that actually work.</span></li>
-        <li><b>A clean machine</b><span>Every installer runs in a throwaway Windows VM, so each test starts from nothing.</span></li>
-      </ol>
+      <div class="xv__panel">
+        <ol class="xv__slides">
+          <li><p class="eyebrow">Work project · Desktop app · PowerShell / .NET</p><h1>App Packager</h1><p class="lead">Packaging an app for Intune used to mean hours of trial and error: which silent switch works, what to detect, how to uninstall cleanly. App Packager takes the installer, tests it in a throwaway Windows machine, and hands back the answers, already tested.</p></li>
+          <li><p class="eyebrow">How it works</p><h2></h2><p>Every test runs in a fresh Windows Sandbox or Hyper-V lab VM, so results never depend on what's already on a machine. A desktop app drives the whole flow, and the same PowerShell engine is available for automation.</p></li>
+          <li data-layer="0"><p class="eyebrow">Layer 1 of 5</p><h2><span class="xv__balloon" aria-hidden="true">1</span>The package</h2><p>Silent install and uninstall commands, tested detection rules, wrappers and fallbacks: everything a deployment needs.</p></li>
+          <li data-layer="1"><p class="eyebrow">Layer 2 of 5</p><h2><span class="xv__balloon" aria-hidden="true">2</span>Known-issue findings</h2><p>Reboots, UI prompts, per-user installs and other gotchas are flagged before they become a failed deployment.</p></li>
+          <li data-layer="2"><p class="eyebrow">Layer 3 of 5</p><h2><span class="xv__balloon" aria-hidden="true">3</span>Change capture</h2><p>It watches what the install changed (files, registry, uninstall keys) and writes detection rules verified against a real install and uninstall.</p></li>
+          <li data-layer="3"><p class="eyebrow">Layer 4 of 5</p><h2><span class="xv__balloon" aria-hidden="true">4</span>Silent switch prober</h2><p>It detects the installer technology, tries the known silent switches and keeps only the ones that actually work.</p></li>
+          <li data-layer="4"><p class="eyebrow">Layer 5 of 5</p><h2><span class="xv__balloon" aria-hidden="true">5</span>A clean machine</h2><p>Every installer runs in a throwaway Windows VM, so each test starts from nothing.</p></li>
+          <li><p class="eyebrow">What it produces</p><h2>Everything a deployment needs.</h2><ul class="xv__items"><li><b>Silent install & uninstall</b><span>It detects the installer technology (MSI, InstallShield, Inno, NSIS and more), tries the known silent switches and keeps the ones that actually work.</span></li><li><b>Tested detection rules</b><span>It watches what the install changed (files, registry, uninstall keys) and writes detection rules that are verified against a real install and uninstall.</span></li><li><b>Wrappers and fallbacks</b><span>It builds InstallShield response-file wrapper executables and fallback uninstall scripts for the installers that don't play nicely.</span></li><li><b>Known-issue findings</b><span>Reboots, UI prompts, per-user installs and other gotchas are flagged before they become a failed deployment.</span></li></ul></li>
+          <li><p class="eyebrow">Built with</p><h2>The stack.</h2><div class="chips"><span class="chip">PowerShell</span><span class="chip">C# / .NET</span><span class="chip">Windows Sandbox</span><span class="chip">Hyper-V</span><span class="chip">Intune Win32 apps</span><span class="chip">Patch My PC</span></div></li>
+        </ol>
+      </div>
+      <p class="xv__hint">Scroll to take it apart</p>
     </div>
   </section>
-
-  <div class="p-body">
-    <section class="p-grid">
-      <div class="reveal"><p class="eyebrow">What it produces</p><h2>Everything a deployment needs.</h2></div>
-      <ul class="p-list">
-        <li class="reveal"><b>Silent install & uninstall</b><span>It detects the installer technology (MSI, InstallShield, Inno, NSIS and more), tries the known silent switches and keeps the ones that actually work.</span></li>
-        <li class="reveal" data-delay="1"><b>Tested detection rules</b><span>It watches what the install changed (files, registry, uninstall keys) and writes detection rules that are verified against a real install and uninstall.</span></li>
-        <li class="reveal" data-delay="2"><b>Wrappers and fallbacks</b><span>It builds InstallShield response-file wrapper executables and fallback uninstall scripts for the installers that don't play nicely.</span></li>
-        <li class="reveal" data-delay="3"><b>Known-issue findings</b><span>Reboots, UI prompts, per-user installs and other gotchas are flagged before they become a failed deployment.</span></li>
-      </ul>
-    </section>
-    <section class="p-grid">
-      <div class="reveal"><p class="eyebrow">How it works</p></div>
-      <p class="lead reveal" data-delay="1">Every test runs in a fresh Windows Sandbox or Hyper-V lab VM, so results never depend on what's already on a machine. A desktop app drives the whole flow, and the same PowerShell engine is available for automation.</p>
-    </section>
-    <section class="p-grid">
-      <div class="reveal"><p class="eyebrow">Built with</p></div>
-      <div class="chips reveal" data-delay="1"><span class="chip">PowerShell</span><span class="chip">C# / .NET</span><span class="chip">Windows Sandbox</span><span class="chip">Hyper-V</span><span class="chip">Intune Win32 apps</span><span class="chip">Patch My PC</span></div>
-    </section>
-    <a class="p-next reveal" href="intune-toolkit.html"><div><small>Next project</small><strong>Intune Toolkit</strong></div><span class="arrow">→</span></a>
-  </div>
+  <div class="wrap xv__after"><a class="p-next" href="intune-toolkit.html"><div><small>Next project</small><strong>Intune Toolkit</strong></div><span class="arrow">→</span></a></div>
 </main>
 
 <footer class="footer"><div class="wrap"><span>Szariity</span><a href="../#work">Back to work projects</a></div></footer>

@@ -5,8 +5,8 @@
 //   2. Claim: free agents claim pieces (the blueprint takes on their colour).
 //   3. Build: they drag out boxes, type headlines and sweep in paragraphs.
 //   4. Hand off: when a card's frame is done, another agent types its title.
-// Anything that scrolls fully out of view is taken down again and rebuilt when it comes back,
-// whichever way you scroll. It's tuned to stay calm: at most a few agents start at once.
+// Once built, a piece stays built. Scrolling faster makes the agents build faster.
+// It's tuned to stay calm: at most a few agents start at once.
 //
 // Everything is already in the HTML (so search engines and screen readers get the full page).
 // This only hides pieces with opacity until a cursor "builds" them. It is switched on by the
@@ -146,7 +146,18 @@ function start() {
   // When lots of work piles up (fast scrolling), everyone speeds up so reading is never held back.
   // TEMPO scales every agent's pace at once (flights, drags, typing, pauses); relative differences stay.
   const TEMPO = 1.25;
-  const speed = () => TEMPO * Math.min(2.5, 1 + Math.max(0, queue.length - 4) * 0.12);
+  // Scroll speed drives the pace too: scroll faster and they build faster, never slower than TEMPO.
+  let scrollV = 0, scrollLastY = scrollY, scrollLastT = performance.now();
+  addEventListener("scroll", () => {
+    const now = performance.now(), v = Math.abs(scrollY - scrollLastY) / Math.max(8, now - scrollLastT); // px per ms
+    scrollV = scrollV * 0.5 + v * 0.5; scrollLastY = scrollY; scrollLastT = now;
+  }, { passive: true });
+  const scrollBoost = () => {
+    const idle = performance.now() - scrollLastT;
+    const v = idle > 250 ? scrollV * Math.max(0, 1 - (idle - 250) / 600) : scrollV; // eases back after you stop
+    return 1 + Math.min(2.2, v * 1.4);
+  };
+  const speed = () => TEMPO * Math.max(scrollBoost(), Math.min(2.5, 1 + Math.max(0, queue.length - 4) * 0.12));
   // mode: "fly" to a piece, "drag" while drawing or sweeping, "exit" off screen.
   function moveTo(a, x, y, mode = "fly") {
     const d = Math.hypot(x - a.x, y - a.y);
@@ -377,6 +388,9 @@ function start() {
     while (queue.length && !skipAll) {
       const { t, gen } = next(a);
       if (t.done || t.gen !== gen) continue; // already built, or torn down since it was queued
+      // Scrolled past before anyone got to it: just put it in place, so nothing is left behind.
+      const vr = t.el.getBoundingClientRect();
+      if (vr.bottom < 0 || vr.top > innerHeight) { t.kids.forEach((k) => finish(k)); finish(t); continue; }
       claim(t, a);
       if (!a.on) {
         await sleep((spawned++ < agents.length ? a.i * 100 : 120) / (t.rate * TEMPO)); // ease agents in one by one
@@ -386,7 +400,7 @@ function start() {
       const alive = () => !skipAll && !t.done && t.gen === gen;
       a.job = t; a.rate = t.rate;
       try { await JOBS[t.kind](a, t, alive); } finally { a.job = null; a.rate = 1; }
-      if (sfx.on && t.done) sfx.note(a.i + 2, { dur: 0.08, vol: 0.025 });
+      if (sfx.on && t.done) sfx.tick({ vol: 0.025, freq: 3800 + a.i * 300 });
     }
     a.busy = false;
     a.leaveT = setTimeout(() => leave(a), 200);
@@ -400,8 +414,7 @@ function start() {
     a.on = false; a.el.classList.remove("is-on");
   }
 
-  // Build a piece once enough of it is on screen. Take it down again once it's fully off screen,
-  // so scrolling back (up or down) gets it rebuilt.
+  // Build a piece once enough of it is on screen. Once built, it stays built for the rest of the visit.
   // Scrolling fast means you're looking for something: show pieces straight away instead.
   let lastY = scrollY, lastT = performance.now(), flick = 0;
   addEventListener("scroll", () => {
@@ -420,18 +433,9 @@ function start() {
     }
     enqueue(batch);
   }, { rootMargin: "0px 0px -12% 0px", threshold: 0.2 });
-  const outIO = new IntersectionObserver((entries) => {
-    if (skipAll) return;
-    for (const e of entries) {
-      const t = byEl.get(e.target);
-      if (t && !e.isIntersecting) {
-        teardown(t);
-        // It may already be back in the build zone (a big jump), so ask again.
-        buildIO.unobserve(t.el); buildIO.observe(t.el);
-      }
-    }
-  }, { threshold: 0 });
-  targets.forEach((t) => { buildIO.observe(t.el); outIO.observe(t.el); });
+  // Pieces that were built leave the observer; nothing is ever taken down again.
+  const outIO = { disconnect() {} };
+  targets.forEach((t) => buildIO.observe(t.el));
 
   // Coming back from a project page: the card you came from is shown at once, so the page
   // transition can shrink the project back into it.

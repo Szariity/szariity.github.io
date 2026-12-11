@@ -53,106 +53,84 @@
   <div class="nav__links"><a href="../#work">← Work projects</a></div>
 </nav>
 
-<main class="wrap">
-  <header class="p-hero">
-    <p class="eyebrow reveal">Work project · Copilot Studio · Power Automate · SharePoint</p>
-    <h1 class="p-hero__title reveal" data-delay="1">Incident Copilot</h1>
-    <p class="lead p-hero__tag reveal" data-delay="2">An AI agent for the IT service desk. It listens to the problem, checks for outages, finds the right fix in the knowledge base, and when it solves something new, it writes the article itself.</p>
-
-    <div class="p-demo reveal" data-delay="3" style="view-transition-name: art-copilot">
-      <div class="ic">
-        <div class="ic__chat">
-          <div class="ic__head"><span class="ic__logo"></span>IT Help</div>
-          <div class="ic__msgs" id="msgs"></div>
-          <div class="ic__choices" id="choices"></div>
-        </div>
-        <div class="ic__side">
-          <h4>Agent flow</h4>
-          <div class="step" data-s="0">Capture the incident</div>
-          <div class="step" data-s="1">Parse into structured fields</div>
-          <div class="step" data-s="2">Check service health</div>
-          <div class="step" data-s="3">Search approved knowledge base</div>
-          <div class="step" data-s="4">Guide or diagnose</div>
-          <div class="step" data-s="5">Draft a KB article, or escalate</div>
-          <h4>Parsed incident</h4>
-          <div class="fields" id="fields"></div>
-          <div class="kb" id="kb"></div>
-        </div>
-      </div>
-      <span class="p-demo__hint" style="top:12px; bottom:auto">Sample conversation · pick a reply</span>
-    </div>
-  </header>
-
-  <section class="xv" aria-labelledby="xv-title">
+<main class="app">
+  <section class="xv" aria-label="Incident Copilot">
     <div class="xv__pin">
-      <div class="xv__head">
-        <div><p class="eyebrow">Exploded view</p><h2 id="xv-title">Take the agent apart.</h2></div>
-        <p class="xv__hint">Scroll to separate the layers</p>
+      <div class="xv__live">
+        <div class="p-demo" style="view-transition-name: art-copilot">
+<div class="ic">
+<div class="ic__chat">
+<div class="ic__head"><span class="ic__logo"></span>IT Help</div>
+<div class="ic__msgs" id="msgs"></div>
+<div class="ic__choices" id="choices"></div>
+</div>
+<div class="ic__side">
+<h4>Agent flow</h4>
+<div class="step" data-s="0">Capture the incident</div>
+<div class="step" data-s="1">Parse into structured fields</div>
+<div class="step" data-s="2">Check service health</div>
+<div class="step" data-s="3">Search approved knowledge base</div>
+<div class="step" data-s="4">Guide or diagnose</div>
+<div class="step" data-s="5">Draft a KB article, or escalate</div>
+<h4>Parsed incident</h4>
+<div class="fields" id="fields"></div>
+<div class="kb" id="kb"></div>
+</div>
+</div>
+<span class="p-demo__hint" style="top:12px; bottom:auto">Sample conversation · pick a reply</span>
+</div>
       </div>
       <div class="xv__stage" aria-hidden="true">
         <div class="xv__stack" style="--ar: 16 / 10">
-          <div class="xv__plate">
-            <i class="g" style="--x:8%;--y:14%;--w:50%;--h:12%;border-radius:12px"></i>
-            <i class="s" style="--x:42%;--y:32%;--w:50%;--h:12%;border-radius:12px;opacity:.8"></i>
-            <i class="g" style="--x:8%;--y:50%;--w:44%;--h:12%;border-radius:12px"></i>
-            <i class="g p" style="--x:8%;--y:82%;--w:84%;--h:9%"></i>
-          </div>
-          <div class="xv__plate in">
-            <i class="o" style="--x:30%;--y:18%;--w:40%;--h:50%"></i>
-            <i class="t" style="--x:34%;--y:26%;--w:24%;--h:2.4%"></i>
-            <i class="t" style="--x:34%;--y:34%;--w:30%;--h:2.4%"></i>
-            <i class="t" style="--x:34%;--y:42%;--w:20%;--h:2.4%"></i>
-            <i class="t" style="--x:34%;--y:50%;--w:28%;--h:2.4%"></i>
-            <em style="--x:30%;--y:72%">free text → strict json</em>
-          </div>
-          <div class="xv__plate in">
-            <i class="d" style="--x:44%;--y:26%;--w:12%;--h:19%"></i>
-            <i class="s d" style="--x:47.5%;--y:31.5%;--w:5%;--h:8%"></i>
-            <em style="--x:36%;--y:52%">m365 service health</em>
-          </div>
-          <div class="xv__plate in">
-            <i class="o" style="--x:14%;--y:20%;--w:22%;--h:30%"></i>
-            <i class="o" style="--x:39%;--y:20%;--w:22%;--h:30%"></i>
-            <i class="s" style="--x:64%;--y:20%;--w:22%;--h:30%;opacity:.35"></i>
-            <em style="--x:14%;--y:56%">approved articles only</em>
-            <em style="--x:64%;--y:56%">draft → approval</em>
-          </div>
-          <div class="xv__plate" style="--plate-bg: #0b1222">
-            <i style="--x:0%;--y:0%;--w:100%;--h:8%;background:rgba(255,255,255,.04);border:0;border-radius:0"></i>
-            <em style="--x:3%;--y:2%">service desk chat</em>
-          </div>
-        </div>
+<div class="xv__plate">
+<i class="g" style="--x:8%;--y:14%;--w:50%;--h:12%;border-radius:12px"></i>
+<i class="s" style="--x:42%;--y:32%;--w:50%;--h:12%;border-radius:12px;opacity:.8"></i>
+<i class="g" style="--x:8%;--y:50%;--w:44%;--h:12%;border-radius:12px"></i>
+<i class="g p" style="--x:8%;--y:82%;--w:84%;--h:9%"></i>
+</div>
+<div class="xv__plate in">
+<i class="o" style="--x:30%;--y:18%;--w:40%;--h:50%"></i>
+<i class="t" style="--x:34%;--y:26%;--w:24%;--h:2.4%"></i>
+<i class="t" style="--x:34%;--y:34%;--w:30%;--h:2.4%"></i>
+<i class="t" style="--x:34%;--y:42%;--w:20%;--h:2.4%"></i>
+<i class="t" style="--x:34%;--y:50%;--w:28%;--h:2.4%"></i>
+<em style="--x:30%;--y:72%">free text → strict json</em>
+</div>
+<div class="xv__plate in">
+<i class="d" style="--x:44%;--y:26%;--w:12%;--h:19%"></i>
+<i class="s d" style="--x:47.5%;--y:31.5%;--w:5%;--h:8%"></i>
+<em style="--x:36%;--y:52%">m365 service health</em>
+</div>
+<div class="xv__plate in">
+<i class="o" style="--x:14%;--y:20%;--w:22%;--h:30%"></i>
+<i class="o" style="--x:39%;--y:20%;--w:22%;--h:30%"></i>
+<i class="s" style="--x:64%;--y:20%;--w:22%;--h:30%;opacity:.35"></i>
+<em style="--x:14%;--y:56%">approved articles only</em>
+<em style="--x:64%;--y:56%">draft → approval</em>
+</div>
+<div class="xv__plate" style="--plate-bg: #0b1222">
+<i style="--x:0%;--y:0%;--w:100%;--h:8%;background:rgba(255,255,255,.04);border:0;border-radius:0"></i>
+<em style="--x:3%;--y:2%">service desk chat</em>
+</div>
+</div>
       </div>
-      <ol class="xv__notes">
-        <li><b>The conversation</b><span>One diagnostic question at a time, and the user can ask for a person whenever they like.</span></li>
-        <li><b>Structured understanding</b><span>A generative step turns a free-text complaint into strict JSON: system, symptoms, error code, impact and what was already tried.</span></li>
-        <li><b>Outage check</b><span>Before troubleshooting, it checks Microsoft 365 service health so nobody fixes an outage by hand.</span></li>
-        <li><b>Approved knowledge</b><span>It only answers from knowledge base articles marked Approved. New articles written from solved cases go through an approval flow first.</span></li>
-        <li><b>Escalation</b><span>When it hands over, the ticket arrives with everything already filled in.</span></li>
-      </ol>
+      <div class="xv__panel">
+        <ol class="xv__slides">
+          <li><p class="eyebrow">Work project · Copilot Studio · Power Automate · SharePoint</p><h1>Incident Copilot</h1><p class="lead">An AI agent for the IT service desk. It listens to the problem, checks for outages, finds the right fix in the knowledge base, and when it solves something new, it writes the article itself.</p></li>
+          <li><p class="eyebrow">The idea</p><h2>Every solved ticket should make the next one faster.</h2><p>Service desks answer the same questions again and again, and the fixes live in people's heads. This agent turns that around. It answers from a curated, approved knowledge base first. When it works through something the knowledge base doesn't cover, it drafts a new article in a fixed, agent-friendly format and sends it for approval. The knowledge base keeps growing.</p></li>
+          <li data-layer="0"><p class="eyebrow">Layer 1 of 5</p><h2><span class="xv__balloon" aria-hidden="true">1</span>The conversation</h2><p>One diagnostic question at a time, and the user can ask for a person whenever they like.</p></li>
+          <li data-layer="1"><p class="eyebrow">Layer 2 of 5</p><h2><span class="xv__balloon" aria-hidden="true">2</span>Structured understanding</h2><p>A generative step turns a free-text complaint into strict JSON: system, symptoms, error code, impact and what was already tried.</p></li>
+          <li data-layer="2"><p class="eyebrow">Layer 3 of 5</p><h2><span class="xv__balloon" aria-hidden="true">3</span>Outage check</h2><p>Before troubleshooting, it checks Microsoft 365 service health so nobody fixes an outage by hand.</p></li>
+          <li data-layer="3"><p class="eyebrow">Layer 4 of 5</p><h2><span class="xv__balloon" aria-hidden="true">4</span>Approved knowledge</h2><p>It only answers from knowledge base articles marked Approved. New articles written from solved cases go through an approval flow first.</p></li>
+          <li data-layer="4"><p class="eyebrow">Layer 5 of 5</p><h2><span class="xv__balloon" aria-hidden="true">5</span>Escalation</h2><p>When it hands over, the ticket arrives with everything already filled in.</p></li>
+          <li><p class="eyebrow">How it works</p><h2>A real agent, not a FAQ bot.</h2><ul class="xv__items"><li><b>Structured understanding</b><span>A generative step turns a free-text complaint into strict JSON: affected system, symptoms, error code, impact and what's already been tried.</span></li><li><b>Outage-aware</b><span>Before troubleshooting anything, it checks Microsoft 365 service health so nobody wastes time fixing an outage.</span></li><li><b>Only approved answers</b><span>It searches a SharePoint knowledge base and only uses articles marked Approved. Drafts go through a Power Automate approval flow first.</span></li><li><b>Always a way out</b><span>It asks one diagnostic question at a time, and the user can ask for a person whenever they like. Escalations arrive with everything already filled in.</span></li></ul></li>
+          <li><p class="eyebrow">Built with</p><h2>The stack.</h2><div class="chips"><span class="chip">Copilot Studio</span><span class="chip">Generative AI</span><span class="chip">Power Automate</span><span class="chip">SharePoint Online</span><span class="chip">Microsoft 365</span></div></li>
+        </ol>
+      </div>
+      <p class="xv__hint">Scroll to take it apart</p>
     </div>
   </section>
-
-  <div class="p-body">
-    <section class="p-grid">
-      <div class="reveal"><p class="eyebrow">The idea</p><h2>Every solved ticket should make the next one faster.</h2></div>
-      <p class="lead reveal" data-delay="1">Service desks answer the same questions again and again, and the fixes live in people's heads. This agent turns that around. It answers from a curated, approved knowledge base first. When it works through something the knowledge base doesn't cover, it drafts a new article in a fixed, agent-friendly format and sends it for approval. The knowledge base keeps growing.</p>
-    </section>
-    <section class="p-grid">
-      <div class="reveal"><p class="eyebrow">How it works</p><h2>A real agent, not a FAQ bot.</h2></div>
-      <ul class="p-list">
-        <li class="reveal"><b>Structured understanding</b><span>A generative step turns a free-text complaint into strict JSON: affected system, symptoms, error code, impact and what's already been tried.</span></li>
-        <li class="reveal" data-delay="1"><b>Outage-aware</b><span>Before troubleshooting anything, it checks Microsoft 365 service health so nobody wastes time fixing an outage.</span></li>
-        <li class="reveal" data-delay="2"><b>Only approved answers</b><span>It searches a SharePoint knowledge base and only uses articles marked Approved. Drafts go through a Power Automate approval flow first.</span></li>
-        <li class="reveal" data-delay="3"><b>Always a way out</b><span>It asks one diagnostic question at a time, and the user can ask for a person whenever they like. Escalations arrive with everything already filled in.</span></li>
-      </ul>
-    </section>
-    <section class="p-grid">
-      <div class="reveal"><p class="eyebrow">Built with</p></div>
-      <div class="chips reveal" data-delay="1"><span class="chip">Copilot Studio</span><span class="chip">Generative AI</span><span class="chip">Power Automate</span><span class="chip">SharePoint Online</span><span class="chip">Microsoft 365</span></div>
-    </section>
-    <a class="p-next reveal" href="app-packager.html"><div><small>Next project</small><strong>App Packager</strong></div><span class="arrow">→</span></a>
-  </div>
+  <div class="wrap xv__after"><a class="p-next" href="app-packager.html"><div><small>Next project</small><strong>App Packager</strong></div><span class="arrow">→</span></a></div>
 </main>
 
 <footer class="footer"><div class="wrap"><span>Szariity</span><a href="../#work">Back to work projects</a></div></footer>
